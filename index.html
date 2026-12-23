@@ -2,11 +2,11 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SUB ZERO — зимний заезд</title>
 <link rel="license" href="credits.txt">
-<link rel="stylesheet" href="styles/ui.css?v=184d411aea75">
+<link rel="stylesheet" href="styles/ui.css?v=76a372e06490">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
-<link rel="stylesheet" href="styles/fuel.css?v=2b88d4b41214">
+<link rel="stylesheet" href="styles/notifications.css?v=2c28e41482f3">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
-<link rel="stylesheet" href="styles/touch.css?v=580530dd5cff">
+<link rel="stylesheet" href="styles/touch.css?v=c0c028adde8c">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -26,10 +26,12 @@
 </section>
 <footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
+</main>
+<div id="notifications">
 <div id="fuelHint" role="status" hidden></div>
 <div id="ignitionHint" hidden></div>
 <div id="notice" role="status" hidden></div>
-</main>
+</div>
 <div id="touchDrive" role="group" aria-label="Управление машиной">
  <div class="touchTop">
   <button data-touch="KeyI">Двигатель</button>
@@ -129,7 +131,7 @@
 <script src="src/audio/tyres.js?v=a0f521bcd7af"></script>
 <script src="src/audio/engine.js?v=54299edc944a"></script>
 <script src="src/physics/vehicle.js?v=0980af194684"></script>
-<script src="src/cockpit/wipers.js?v=acd03388f96b"></script>
+<script src="src/cockpit/wipers.js?v=9348e31c1f07"></script>
 <script src="src/world/weather.js?v=11491a2202ff"></script>
 <script src="src/world/windscreen-snow.js?v=eb0acdecb29e"></script>
 <script src="src/render/postprocess.js?v=ac9fe58a9e52"></script>
@@ -146,20 +148,20 @@
 <script src="src/exterior/evo.js?v=68cf29ee4844"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
-<script src="src/game/state.js?v=1ea48084fa12"></script>
-<script src="src/game/fuel.js?v=d2e3cb4dc935"></script>
+<script src="src/game/state.js?v=656b0e8f6c54"></script>
+<script src="src/game/fuel.js?v=4b4fdc6b5d6e"></script>
 <script src="src/ui/preferences.js?v=bbe00279249c"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=c9ac710564d0"></script>
-<script src="src/ui/world-scores.js?v=9c7e40e6c43f"></script>
-<script src="src/ui/players.js?v=86ae5f5aea96"></script>
-<script src="src/game/session.js?v=24b198f5cc3b"></script>
+<script src="src/ui/hud.js?v=f4526a671f34"></script>
+<script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
+<script src="src/ui/players.js?v=74cbec230242"></script>
+<script src="src/game/session.js?v=508fd3f9aac3"></script>
 <script src="src/ui/controls.js?v=b8777bdfff7a"></script>
 <script src="src/ui/settings.js?v=56974b3d4b46"></script>
-<script src="src/ui/actions.js?v=79f0ea6f756b"></script>
-<script src="src/game/input.js?v=453027ddd8fa"></script>
+<script src="src/ui/actions.js?v=3d6aba17ed81"></script>
+<script src="src/game/input.js?v=58c39fe0bdb4"></script>
 <script src="src/game/gamepad.js?v=c8512d1dbd4f"></script>
-<script src="src/game/touch.js?v=6c047089709f"></script>
+<script src="src/game/touch.js?v=85d95a242728"></script>
 <script src="src/game/loop.js?v=6c46e9ce1ac6"></script>
 </body>
 </html>
