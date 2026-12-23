@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styles/notifications.css?v=2c28e41482f3">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
 <link rel="stylesheet" href="styles/touch.css?v=c0c028adde8c">
+<link rel="stylesheet" href="styles/media.css?v=5458345dd0f7">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -25,8 +26,29 @@
 <div id="result"></div><div id="action"></div>
 </section>
 <footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
+<button id="openMusic"><kbd class="mediaKey">F3</kbd> Музыка</button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
+<dialog id="mediaPanel" aria-labelledby="mediaTitle">
+ <div class="mediaHead"><h2 id="mediaTitle">Моя музыка</h2><button id="closeMedia">Закрыть <kbd>Esc</kbd></button></div>
+ <div id="musicPage">
+  <div id="nowPlaying">
+   <strong id="trackName">Плейлист пуст</strong>
+   <input type="range" id="trackSeek" aria-label="Позиция" min="0" max="1000" value="0">
+   <div class="transport">
+    <button id="prevTrack" aria-label="Предыдущий трек">❮❮</button>
+    <button id="playTrack" class="primary">Играть</button>
+    <button id="nextTrack" aria-label="Следующий трек">❯❯</button>
+    <span id="trackTime">0:00 / 0:00</span>
+   </div>
+  </div>
+  <label>Музыка<input type="range" id="musicLevel" min="0" max="100"><output id="musicValue"></output></label>
+  <div id="queue"></div>
+  <input id="musicFiles" type="file" accept="audio/*,.mp3,.flac,.ogg,.wav,.m4a,.opus,.aac" multiple hidden>
+  <div class="buttons"><button id="addMusic">＋ Добавить треки</button></div>
+  <p id="musicStatus" role="status">Выбери или перетащи файлы. Музыка хранится в этом браузере.</p>
+ </div>
+</dialog>
 <div id="notifications">
 <div id="fuelHint" role="status" hidden></div>
 <div id="ignitionHint" hidden></div>
@@ -109,7 +131,7 @@
 <script src="src/cockpit/hands.js?v=734d597ba809"></script>
 <script src="src/cockpit/cluster.js?v=ec51737405d2"></script>
 <script src="src/cockpit/steering.js?v=00e447290ba9"></script>
-<script src="src/cockpit/dashboard.js?v=0ff196f491b2"></script>
+<script src="src/cockpit/dashboard.js?v=b1cb9a6c4bde"></script>
 <script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
 <script src="src/cockpit/cabin.js?v=6071957ccd31"></script>
 <script src="src/cockpit/bonnet-snow.js?v=39821de54f10"></script>
@@ -129,7 +151,7 @@
 <script src="src/audio/motor.js?v=6aaa5b7c6b9f"></script>
 <script src="src/audio/surroundings.js?v=bce7d0d1832f"></script>
 <script src="src/audio/tyres.js?v=a0f521bcd7af"></script>
-<script src="src/audio/engine.js?v=54299edc944a"></script>
+<script src="src/audio/engine.js?v=18cdb95322d3"></script>
 <script src="src/physics/vehicle.js?v=0980af194684"></script>
 <script src="src/cockpit/wipers.js?v=9348e31c1f07"></script>
 <script src="src/world/weather.js?v=11491a2202ff"></script>
@@ -150,18 +172,20 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=4b4fdc6b5d6e"></script>
-<script src="src/ui/preferences.js?v=bbe00279249c"></script>
+<script src="src/ui/preferences.js?v=fc2476180105"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
 <script src="src/ui/hud.js?v=f4526a671f34"></script>
 <script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
 <script src="src/ui/players.js?v=74cbec230242"></script>
 <script src="src/game/session.js?v=d5969fc0cc15"></script>
-<script src="src/ui/controls.js?v=b8777bdfff7a"></script>
+<script src="src/ui/controls.js?v=13d2b57eeaa1"></script>
 <script src="src/ui/settings.js?v=56974b3d4b46"></script>
 <script src="src/ui/actions.js?v=3d6aba17ed81"></script>
-<script src="src/game/input.js?v=ea553b0b086f"></script>
-<script src="src/game/gamepad.js?v=11faf3c993f1"></script>
+<script src="src/ui/media.js?v=218494a13b18"></script>
+<script src="src/audio/music.js?v=7c8dacf660ba"></script>
+<script src="src/game/input.js?v=59801e8094b1"></script>
+<script src="src/game/gamepad.js?v=af30ceba3d84"></script>
 <script src="src/game/touch.js?v=de19dcdc2c59"></script>
-<script src="src/game/loop.js?v=10cf84c63604"></script>
+<script src="src/game/loop.js?v=e43dd7f5ed79"></script>
 </body>
 </html>
