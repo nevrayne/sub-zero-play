@@ -10,7 +10,10 @@
 <link rel="stylesheet" href="styles/touch.css?v=76b29845c607">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
 <link rel="stylesheet" href="styles/menus.css?v=ef0cb741aa65">
+<link rel="stylesheet" href="styles/competition.css?v=3854fe62be72">
 <body data-mode="ready">
+<div id="timing" hidden><span id="raceClock"></span><span id="raceDelta"></span><small id="raceLeft"></small></div>
+<div id="countdown" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
 <div id="impactTitle" role="status" hidden><span></span></div>
@@ -19,7 +22,15 @@
 <div class="record"><small>Личный рекорд</small><span id="personalBest"></span></div></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
-<p>Проедь как можно дальше.<br>Избегай столкновений и глубокого снега.</p>
+<div class="raceChoices">
+<select id="discipline" aria-label="Режим">
+<option value="endurance">Выносливость</option><option value="sprint">Спринт</option>
+<option value="stage">Спецучасток</option><option value="daily">Испытание дня</option>
+<option value="free">Свободная поездка</option></select>
+<select id="circuit" aria-label="Трасса спринта" hidden></select>
+</div>
+<p id="courseInfo"></p>
+<button id="dropRival" hidden></button>
 <button class="primary" data-act="go">Начать заезд <kbd id="gas">W</kbd></button>
 <div class="playerActions"><button id="showLeaders">Лидеры</button><span id="playerName"></span></div>
 </section>
@@ -165,6 +176,13 @@
 </dialog>
 <dialog id="leaders" aria-labelledby="leadersHeading">
 <small class="tag">Мировой рейтинг · Топ-100</small><h2 id="leadersHeading">Лидеры</h2>
+<div class="raceChoices">
+<select id="boardCourse" aria-label="Зачёт"></select>
+<select id="boardRegion" aria-label="Участники"><option value="">Весь мир</option><option value="home">Моя страна</option></select>
+<select id="boardRange" aria-label="Период"><option value="all">Всё время</option><option value="today">Сегодня</option><option value="week">За неделю</option><option value="season">За сезон</option></select>
+<input type="date" id="boardDate" aria-label="Дата испытания" hidden>
+<button id="myHistory">История</button></div>
+<div id="scoreHistory" hidden></div>
 <p id="scoreStatus" role="status"></p>
 <strong id="myRank"></strong>
 <div id="ranking"><div id="globalRows"></div><div id="pinnedRow"></div><div id="localRow"></div></div>
@@ -174,7 +192,7 @@
 <script src="vendor/three/three.min.js?v=170c6789f432"></script>
 <script src="assets/textures/materials.js?v=559b6902fb24"></script>
 <script src="src/render/context.js?v=94158616af80"></script>
-<script src="src/world/surface.js?v=d11d2ecc68ea"></script>
+<script src="src/world/surface.js?v=2d54e5eb77df"></script>
 <script src="src/world/forest.js?v=4fda41f2a548"></script>
 <script src="src/world/headlights.js?v=51923ce713f9"></script>
 <script src="src/world/road.js?v=7254737962ea"></script>
@@ -182,7 +200,7 @@
 <script src="src/world/signs.js?v=eede6d1b39b2"></script>
 <script src="src/world/station.js?v=8c1875ec1935"></script>
 <script src="src/world/snowpack.js?v=ebadc3a8b20f"></script>
-<script src="src/world/wind.js?v=7863c565afa6"></script>
+<script src="src/world/wind.js?v=17cc3cdd7883"></script>
 <script src="src/world/trees.js?v=1b24ad6dfcf5"></script>
 <script src="src/world/spray.js?v=4a004f27baf6"></script>
 <script src="src/cockpit/cockpit.js?v=219853661026"></script>
@@ -230,12 +248,13 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=1775af5dfe74"></script>
-<script src="src/ui/preferences.js?v=ce61847f972b"></script>
+<script src="src/ui/preferences.js?v=47dc820a89ec"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=e3b684c71dd3"></script>
-<script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
-<script src="src/ui/players.js?v=2de8f6de6388"></script>
-<script src="src/game/session.js?v=4308732df358"></script>
+<script src="src/ui/hud.js?v=563d53d47d28"></script>
+<script src="src/game/competition.js?v=c4fc1d139abc"></script>
+<script src="src/ui/world-scores.js?v=99be48179f4f"></script>
+<script src="src/ui/players.js?v=3cb8786695fe"></script>
+<script src="src/game/session.js?v=60398102c436"></script>
 <script src="src/ui/controls.js?v=a80e7d8f68d6"></script>
 <script src="src/ui/settings.js?v=bf08a40307d3"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
@@ -246,9 +265,9 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
-<script src="src/game/input.js?v=10fd92c9f328"></script>
+<script src="src/game/input.js?v=3f9f57932f46"></script>
 <script src="src/game/gamepad.js?v=bc810ef2556c"></script>
 <script src="src/game/touch.js?v=105892d244ac"></script>
-<script src="src/game/loop.js?v=cd677ce6f193"></script>
+<script src="src/game/loop.js?v=707e76fc1e08"></script>
 </body>
 </html>
