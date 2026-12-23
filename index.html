@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="styles/notifications.css?v=2c28e41482f3">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
 <link rel="stylesheet" href="styles/touch.css?v=c0c028adde8c">
-<link rel="stylesheet" href="styles/media.css?v=5458345dd0f7">
+<link rel="stylesheet" href="styles/media.css?v=2bef46f2eb96">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -27,6 +27,7 @@
 </section>
 <footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
 <button id="openMusic"><kbd class="mediaKey">F3</kbd> Музыка</button>
+<button id="openVideo"><kbd class="mediaKey">F4</kbd> <span>Запись</span></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
 <dialog id="mediaPanel" aria-labelledby="mediaTitle">
@@ -48,7 +49,20 @@
   <div class="buttons"><button id="addMusic">＋ Добавить треки</button></div>
   <p id="musicStatus" role="status">Выбери или перетащи файлы. Музыка хранится в этом браузере.</p>
  </div>
+ <div id="videoPage" hidden>
+  <video id="moviePlayer" controls playsinline preload="metadata" hidden></video>
+  <p id="movieStatus" role="status"></p>
+  <div class="buttons">
+   <button id="recordRide"></button>
+   <button id="otherMovie" hidden></button>
+   <button id="exportMovie" class="primary" disabled>Скачать MP4</button>
+  </div>
+  <label>Автозапись<select id="movieLength"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
+  <label>Full HD · 1920 × 1080<select id="movieRate"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
+  <p id="movieHelp"></p>
+ </div>
 </dialog>
+<div id="recordLamp" hidden></div>
 <div id="notifications">
 <div id="fuelHint" role="status" hidden></div>
 <div id="ignitionHint" hidden></div>
@@ -172,20 +186,22 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=4b4fdc6b5d6e"></script>
-<script src="src/ui/preferences.js?v=fc2476180105"></script>
+<script src="src/ui/preferences.js?v=fd5dcca4a12b"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=f4526a671f34"></script>
+<script src="src/ui/hud.js?v=5b2e3f9bab17"></script>
 <script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
 <script src="src/ui/players.js?v=74cbec230242"></script>
 <script src="src/game/session.js?v=d5969fc0cc15"></script>
-<script src="src/ui/controls.js?v=13d2b57eeaa1"></script>
+<script src="src/ui/controls.js?v=00510e1ae208"></script>
 <script src="src/ui/settings.js?v=56974b3d4b46"></script>
 <script src="src/ui/actions.js?v=3d6aba17ed81"></script>
-<script src="src/ui/media.js?v=218494a13b18"></script>
-<script src="src/audio/music.js?v=7c8dacf660ba"></script>
-<script src="src/game/input.js?v=59801e8094b1"></script>
+<script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
+<script src="src/game/recorder.js?v=247fe39663fa"></script>
+<script src="src/ui/media.js?v=0004cf02a267"></script>
+<script src="src/audio/music.js?v=f79a0596c85f"></script>
+<script src="src/game/input.js?v=6edd220ee6a0"></script>
 <script src="src/game/gamepad.js?v=af30ceba3d84"></script>
 <script src="src/game/touch.js?v=de19dcdc2c59"></script>
-<script src="src/game/loop.js?v=e43dd7f5ed79"></script>
+<script src="src/game/loop.js?v=f61ac9a19e42"></script>
 </body>
 </html>
