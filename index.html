@@ -10,8 +10,9 @@
 <link rel="stylesheet" href="styles/touch.css?v=76b29845c607">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
 <link rel="stylesheet" href="styles/menus.css?v=ef0cb741aa65">
-<link rel="stylesheet" href="styles/competition.css?v=3854fe62be72">
+<link rel="stylesheet" href="styles/competition.css?v=485083a11b2b">
 <body data-mode="ready">
+<div id="paceNotes" hidden></div>
 <div id="timing" hidden><span id="raceClock"></span><span id="raceDelta"></span><small id="raceLeft"></small></div>
 <div id="countdown" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -248,15 +249,17 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=1775af5dfe74"></script>
-<script src="src/ui/preferences.js?v=47dc820a89ec"></script>
+<script src="src/ui/preferences.js?v=7e77bddbe8e8"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
 <script src="src/ui/hud.js?v=563d53d47d28"></script>
 <script src="src/game/competition.js?v=c4fc1d139abc"></script>
+<script src="assets/audio/navigator.js?v=01f84bf1513a"></script>
+<script src="src/ui/pace-notes.js?v=778f446fb529"></script>
 <script src="src/ui/world-scores.js?v=99be48179f4f"></script>
 <script src="src/ui/players.js?v=3cb8786695fe"></script>
 <script src="src/game/session.js?v=60398102c436"></script>
 <script src="src/ui/controls.js?v=a80e7d8f68d6"></script>
-<script src="src/ui/settings.js?v=bf08a40307d3"></script>
+<script src="src/ui/settings.js?v=4c53eba83af1"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -268,6 +271,6 @@
 <script src="src/game/input.js?v=3f9f57932f46"></script>
 <script src="src/game/gamepad.js?v=bc810ef2556c"></script>
 <script src="src/game/touch.js?v=105892d244ac"></script>
-<script src="src/game/loop.js?v=707e76fc1e08"></script>
+<script src="src/game/loop.js?v=12ed69b8fe7e"></script>
 </body>
 </html>
