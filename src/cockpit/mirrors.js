@@ -1,30 +1,43 @@
-function createMirror(o,t){const a=o.position,m=new T.Vector3(0,1,73),i=new T.Vector3(t<0?-.043:t>0?.108:0,t<0?-.041:t>0?-.056:-.061,1).normalize(),r=m.sub(a).normalize().add(i).normalize();o.rotation.set(-Math.asin(r.y),Math.atan2(r.x,r.z),0,"YXZ");const l=t>0?1350:1/0,n=t?new T.WebGLRenderTarget(288,164):new T.WebGLRenderTarget(512,192),p=new T.PerspectiveCamera(t>0?19:t?7.3:7.6,n.width/n.height,.05,160),e=new T.Matrix4,u=new T.Vector3,c=new T.Vector3,v=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{reflection:{value:n.texture},mirrorClip:{value:e},wingSnow:{value:t?glassSnow.mirrors[t<0?0:1].texture:null},observer:{value:c},origin:{value:a},axis:{value:r},curvature:{value:1/l},tint:{value:t?new T.Vector3(.84,.9,.95):new T.Vector3(.91,.93,.92)}},vertexShader:`
-   uniform mat4 mirrorClip;
-   uniform vec3 observer,origin,axis;
-   uniform float curvature;
-   varying vec4 projected;
+function createMirror(r,t){const a=r.position,d=new T.Vector3(0,1,73),n=new T.Vector3(t<0?-.126:t>0?.116:-.035,t?-.054:-.061,1).normalize(),o=d.sub(a).normalize().add(n).normalize();r.rotation.set(-Math.asin(o.y),Math.atan2(o.x,o.z),0,"YXZ");const i=t<0?1560:t?1370:1380,l=t?new T.WebGLRenderTarget(384,216):new T.WebGLRenderTarget(640,192),s=new T.PerspectiveCamera(18,l.width/l.height,.05,160),e=new T.Matrix4,u=new T.Vector3,c=new T.Vector3,p=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{reflection:{value:l.texture},mirrorClip:{value:e},wingSnow:{value:t?glassSnow.mirrors[t<0?0:1].texture:null},observer:{value:c},origin:{value:a},axis:{value:o},curvature:{value:1/i},tint:{value:t?new T.Vector3(.84,.9,.95):new T.Vector3(.91,.93,.92)}},vertexShader:`
+   varying vec3 point,lateral;
    varying vec2 edgeUV;
    void main(){
     vec4 p=modelMatrix*vec4(position,1.);
-    vec3 n=normalize(axis+(p.xyz-origin)*curvature);
-    projected=mirrorClip*vec4(reflect(p.xyz-observer,n),0.);
+    point=p.xyz;
+    lateral=modelMatrix[0].xyz;
     edgeUV=uv;
     gl_Position=projectionMatrix*viewMatrix*p;
    }`,fragmentShader:`
    ${t?mirrorSnowGLSL:""}
    uniform sampler2D reflection;
    uniform vec3 tint;
-   varying vec4 projected;
+   uniform mat4 mirrorClip;
+   uniform vec3 observer,origin,axis;
+   uniform float curvature;
+   varying vec3 point,lateral;
    varying vec2 edgeUV;
    void main(){
     // Projection through the actual glass supplies the horizontal reversal.
+    vec3 delta=point-origin;
+    vec3 slope=delta*curvature;
+    ${t?"float shoulder=max(0.,(dot(delta,lateral)-36.)/54.); slope+=lateral*.028*shoulder*shoulder;":""}
+    vec3 n=normalize(axis+slope);
+    vec4 projected=mirrorClip*vec4(reflect(point-observer,n),0.);
     vec2 uv=.5+.5*projected.xy/projected.w;
     vec2 d=abs(edgeUV-.5);
     float edge=smoothstep(.45,.5,max(d.x,d.y));
+    // Fine dust is fixed to the pane. Scatter only bright sources to keep
+    // the black level and the silhouette of the reflected car intact.
+    vec2 cell=floor(edgeUV*vec2(${t?"330.,190.":"620.,146."}));
+    float dust=fract(52.982*fract(dot(cell,vec2(.06711,.005837))));
+    vec2 a=vec2(.006,.009),b=vec2(-.005,.011);
+    vec3 halo=(texture2D(reflection,uv+a).rgb+texture2D(reflection,uv-a).rgb+
+               texture2D(reflection,uv+b).rgb+texture2D(reflection,uv-b).rgb)*.25;
     vec3 image=texture2D(reflection,uv).rgb*tint;
+    image+=max(halo-.26,0.)*.095+smoothstep(.978,1.,dust)*(.009+.065*halo);
     ${t?"image=snowyReflection(image,edgeUV);":""}
     gl_FragColor=vec4(image*(1.-.17*edge),1.);
-   }`}),f=new T.Vector3,d=new T.Quaternion,y=new T.Vector3(0,1,0),w=new T.Matrix4;function s(g,b){c.copy(g),f.subVectors(a,g);const z=f.length();f.normalize().reflect(r);const M=1/(1/z+2/l);u.copy(a).addScaledVector(f,-M),p.position.copy(u).multiplyScalar(.001).applyQuaternion(b),p.position.y+=1.39,p.near=max(.02,(M-110)*.001),p.aspect=n.width/n.height,p.updateProjectionMatrix(),w.lookAt(u,a,y),p.quaternion.setFromRotationMatrix(w).premultiply(b),e.multiplyMatrices(p.projectionMatrix,w.transpose())}const x=o.rotation.clone();function S(g){o.rotation.x=x.x+g,o.rotation.y=x.y+g*(t||.35),r.set(0,0,1).applyQuaternion(o.quaternion)}const h={side:t,map:n,mount:o,rest:x,cam:p,virtualEye:u,normal:r,radius:l,material:v,align:s,time:-1/0,update:V,vibrate:S};function V(g,b){const z=Math.atan(Math.tan(eye.fov*Math.PI/360)*eye.aspect),M=Math.atan2(eye.position.x-a.x,eye.position.z-a.z);if(abs(M-eye.rotation.y)>z+.15){h.time=-1/0;return}const C=t?[90,34,16][cfg.preset]:[96,48,25][cfg.preset];historyValid&&g-h.time<C&&c.distanceToSquared(eye.position)<9&&abs(b.dot(d))>.999995||(h.time=g,d.copy(b),s(eye.position,b),renderer.setRenderTarget(n),renderer.render(scene,p))}return h}function buildRearView(){const o=new T.Group;o.position.set(332,183,-727),interior.add(o);const t=createMirror(o,0);plate(0,0,-28,233,65,21,15,black,o),plate(0,0,-8,225,57,4,12,rubber,o),plate(0,-33,-16,29,6,14,3,graphite,o).rotation.x=.31;const a=plate(0,0,-3,219,52,1,10,t.material,o),{uv:m,position:i}=a.geometry.attributes;for(let r=0;r<m.count;r++)m.setXY(r,i.getX(r)/219+.5,i.getY(r)/52+.5);return t}const levelChassis=new T.Quaternion;function renderMirrors(o){const t=typeof bodyRotation>"u"?levelChassis:bodyRotation;positionReflectedCar(t);const a=renderer.getRenderTarget();rearMirror.update(o,t);for(const m of wings)m.update(o,t);renderer.setRenderTarget(a)}function buildReflectedCar(){const o=new T.Group;scene.add(o),o.scale.setScalar(.001);const t=new T.MeshBasicMaterial({color:855569,side:T.DoubleSide}),a=new T.MeshBasicMaterial({color:2105638,side:T.DoubleSide});function m(e){return new T.ShaderMaterial({uniforms:{...signalUniforms,tint:{value:e?new T.Color(.22,.28,.35):new T.Color(evoBodyColor).convertLinearToSRGB()},lamps:{value:lamps},snowMap:{value:e}},side:T.DoubleSide,vertexShader:`
+   }`}),f=new T.Vector3,m=new T.Quaternion,x=new T.Vector3(0,1,0),h=new T.Matrix4;function v(g,b){c.copy(g),f.subVectors(a,g);const k=f.length();f.normalize().reflect(o);const M=1/(1/k+2/i);u.copy(a).addScaledVector(f,-M),s.position.copy(u).multiplyScalar(.001).applyQuaternion(b),s.position.y+=1.39,s.near=max(.02,(M-110)*.001);const S=t?55:30,C=t?96:116;s.fov=2*Math.atan(S/M)*180/Math.PI,s.aspect=(C+(t?M*.065:0))/S,s.updateProjectionMatrix(),h.lookAt(u,a,x),s.quaternion.setFromRotationMatrix(h).premultiply(b),e.multiplyMatrices(s.projectionMatrix,h.transpose())}const w=r.rotation.clone();function V(g){r.rotation.x=w.x+g,r.rotation.y=w.y+g*(t||.35),o.set(0,0,1).applyQuaternion(r.quaternion)}const y={side:t,map:l,mount:r,rest:w,cam:s,virtualEye:u,normal:o,radius:i,material:p,align:v,time:-1/0,update:z,vibrate:V};function z(g,b){const k=Math.atan(Math.tan(eye.fov*Math.PI/360)*eye.aspect),M=Math.atan2(eye.position.x-a.x,eye.position.z-a.z);if(abs(M-eye.rotation.y)>k+.15){y.time=-1/0;return}const S=t?[90,34,16][cfg.preset]:[96,48,25][cfg.preset];historyValid&&g-y.time<S&&c.distanceToSquared(eye.position)<9&&abs(b.dot(m))>.999995||(y.time=g,m.copy(b),v(eye.position,b),renderer.setRenderTarget(l),renderer.render(scene,s))}return y}function buildRearView(){const r=new T.Group;r.position.set(332,183,-727),interior.add(r);const t=createMirror(r,0);plate(0,0,-28,233,65,21,15,black,r),plate(0,0,-8,225,57,4,12,rubber,r),plate(0,-33,-16,29,6,14,3,graphite,r).rotation.x=.31;const a=plate(0,0,-3,219,52,1,10,t.material,r),{uv:d,position:n}=a.geometry.attributes;for(let o=0;o<d.count;o++)d.setXY(o,n.getX(o)/219+.5,n.getY(o)/52+.5);return t}const levelChassis=new T.Quaternion;function renderMirrors(r){const t=typeof bodyRotation>"u"?levelChassis:bodyRotation;positionReflectedCar(t);const a=renderer.getRenderTarget();rearMirror.update(r,t);for(const d of wings)d.update(r,t);renderer.setRenderTarget(a)}function buildReflectedCar(){const r=new T.Group;scene.add(r),r.scale.setScalar(.001);const t=new T.MeshBasicMaterial({color:new T.Color(.018,.021,.028),side:T.DoubleSide}),a=new T.MeshBasicMaterial({color:new T.Color(.042,.047,.058),side:T.DoubleSide});function d(e){return new T.ShaderMaterial({uniforms:{...signalUniforms,tint:{value:e?new T.Color(.22,.28,.35):new T.Color(evoBodyColor).convertLinearToSRGB()},lamps:{value:lamps},lampPower:{value:lampPower},snowMap:{value:e}},side:T.DoubleSide,vertexShader:`
    varying vec3 p,n;
    varying vec2 doorUV;
    void main(){
@@ -35,6 +48,7 @@ function createMirror(o,t){const a=o.position,m=new T.Vector3(0,1,73),i=new T.Ve
    }`,fragmentShader:panelSignalsGLSL+`
    varying vec3 p,n;
    uniform vec3 tint,lamps[9];
+   uniform float lampPower[9];
    varying vec2 doorUV;
    uniform sampler2D snowMap;
    void main(){
@@ -45,14 +59,19 @@ function createMirror(o,t){const a=o.position,m=new T.Vector3(0,1,73),i=new T.Ve
     vec3 light=mix(vec3(.048,.067,.095),vec3(.083,.098,.127),sky)*(.62+.52*grazing);
     for(int i=0;i<9;i++){
      vec3 d=lamps[i]-p;
-     float f=max(0.,80./(dot(d,d)+12.)-.031);
+     float f=lampPower[i]*max(0.,80./(dot(d,d)+12.)-.031);
      vec3 l=normalize(d);
-     light+=vec3(1.,.79,.56)*f*(.22*max(dot(l,N),0.)+.12+.55*pow(max(dot(l,r),0.),42.));
+     float highlight=pow(max(dot(l,r),0.),42.);
+     light+=vec3(1.,.79,.56)*f*(.22*max(dot(l,N),0.)+.12+.55*highlight);
     }
     vec3 paint=tint*sqrt(light*light+panelSignals(p,N,v));
+    // Secondary light reflected by the snow beside the rear quarter.
+    vec3 local=signalFrame*p;
+    float tail=smoothstep(.72,2.1,local.z)*smoothstep(.52,.82,abs(local.x));
+    paint+=tail*(ruby*(.009+.052*signalState.x)+amber*.053*signalState.y);
     ${e?"paint=mix(paint,vec3(.14,.17,.21),texture2D(snowMap,doorUV).r);":""}
     gl_FragColor=vec4(paint,1.);
-   }`})}const i=m(null),r=new T.Group,l=new T.Group;o.add(r,l);function n(e,u,...c){const v=[],f=[];for(const[y,w]of c){const s=v.length/3;v.push(...y,...w),s&&f.push(s-2,s-1,s,s-1,s+1,s)}const d=new T.BufferGeometry;d.setAttribute("position",new T.Float32BufferAttribute(v,3)),d.setAttribute("uv",new T.Float32BufferAttribute(new Float32Array(v.length/3*2),2)),d.setIndex(f),d.computeVertexNormals(),part(d,u,0,0,0,e)}for(const e of[-1,1]){const u=[[-950,785,1190],[-460,834,1195],[90,847,1200],[530,846,1210],[850,855,1217],[1120,862,1211],[1400,850,1194],[1740,823,1143],[2080,774,1070]],c=(v,f,d)=>n(r,v,...u.map(([y,w,s])=>{const x=([S,h,V=0])=>[e*(w+S+V*Math.exp(-(((y-1120)/340)**2))),s+h,y];return[x(f),x(d)]}));c(m(glassSnow.sides[e<0?0:1].texture),[-106,330],[-23,13]),c(t,[-23,13],[-15,0]),c(i,[-15,0],[0,-19]),c(i,[0,-19],[9,-95,14]),c(i,[9,-95,14],[-4,-421,24]),c(i,[-4,-421,24],[-42,-918]),block(e*806,1362,208,19,325,78,t,r).rotation.z=e*.235,n(r,i,[[e*727,1510,749],[e*753,1450,1140]],[[e*833,1216,966],[e*840,1167,1620]],[[e*852,1105,1038],[e*819,1084,1710]]),n(r,t,[[e*848,1200,205],[e*848,1200,210]],[[e*860,1104,201],[e*860,1104,206]],[[e*846,790,186],[e*846,790,191]]);for(const v of[65,824])plate(e*864,1109,v,134,25,11,10,i,r).rotation.y=e*Math.PI/2;n(l,a,[[e*536,1512,790],[e*785,1520,655]],[[e*622,1120,1560],[e*810,1100,1440]]),plate(e*446,1285,978,267,225,112,65,t,l).rotation.x=.17,n(r,i,[[e*668,1040,1770],[e*669,1028,2155]],[[e*689,1220,1934],[e*689,1200,2162]],[[e*682,1320,1911],[e*682,1316,2150]])}block(0,1040,1810,1500,111,680,i,r),n(r,a,[[-684,1294,1920],[684,1294,1920]],[[-684,1316,1950],[684,1316,1950]],[[-684,1308,2140],[684,1308,2140]]),n(r,t,[[-684,1294,1920],[684,1294,1920]],[[-684,1292,2140],[684,1292,2140]]),block(0,1068,1310,1510,159,710,t,l),block(0,1607,812,1410,84,232,t,l);const p=new T.ShaderMaterial({uniforms:{rearSnow:{value:glassSnow.rear.texture}},transparent:!0,depthWrite:!1,side:T.DoubleSide,vertexShader:`
+   }`})}const n=d(null),o=new T.Group,i=new T.Group;r.add(o,i);function l(e,u,...c){const p=[],f=[];for(const[x,h]of c){const v=p.length/3;p.push(...x,...h),v&&f.push(v-2,v-1,v,v-1,v+1,v)}const m=new T.BufferGeometry;m.setAttribute("position",new T.Float32BufferAttribute(p,3)),m.setAttribute("uv",new T.Float32BufferAttribute(new Float32Array(p.length/3*2),2)),m.setIndex(f),m.computeVertexNormals(),part(m,u,0,0,0,e)}for(const e of[-1,1]){const u=[[-950,785,1190],[-460,834,1195],[90,847,1200],[530,846,1210],[850,855,1217],[1120,862,1211],[1400,850,1194],[1740,823,1143],[2080,774,1070]],c=(p,f,m)=>l(o,p,...u.map(([x,h,v])=>{const w=([V,y,z=0])=>[e*(h+V+z*Math.exp(-(((x-1120)/340)**2))),v+y,x];return[w(f),w(m)]}));c(d(glassSnow.sides[e<0?0:1].texture),[-106,330],[-23,13]),c(t,[-23,13],[-15,0]),c(n,[-15,0],[0,-19]),c(n,[0,-19],[9,-95,14]),c(n,[9,-95,14],[-4,-421,24]),c(n,[-4,-421,24],[-42,-918]),block(e*806,1362,208,19,325,78,t,o).rotation.z=e*.235,l(o,n,[[e*727,1510,749],[e*753,1450,1140]],[[e*833,1216,966],[e*840,1167,1620]],[[e*852,1105,1038],[e*819,1084,1710]]),l(o,t,[[e*848,1200,205],[e*848,1200,210]],[[e*860,1104,201],[e*860,1104,206]],[[e*846,790,186],[e*846,790,191]]);for(const p of[65,824])plate(e*864,1109,p,134,25,11,10,n,o).rotation.y=e*Math.PI/2;l(i,a,[[e*536,1512,790],[e*785,1520,655]],[[e*622,1120,1560],[e*810,1100,1440]]),plate(e*446,1285,978,267,225,112,65,t,i).rotation.x=.17,plate(e*446,1290,922,249,203,12,57,a,i).rotation.x=.17;for(const p of[-74,74])block(e*446+p,1166,965,11,96,11,a,i);block(e*819,1356,702,15,316,26,t,o).rotation.z=e*.235,c(a,[-17,4],[-14,-3]),c(n,[-14,-3],[-9,-8]),l(o,n,[[e*668,1040,1770],[e*669,1028,2155]],[[e*689,1220,1934],[e*689,1200,2162]],[[e*682,1320,1911],[e*682,1316,2150]])}block(0,1040,1810,1500,111,680,n,o),l(o,a,[[-684,1294,1920],[684,1294,1920]],[[-684,1316,1950],[684,1316,1950]],[[-684,1308,2140],[684,1308,2140]]),l(o,t,[[-684,1294,1920],[684,1294,1920]],[[-684,1292,2140],[684,1292,2140]]),block(0,1068,1310,1510,159,710,t,i),block(0,1607,812,1410,84,232,t,i),block(0,1565,728,1120,13,35,a,i),block(0,1295,1923,1330,5,12,n,o);const s=new T.ShaderMaterial({uniforms:{rearSnow:{value:glassSnow.rear.texture},signalState:signalUniforms.signalState},transparent:!0,depthWrite:!1,side:T.DoubleSide,vertexShader:`
    varying vec2 pane;
    varying float row;
    void main(){
@@ -62,6 +81,7 @@ function createMirror(o,t){const a=o.position,m=new T.Vector3(0,1,73),i=new T.Ve
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,fragmentShader:`
    uniform sampler2D rearSnow;
+   uniform vec4 signalState;
    varying vec2 pane;
    varying float row;
    void main(){
@@ -69,5 +89,10 @@ function createMirror(o,t){const a=o.position,m=new T.Vector3(0,1,73),i=new T.Ve
     float line=1.-smoothstep(0.,width*.65,abs(fract(row+.5)-.5));
     float snow=texture2D(rearSnow,pane).r;
     vec3 tint=mix(vec3(.028,.023,.019),vec3(.15,.18,.22),smoothstep(.0,.45,snow));
-    gl_FragColor=vec4(tint,mix(.055+line*min(.24,.012/width),.99,snow));
-   }`});n(l,p,[[-622,1120,1560],[622,1120,1560]],[[-548,1566,735],[548,1566,735]]);for(const e of[r,l])batchInterior(e),e.traverse(u=>u.layers.set(e===r?2:3));rearMirror.cam.layers.enable(2),rearMirror.cam.layers.enable(3);for(const e of wings)e.cam.layers.enable(2);return e=>{o.quaternion.copy(e),o.position.set(.258,-1.39,0).applyQuaternion(e),o.position.y+=1.39}}
+    vec2 rim=min(pane,1.-pane);
+    float frit=1.-smoothstep(.012,.026,min(rim.x*2.7,rim.y));
+    float brake=signalState.x*exp(-length((pane-vec2(.5,.015))*vec2(8.,7.)));
+    tint+=vec3(.62,.028,.009)*brake;
+    gl_FragColor=vec4(mix(tint,vec3(.016),frit),
+     mix(mix(.055+.24*brake+line*min(.24,.012/width),.99,snow),1.,frit));
+   }`});l(i,s,[[-622,1120,1560],[622,1120,1560]],[[-548,1566,735],[548,1566,735]]);for(const e of[o,i])batchInterior(e),e.traverse(u=>u.layers.set(e===o?2:3));rearMirror.cam.layers.enable(2),rearMirror.cam.layers.enable(3);for(const e of wings)e.cam.layers.enable(2);return e=>{r.quaternion.copy(e),r.position.set(.258,-1.39,0).applyQuaternion(e),r.position.y+=1.39}}
