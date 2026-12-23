@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/notifications.css?v=3827cbc05734">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
-<link rel="stylesheet" href="styles/touch.css?v=3352495f6e28">
+<link rel="stylesheet" href="styles/touch.css?v=c4591f15f6de">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
 <link rel="stylesheet" href="styles/menus.css?v=ef0cb741aa65">
 <body data-mode="ready">
@@ -97,6 +97,14 @@
   <button data-touch="KeyI">Двигатель</button>
   <button data-touch="pause" aria-label="Пауза">Пауза</button>
   <button data-touch="more" aria-controls="touchTools" aria-expanded="false">Салон</button>
+ </div>
+ <div class="touchQuick">
+  <button data-touch="KeyE" aria-label="Дворники — авто или выключить">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7Q12 1 22 7L18 17Q12 14 6 17Z M12 20L17 9 M15 8L19 10"/></svg>
+  </button>
+  <button data-touch="KeyF" aria-label="Переключить ближний и дальний свет">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5Q8 12 11 19C26 19 26 5 11 5Z M2 7H7 M2 12H6 M2 17H7"/></svg>
+  </button>
  </div>
  <div id="touchTools" hidden>
   <button data-touch="KeyF">Фары</button><button data-touch="KeyF" data-shift>Автосвет</button>
@@ -239,7 +247,7 @@
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
 <script src="src/game/input.js?v=10fd92c9f328"></script>
 <script src="src/game/gamepad.js?v=f5dc982e8473"></script>
-<script src="src/game/touch.js?v=cd770ad1a2fd"></script>
+<script src="src/game/touch.js?v=fe2020967d82"></script>
 <script src="src/game/loop.js?v=cd677ce6f193"></script>
 </body>
 </html>
