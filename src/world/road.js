@@ -217,8 +217,8 @@ float pockets=wet*(1.-glaze)*smoothstep(.48,.91,a*.65+b*.35);
 col*=vec3(1.)-glaze*vec3(.21,.175,.14)+pockets*vec3(.05,.085,.12);
 vec3 micro=normalize(mix(normalize(snowGradient),normal,rough*.38));
 micro=normalize(micro+vec3(cos(driver),0.,-sin(driver))*((l-.5)*.045*glaze));
-float fresnel=dielectricF(dot(viewDir,micro),1.31);
 if(wet>.01){
+ float fresnel=dielectricF(dot(viewDir,micro),1.31);
  vec3 reflected=reflectedSky(reflect(-viewDir,micro),driver,snowDensity,rough);
  reflected*=1.-.72*forestShade;
  float gloss=wet*wet*fresnel*(1.-rough)*(1.-smoothstep(32.,65.,length(pos)));

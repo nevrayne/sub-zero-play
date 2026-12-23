@@ -1,4 +1,4 @@
-const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return e.woods<.32&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(+(foot>.04),switches.filament,+(gear<0),cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,i,r){if(cfg.preset<2||e*e+a*a>81)return;const s=signalUniforms.signalBlockers.value;let t=s[0];for(const o of s){if(!o.z){t=o;break}o.x*o.x+o.y*o.y>t.x*t.x+t.y*t.y&&(t=o)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,i,r)}const beamUniforms={...signalUniforms,beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){if(fuel.filling){this.clean();return}const a=snowAir.rate*canopyExposure(),i=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),s=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const o=t?"y":"x",n=i*(wheels[t].snow||0),m=a*(.002+.021*i)*(1+(t?-r:r))+.076*n,l=this.powder[o],c=this.grit[o];this.powder[o]=clamp(l+e*(m*(1-l)-(s+.009*i)*l),0,1),this.grit[o]=clamp(c+e*(85e-5*i+.004*n)*(1-c),0,1),beamUniforms.lensDepth.value[o]=1.72*this.powder[o]+.82*this.grit[o]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,i=max(0,forward),r=snowAir.rate,s=18+Math.ceil((a-18)/108)*108,t=s-108,o=30+min(15,i*.35),n=winterBlock(a).station-a,m=abs(n)<o||a-t<14&&lampAt(t)||s-a<o&&lampAt(s);if(gear<0||forward<20/3.6||m||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const p=i*1.05;!(s-a<o+p&&lampAt(s)||n>0&&n<o+p)&&snowfallRate(a+p*cos(yaw),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const l=beamUniforms.mainBeam,c=+this.high;l.value+=(c-l.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(l.value-c)<.001&&(l.value=c);const h=beamUniforms.fogBeam;h.value+=(+this.fog-h.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(h.value-+this.fog)<.001&&(h.value=+this.fog);const f=startup.active?startup.lampTime:4,v=T.MathUtils.smoothstep(f,0,.052);beamUniforms.hid.value.set(v*(.43+.57*T.MathUtils.smoothstep(f,.06,2.24)+.42*Math.exp(-f*9)),v*(1-T.MathUtils.smoothstep(f,.06,1.9)));const u=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=u*(chassisPitch-this.pitch),this.roll+=u*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,i=cos(yaw);let r=-1;for(let s=0;s<e.length;s++){const t=8*(s+1);r=max(r,(roadHeight(distance+i*(t+1.92))-a)/t),e[s]=r}}const lowBeams=`
+const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return e.woods<.32&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(+(foot>.04),switches.filament,+(gear<0),cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,s,r){if(cfg.preset<2||e*e+a*a>81)return;const i=signalUniforms.signalBlockers.value;let t=i[0];for(const o of i){if(!o.z){t=o;break}o.x*o.x+o.y*o.y>t.x*t.x+t.y*t.y&&(t=o)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,s,r)}const beamUniforms={...signalUniforms,beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){if(fuel.filling){this.clean();return}const a=snowAir.rate*canopyExposure(),s=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),i=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const o=t?"y":"x",n=s*(wheels[t].snow||0),p=a*(.002+.021*s)*(1+(t?-r:r))+.076*n,l=this.powder[o],c=this.grit[o];this.powder[o]=clamp(l+e*(p*(1-l)-(i+.009*s)*l),0,1),this.grit[o]=clamp(c+e*(85e-5*s+.004*n)*(1-c),0,1),beamUniforms.lensDepth.value[o]=1.72*this.powder[o]+.82*this.grit[o]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,s=max(0,forward),r=snowAir.rate,i=18+Math.ceil((a-18)/108)*108,t=i-108,o=30+min(15,s*.35),n=winterBlock(a).station-a,p=abs(n)<o||a-t<14&&lampAt(t)||i-a<o&&lampAt(i);if(gear<0||forward<20/3.6||p||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const m=s*1.05;!(i-a<o+m&&lampAt(i)||n>0&&n<o+m)&&snowfallRate(a+m*cos(yaw),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const l=beamUniforms.mainBeam,c=+this.high;l.value+=(c-l.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(l.value-c)<.001&&(l.value=c);const f=beamUniforms.fogBeam;f.value+=(+this.fog-f.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(f.value-+this.fog)<.001&&(f.value=+this.fog);const h=startup.active?startup.lampTime:4,v=T.MathUtils.smoothstep(h,0,.052);beamUniforms.hid.value.set(v*(.43+.57*T.MathUtils.smoothstep(h,.06,2.24)+.42*Math.exp(-h*9)),v*(1-T.MathUtils.smoothstep(h,.06,1.9)));const u=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=u*(chassisPitch-this.pitch),this.roll+=u*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,s=cos(yaw);let r=-1;for(let i=0;i<e.length;i++){const t=8*(i+1);r=max(r,(roadHeight(distance+s*(t+1.92))-a)/t),e[i]=r}}const lowBeams=`
 uniform vec2 beamTilt,aimLag,hid,lensDepth;
 uniform float fogBeam;
 const vec3 nightFog=vec3(.068,.070,.083);
@@ -96,6 +96,7 @@ vec3 lampFlux(vec3 p,vec3 source,vec2 axis,vec3 cd,float reach,
 vec3 signals(vec3 point,vec3 normal,vec3 viewDir,float wet,float rough){
  if(abs(point.x)>13.||point.z>15.||point.z< -10.||abs(point.y)>8.)return vec3(0.);
  vec3 p=signalFrame*point,n=signalFrame*normal,v=signalFrame*viewDir;
+ if(p.z<=1.92&&signalState.y<=0.)return vec3(0.);
  vec3 energy=vec3(0.);
  for(int i=0;i<2;i++){
   float s=i==0?-1.:1.;
@@ -181,11 +182,11 @@ vec2 beamVisibility(vec3 p){
 }
 // The projector cut-off controls the long beam. A weaker, broad lobe
 // below it accounts for foreground light from the outer lens and bezel.
-vec3 foregroundFlux(vec3 point,vec3 normal,vec3 eye,float wet,float rough){
+vec3 foregroundLit(vec3 point,vec3 normal,vec3 eye,float wet,float rough,vec2 visible){
  if(point.z> -1.65||point.z< -11.||abs(point.x)>9.)return vec3(0.);
  vec3 p=signalFrame*point,n=signalFrame*normal,v=signalFrame*eye;
  vec3 flux=vec3(0.);
- vec2 visible=beamVisibility(point);
+ if(p.y>=.82)return vec3(0.);
  for(int i=0;i<2;i++){
   float s=i==0?-1.:1.;
   vec3 source=seat(dippedSeat,s);
@@ -193,6 +194,10 @@ vec3 foregroundFlux(vec3 point,vec3 normal,vec3 eye,float wet,float rough){
   flux+=visible[i]*exp(-lensDepth[i])*lampFlux(p,source,vec2(.17*s,-.985),dippedWhite*dippedWhite*(18.*hid.x+5.*mainBeam)*below,8.5,n,v,wet,rough);
  }
  return flux;
+}
+vec3 foregroundFlux(vec3 point,vec3 normal,vec3 eye,float wet,float rough){
+ if(point.z> -1.65||point.z< -11.||abs(point.x)>9.)return vec3(0.);
+ return foregroundLit(point,normal,eye,wet,rough,beamVisibility(point));
 }
 // Fixture positions in the rolling grid refer to the lower housing.
 // The aperture is 1.04 m higher. Use the same distribution for the
@@ -206,7 +211,11 @@ float streetFlux(vec3 delta,float power){
 vec3 headlampLight(vec3 p){
  if(p.z>=-1.6)return vec3(0.);
  vec3 q=signalFrame*p,energy=vec3(0.);
+ // All projector lobes are exactly zero beyond these body-space limits.
+ // Keep the near halo and the wide fog lamps inside the evaluated range.
+ if(q.z< -(mainBeam>0.?226.:90.)&&p.z< -11.)return vec3(0.);
  vec2 visible=beamVisibility(p);
+ if(visible.x+visible.y<=0.)return vec3(0.);
  for(int i=0;i<2;i++){
   float s=i==0?-1.:1.;
   vec3 low=projector(q-seat(dippedSeat,s),s);
@@ -225,7 +234,7 @@ vec3 headlampLight(vec3 p){
   energy+=visible[i]*direct;
  }
 #ifndef SIGNAL_GROUND
- if(p.z> -11.)energy+=.25*foregroundFlux(p,vec3(0.),vec3(0.),0.,1.);
+ if(p.z> -11.)energy+=.25*foregroundLit(p,vec3(0.),vec3(0.),0.,1.,visible);
 #endif
  return sqrt(energy)*exp(-.022*snowDensity*max(0.,-q.z-1.92));
 }
