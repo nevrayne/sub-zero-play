@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SUB ZERO — зимний заезд</title>
 <link rel="license" href="credits.txt">
 <link rel="stylesheet" href="styles/ui.css?v=184d411aea75">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/fuel.css?v=2b88d4b41214">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
+<link rel="stylesheet" href="styles/touch.css?v=dd92c3d45d0c">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -28,6 +29,25 @@
 <div id="fuelHint" role="status" hidden></div>
 <div id="notice" role="status" hidden></div>
 </main>
+<div id="touchDrive" role="group" aria-label="Управление машиной">
+ <div class="touchTop">
+  <button data-touch="pause" aria-label="Пауза">Ⅱ</button>
+  <button data-touch="more" aria-controls="touchTools" aria-expanded="false">Салон</button>
+ </div>
+ <div id="touchTools" hidden>
+  <button data-touch="KeyF">Фары</button><button data-touch="KeyF" data-shift>Автосвет</button>
+  <button data-touch="KeyE">Дворники</button><button data-touch="KeyE" data-shift>Режим</button>
+  <button data-touch="KeyJ">Мигнуть</button><button data-touch="KeyL">Туманки</button>
+  <button data-touch="KeyG">Аварийка</button><button data-touch="KeyM">Звук</button>
+  <button data-touch="KeyH">Интерфейс</button><button data-touch="help">Помощь</button>
+ </div>
+ <button data-touch="turn" aria-label="Руль"><span>‹</span><i></i><span>›</span></button>
+ <div class="touchPedals">
+  <button data-touch="Space">Ручник</button>
+  <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
+ </div>
+ <button data-touch="KeyB" hidden>Заправка</button>
+</div>
 <dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
 <div class="buttons"><button id="padGuide">Xbox</button><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
 <dialog id="graphics"><small class="tag">Sub Zero</small><h2>Настройки</h2>
@@ -115,7 +135,7 @@
 <script src="src/render/glass.js?v=c9c2a8683293"></script>
 <script src="src/render/cabin-lighting.js?v=8bf4026d39a0"></script>
 <script src="src/ui/graphics.js?v=76b2e3baaa1a"></script>
-<script src="src/camera/view.js?v=f502d5171cf5"></script>
+<script src="src/camera/view.js?v=54fa06040904"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
 <script src="src/exterior/tail.js?v=4c296387d169"></script>
@@ -124,19 +144,20 @@
 <script src="src/exterior/evo.js?v=68cf29ee4844"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
-<script src="src/game/state.js?v=dc039ebe3e5c"></script>
+<script src="src/game/state.js?v=290f62c2443f"></script>
 <script src="src/game/fuel.js?v=d2e3cb4dc935"></script>
-<script src="src/ui/preferences.js?v=91efcc4e8257"></script>
+<script src="src/ui/preferences.js?v=9ae5c3b9fc97"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=b27133cb216f"></script>
+<script src="src/ui/hud.js?v=88014dff864f"></script>
 <script src="src/ui/world-scores.js?v=9c7e40e6c43f"></script>
 <script src="src/ui/players.js?v=86ae5f5aea96"></script>
-<script src="src/game/session.js?v=9025373fd845"></script>
-<script src="src/ui/controls.js?v=77ce6998e142"></script>
-<script src="src/ui/settings.js?v=0cc7d0e43fc4"></script>
-<script src="src/ui/actions.js?v=7e022f488f70"></script>
+<script src="src/game/session.js?v=20f7b448f2ff"></script>
+<script src="src/ui/controls.js?v=6a052a8837d8"></script>
+<script src="src/ui/settings.js?v=56974b3d4b46"></script>
+<script src="src/ui/actions.js?v=79f0ea6f756b"></script>
 <script src="src/game/input.js?v=0ec0513d29b6"></script>
-<script src="src/game/gamepad.js?v=6ee9666a0c8f"></script>
+<script src="src/game/gamepad.js?v=c5137fc9b694"></script>
+<script src="src/game/touch.js?v=ad8c05ba8175"></script>
 <script src="src/game/loop.js?v=a67761b03cb2"></script>
 </body>
 </html>
