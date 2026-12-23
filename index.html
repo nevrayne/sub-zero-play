@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="styles/notifications.css?v=2c28e41482f3">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
 <link rel="stylesheet" href="styles/touch.css?v=c0c028adde8c">
-<link rel="stylesheet" href="styles/media.css?v=2bef46f2eb96">
+<link rel="stylesheet" href="styles/media.css?v=3904ede1507c">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -34,6 +34,7 @@
  <div class="mediaHead"><h2 id="mediaTitle">Моя музыка</h2><button id="closeMedia">Закрыть <kbd>Esc</kbd></button></div>
  <div id="musicPage">
   <div id="nowPlaying">
+   <div class="deckTop"><small id="discNumber">USB</small><span id="vu" aria-hidden="true"></span></div>
    <strong id="trackName">Плейлист пуст</strong>
    <input type="range" id="trackSeek" aria-label="Позиция" min="0" max="1000" value="0">
    <div class="transport">
@@ -44,6 +45,16 @@
    </div>
   </div>
   <label>Музыка<input type="range" id="musicLevel" min="0" max="100"><output id="musicValue"></output></label>
+  <div class="playOptions">
+   <button id="shuffle" aria-pressed="false">Вразброс</button>
+   <button id="repeatSong" aria-pressed="false">Повтор трека</button>
+   <button id="eqToggle" aria-expanded="false" aria-controls="equalizer">Акустика</button>
+  </div>
+  <div id="equalizer" hidden>
+   <div class="playOptions"><select id="eqPreset" aria-label="Пресет эквалайзера"></select><button id="eqBypass" aria-pressed="false">Без обработки</button></div>
+   <div id="eqBars"></div>
+  </div>
+  <p id="musicKeys"></p>
   <div id="queue"></div>
   <input id="musicFiles" type="file" accept="audio/*,.mp3,.flac,.ogg,.wav,.m4a,.opus,.aac" multiple hidden>
   <div class="buttons"><button id="addMusic">＋ Добавить треки</button></div>
@@ -79,6 +90,8 @@
   <button data-touch="KeyE">Дворники</button><button data-touch="KeyE" data-shift>Режим</button>
   <button data-touch="KeyJ">Мигнуть</button><button data-touch="KeyL">Туманки</button>
   <button data-touch="KeyG">Аварийка</button><button data-touch="KeyM">Звук</button>
+  <button data-touch="Digit6">Магнитола</button><button data-touch="Digit1">Назад ♫</button><button data-touch="Digit2">Играть / пауза</button>
+  <button data-touch="Digit3">Вперёд ♫</button><button data-touch="Minus">Тише</button><button data-touch="Equal">Громче</button>
   <button data-touch="KeyH">Интерфейс</button><button data-touch="help">Помощь</button>
  </div>
  <button data-touch="turn" aria-label="Руль"><span>‹</span><i></i><span>›</span></button>
@@ -145,7 +158,7 @@
 <script src="src/cockpit/hands.js?v=734d597ba809"></script>
 <script src="src/cockpit/cluster.js?v=ec51737405d2"></script>
 <script src="src/cockpit/steering.js?v=00e447290ba9"></script>
-<script src="src/cockpit/dashboard.js?v=b1cb9a6c4bde"></script>
+<script src="src/cockpit/dashboard.js?v=f6c319e196a6"></script>
 <script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
 <script src="src/cockpit/cabin.js?v=6071957ccd31"></script>
 <script src="src/cockpit/bonnet-snow.js?v=39821de54f10"></script>
@@ -175,7 +188,7 @@
 <script src="src/render/glass.js?v=c9c2a8683293"></script>
 <script src="src/render/cabin-lighting.js?v=8bf4026d39a0"></script>
 <script src="src/ui/graphics.js?v=76b2e3baaa1a"></script>
-<script src="src/camera/view.js?v=54fa06040904"></script>
+<script src="src/camera/view.js?v=9af17581efa8"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
 <script src="src/exterior/tail.js?v=4c296387d169"></script>
@@ -186,7 +199,7 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=4b4fdc6b5d6e"></script>
-<script src="src/ui/preferences.js?v=fd5dcca4a12b"></script>
+<script src="src/ui/preferences.js?v=ced0252952be"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
 <script src="src/ui/hud.js?v=5b2e3f9bab17"></script>
 <script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
@@ -194,12 +207,14 @@
 <script src="src/game/session.js?v=d5969fc0cc15"></script>
 <script src="src/ui/controls.js?v=00510e1ae208"></script>
 <script src="src/ui/settings.js?v=56974b3d4b46"></script>
-<script src="src/ui/actions.js?v=3d6aba17ed81"></script>
+<script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/recorder.js?v=247fe39663fa"></script>
-<script src="src/ui/media.js?v=a8f2f2f49249"></script>
-<script src="src/audio/music.js?v=f79a0596c85f"></script>
-<script src="src/game/input.js?v=714e04c6efe8"></script>
+<script src="src/ui/media.js?v=e96199f1ca7f"></script>
+<script src="src/audio/tags.js?v=07fe597e1667"></script>
+<script src="src/audio/stereo.js?v=4919a2b43601"></script>
+<script src="src/audio/music.js?v=92b808cf5e13"></script>
+<script src="src/game/input.js?v=bcfe0dca9a8e"></script>
 <script src="src/game/gamepad.js?v=2fca9e0aed55"></script>
 <script src="src/game/touch.js?v=de19dcdc2c59"></script>
 <script src="src/game/loop.js?v=f61ac9a19e42"></script>
