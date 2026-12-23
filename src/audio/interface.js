@@ -1,0 +1,1 @@
+function clickTone(n=540){if(muted||!ui.effects||!ui.volume||!window.AudioContext)return;audio||sound();let e=audio.createOscillator(),i=audio.createGain(),t=audio.currentTime;e.frequency.value=n,i.gain.value=8e-6*ui.effects*ui.volume,i.gain.exponentialRampToValueAtTime(1e-5,t+.1),e.connect(i),i.connect(audio.destination),e.start(),e.stop(t+.11)}

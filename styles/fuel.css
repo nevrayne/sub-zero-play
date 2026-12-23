@@ -1,0 +1,1 @@
+#fuelHint.low{color:#ffb559}#fuelHint{position:absolute;top:5vh;left:5vw;max-width:60vw;background:#040c18e6;color:var(--ice);border-left:3px solid currentColor;padding:.68em .95em;font-size:.94em}body:not([data-mode=drive]) #fuelHint{display:none}@media(max-width:540px){#fuelHint{max-width:90vw}}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUB ZERO — зимний заезд</title>
+<link rel="license" href="credits.txt">
+<link rel="stylesheet" href="styles/ui.css?v=184d411aea75">
+<link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
+<link rel="stylesheet" href="styles/fuel.css?v=2b88d4b41214">
+<link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
+<body data-mode="ready">
+<canvas id="view"></canvas><canvas id="cab" hidden></canvas>
+<div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
+<div id="impactTitle" role="status" hidden><span></span></div>
+<main>
+<header><div class="brand"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path id="ice" d="M0 -19V19M-5 -14L0 -9L5 -14M-5 14L0 9L5 14"/><use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/></svg><span id="brandName">SUB ZERO</span></div>
+<div class="record"><small>Личный рекорд</small><span id="personalBest"></span></div></header>
+<section id="start">
+<h1 class="logo">SUB ZERO</h1>
+<p>Проедь как можно дальше.<br>Врежешься или застрянешь в снегу — всё, приехали.</p>
+<button class="primary" data-act="go">Поехали <kbd id="gas">W</kbd></button>
+<div class="playerActions"><button id="showLeaders">Лидеры</button><span id="playerName"></span></div>
+</section>
+<section id="dialog" hidden>
+<small class="tag" id="caption"></small><h2 id="reason"></h2>
+<div id="result"></div><div id="action"></div>
+</section>
+<footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
+<button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
+<div id="fuelHint" role="status" hidden></div>
+<div id="notice" role="status" hidden></div>
+</main>
+<dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
+<div class="buttons"><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
+<dialog id="graphics"><small class="tag">Sub Zero</small><h2>Настройки</h2>
+<nav aria-label="Разделы настроек"><button data-tab="video">Изображение</button><button data-tab="audioTab">Звук</button><button data-tab="interfaceTab">Интерфейс</button></nav>
+<article id="video">
+<label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
+<p id="details"></p>
+<label>Стиль изображения<select id="imageMode" aria-describedby="imageHint"><option value="0">Естественный</option><option value="1">Реалистичный</option><option value="2">Экшен-камера</option></select></label>
+<p id="imageHint"></p>
+<label>Ограничение FPS<select id="limit"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
+<label>Угол обзора<input id="fov" type="range" min="48" max="70"><output id="fovOut" for="fov"></output></label>
+<label>Покачивание камеры<input id="motion" type="range" min="0" max="100" step="5" aria-describedby="motionHint"><output id="motionOut" for="motion"></output></label>
+<p id="motionHint"></p></article>
+<article id="audioTab" hidden></article><article id="interfaceTab" hidden></article>
+<div class="buttons"><button id="restore">Сбросить раздел</button><button class="primary" id="done">Готово <kbd>Esc</kbd></button></div>
+</dialog>
+<dialog id="playerSetup" aria-label="Новый игрок">
+<div id="chooseCountry">
+<small class="tag">Новый игрок · 1 / 2</small><h2>Выбери страну</h2>
+<input id="countrySearch" type="search" aria-label="Поиск страны" placeholder="Название или код страны" autofocus>
+<div id="countryList"></div>
+</div>
+<div id="chooseName" hidden>
+<small class="tag">Новый игрок · 2 / 2</small><h2>Введи никнейм</h2>
+<div id="chosenCountry"></div>
+<form id="playerForm">
+<input id="nickname" aria-label="Никнейм" placeholder="Никнейм" autocomplete="off" required maxlength="20" aria-describedby="nameHint">
+<p id="nameHint">3–20 символов · Буквы, цифры, дефис и подчёркивание.<br>Профиль хранится в браузере. Никнейм, страна и лучший заезд будут видны в мировом рейтинге.</p>
+<div class="buttons"><button type="button" id="changeCountry">Назад</button><button class="primary">Продолжить</button></div>
+</form></div>
+</dialog>
+<dialog id="leaders" aria-labelledby="leadersHeading">
+<small class="tag">Мировой рейтинг · Топ-100</small><h2 id="leadersHeading">Лидеры</h2>
+<p id="scoreStatus" role="status"></p>
+<strong id="myRank"></strong>
+<div id="ranking"><div id="globalRows"></div><div id="pinnedRow"></div><div id="localRow"></div></div>
+<button id="joinScores" hidden>Публиковать никнейм, страну и новые рекорды</button>
+<div class="buttons"><button id="refreshScores">Обновить</button><button class="primary" id="closeLeaders">Назад <kbd>Esc</kbd></button></div>
+</dialog>
+<script src="vendor/three/three.min.js?v=170c6789f432"></script>
+<script src="assets/textures/materials.js?v=559b6902fb24"></script>
+<script src="src/render/context.js?v=263006c4cc26"></script>
+<script src="src/world/surface.js?v=29537e1ad208"></script>
+<script src="src/world/forest.js?v=2eb7ff0fd250"></script>
+<script src="src/world/headlights.js?v=30e74214c334"></script>
+<script src="src/world/road.js?v=2c6f0dc3e3ef"></script>
+<script src="assets/ru-signs.js?v=a086b610517e"></script>
+<script src="src/world/signs.js?v=dbeaded6c82f"></script>
+<script src="src/world/station.js?v=77130f882c81"></script>
+<script src="src/world/snowpack.js?v=81328affc6a4"></script>
+<script src="src/world/wind.js?v=7863c565afa6"></script>
+<script src="src/world/trees.js?v=f8a5be9029d3"></script>
+<script src="src/world/spray.js?v=44723ccaa94e"></script>
+<script src="src/cockpit/cockpit.js?v=fef28b56a8ff"></script>
+<script src="src/cockpit/hands.js?v=734d597ba809"></script>
+<script src="src/cockpit/cluster.js?v=ff9b6ec72718"></script>
+<script src="src/cockpit/steering.js?v=00e447290ba9"></script>
+<script src="src/cockpit/dashboard.js?v=0ff196f491b2"></script>
+<script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
+<script src="src/cockpit/cabin.js?v=6071957ccd31"></script>
+<script src="src/cockpit/bonnet-snow.js?v=39821de54f10"></script>
+<script src="src/exterior/paint.js?v=14fe0cea3f9d"></script>
+<script src="src/cockpit/bonnet.js?v=89ba65d9ddd3"></script>
+<script src="src/world/glass-snow.js?v=b966ca8b0503"></script>
+<script src="src/cockpit/mirrors.js?v=f48790449dbf"></script>
+<script src="src/cockpit/interior.js?v=949516183989"></script>
+<script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
+<script src="assets/audio/controls.js?v=5acbd50a539e"></script>
+<script src="assets/audio/foley.js?v=d4d3f898bbf0"></script>
+<script src="assets/audio/details.js?v=fd19a710bc8f"></script>
+<script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
+<script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
+<script src="src/audio/foley.js?v=70ee43ea690c"></script>
+<script src="src/audio/transmission.js?v=2256c7bc4898"></script>
+<script src="src/audio/motor.js?v=8562b29f09c8"></script>
+<script src="src/audio/surroundings.js?v=bce7d0d1832f"></script>
+<script src="src/audio/tyres.js?v=a0f521bcd7af"></script>
+<script src="src/audio/engine.js?v=1ca47495a46f"></script>
+<script src="src/physics/vehicle.js?v=5712a4511ecb"></script>
+<script src="src/cockpit/wipers.js?v=acd03388f96b"></script>
+<script src="src/world/weather.js?v=4836e6949c26"></script>
+<script src="src/world/windscreen-snow.js?v=eb0acdecb29e"></script>
+<script src="src/render/postprocess.js?v=ac9fe58a9e52"></script>
+<script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
+<script src="src/render/glass.js?v=c9c2a8683293"></script>
+<script src="src/render/cabin-lighting.js?v=8bf4026d39a0"></script>
+<script src="src/ui/graphics.js?v=cf9eda2fecce"></script>
+<script src="src/camera/view.js?v=de85229f7966"></script>
+<script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
+<script src="src/exterior/nose.js?v=e99da583ed76"></script>
+<script src="src/exterior/tail.js?v=4c296387d169"></script>
+<script src="src/exterior/reflections.js?v=9e08469c33b4"></script>
+<script src="src/exterior/finish.js?v=9e116fb412d3"></script>
+<script src="src/exterior/evo.js?v=68cf29ee4844"></script>
+<script src="src/audio/impact-audio.js?v=b47d2e7d498c"></script>
+<script src="src/game/impact.js?v=3c60af8a60f2"></script>
+<script src="src/game/state.js?v=fe64ac1b952c"></script>
+<script src="src/game/fuel.js?v=0b1d6504c1de"></script>
+<script src="src/ui/preferences.js?v=345501c72865"></script>
+<script src="src/audio/interface.js?v=bb9a56b21e55"></script>
+<script src="src/ui/hud.js?v=b27133cb216f"></script>
+<script src="src/ui/world-scores.js?v=9c7e40e6c43f"></script>
+<script src="src/ui/players.js?v=86ae5f5aea96"></script>
+<script src="src/game/session.js?v=cab607f957e8"></script>
+<script src="src/ui/controls.js?v=df64b277cbc7"></script>
+<script src="src/ui/settings.js?v=26a71d3d51b8"></script>
+<script src="src/ui/actions.js?v=7e022f488f70"></script>
+<script src="src/game/input.js?v=5ecaa676b201"></script>
+<script src="src/game/loop.js?v=61e041ba8dd0"></script>
+</body>
+</html>

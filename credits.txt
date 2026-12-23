@@ -1,0 +1,20 @@
+Sub Zero
+
+Engine and intake sounds — edited, filtered, mixed and looped excerpts.
+Max Cadenasso — 1995 Mitsubishi Eclipse GSX Stock Acceleration DSM 4G63T
+https://commons.wikimedia.org/wiki/File:Mitsubishi_Eclipse_-_engine_and_exhaust_sound_(YouTube_fBWWURz6LdM).opus
+prone — Evo VI Noise
+https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_Evolution_VI_-_engine_and_exhaust_sound_(YouTube_p2UANOqploM).opus
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+Exhaust sounds — edited, filtered and looped excerpts.
+Antti Leppänen — Mitsubishi Lancer Evo IX Jyväskylän Talviralli 2023 Kuohu
+https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_Evo_IX_Jyv%C3%A4skyl%C3%A4n_Talviralli_2023_Kuohu.opus
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Ziph — Some sounds, CC0 https://opengameart.org/content/some-sounds-0
+Textures — ambientCG, CC0 https://ambientcg.com/
+Three.js — vendor/three/THREE-LICENSE.txt
+SMAA — vendor/smaa/SMAA-LICENSE.txt
+flag-icons — vendor/flags/LICENSE
+Onest, Unbounded, IBM Plex Mono — SIL OFL in assets/fonts/

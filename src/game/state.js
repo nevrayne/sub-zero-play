@@ -1,0 +1,1 @@
+let slip=0,mode="ready",speed=0,offset=0,distance=0,steer=0,rpm=850,gear=1,bounce=0,wipePhase=0,wiping=!1,muted=!1,keys=new Set,audio,best=0,elapsed=0,peak=0,kilometer=0,passed=!1,noticeTimer,countFrame,waiting,previousMode;
