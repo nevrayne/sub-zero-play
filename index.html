@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/fuel.css?v=2b88d4b41214">
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
-<link rel="stylesheet" href="styles/touch.css?v=dd92c3d45d0c">
+<link rel="stylesheet" href="styles/touch.css?v=580530dd5cff">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -27,10 +27,12 @@
 <footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 <div id="fuelHint" role="status" hidden></div>
+<div id="ignitionHint" hidden></div>
 <div id="notice" role="status" hidden></div>
 </main>
 <div id="touchDrive" role="group" aria-label="Управление машиной">
  <div class="touchTop">
+  <button data-touch="KeyI">Двигатель</button>
   <button data-touch="pause" aria-label="Пауза">Ⅱ</button>
   <button data-touch="more" aria-controls="touchTools" aria-expanded="false">Салон</button>
  </div>
@@ -103,7 +105,7 @@
 <script src="src/world/spray.js?v=4a004f27baf6"></script>
 <script src="src/cockpit/cockpit.js?v=219853661026"></script>
 <script src="src/cockpit/hands.js?v=734d597ba809"></script>
-<script src="src/cockpit/cluster.js?v=ff9b6ec72718"></script>
+<script src="src/cockpit/cluster.js?v=ec51737405d2"></script>
 <script src="src/cockpit/steering.js?v=00e447290ba9"></script>
 <script src="src/cockpit/dashboard.js?v=0ff196f491b2"></script>
 <script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
@@ -144,20 +146,20 @@
 <script src="src/exterior/evo.js?v=68cf29ee4844"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
-<script src="src/game/state.js?v=290f62c2443f"></script>
+<script src="src/game/state.js?v=1ea48084fa12"></script>
 <script src="src/game/fuel.js?v=d2e3cb4dc935"></script>
-<script src="src/ui/preferences.js?v=9ae5c3b9fc97"></script>
+<script src="src/ui/preferences.js?v=bbe00279249c"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=88014dff864f"></script>
+<script src="src/ui/hud.js?v=c9ac710564d0"></script>
 <script src="src/ui/world-scores.js?v=9c7e40e6c43f"></script>
 <script src="src/ui/players.js?v=86ae5f5aea96"></script>
-<script src="src/game/session.js?v=20f7b448f2ff"></script>
-<script src="src/ui/controls.js?v=6a052a8837d8"></script>
+<script src="src/game/session.js?v=24b198f5cc3b"></script>
+<script src="src/ui/controls.js?v=b8777bdfff7a"></script>
 <script src="src/ui/settings.js?v=56974b3d4b46"></script>
 <script src="src/ui/actions.js?v=79f0ea6f756b"></script>
-<script src="src/game/input.js?v=0ec0513d29b6"></script>
-<script src="src/game/gamepad.js?v=c5137fc9b694"></script>
-<script src="src/game/touch.js?v=ad8c05ba8175"></script>
-<script src="src/game/loop.js?v=a67761b03cb2"></script>
+<script src="src/game/input.js?v=453027ddd8fa"></script>
+<script src="src/game/gamepad.js?v=ea80448822c8"></script>
+<script src="src/game/touch.js?v=6c047089709f"></script>
+<script src="src/game/loop.js?v=6c46e9ce1ac6"></script>
 </body>
 </html>
