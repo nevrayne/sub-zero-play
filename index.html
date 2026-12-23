@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles/players.css?v=79fe24e89ac3">
 <link rel="stylesheet" href="styles/touch.css?v=29a47729caaf">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
+<link rel="stylesheet" href="styles/menus.css?v=a0114bc9d814">
 <body data-mode="ready">
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
@@ -17,8 +18,8 @@
 <div class="record"><small>Личный рекорд</small><span id="personalBest"></span></div></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
-<p>Проедь как можно дальше.<br>Врежешься или застрянешь в снегу — всё, приехали.</p>
-<button class="primary" data-act="go">Поехали <kbd id="gas">W</kbd></button>
+<p>Проедь как можно дальше.<br>Избегай столкновений и глубокого снега.</p>
+<button class="primary" data-act="go">Начать заезд <kbd id="gas">W</kbd></button>
 <div class="playerActions"><button id="showLeaders">Лидеры</button><span id="playerName"></span></div>
 </section>
 <section id="dialog" hidden>
@@ -94,12 +95,12 @@
 <div id="touchDrive" role="group" aria-label="Управление машиной">
  <div class="touchTop">
   <button data-touch="KeyI">Двигатель</button>
-  <button data-touch="pause" aria-label="Пауза">Ⅱ</button>
+  <button data-touch="pause" aria-label="Пауза">Пауза</button>
   <button data-touch="more" aria-controls="touchTools" aria-expanded="false">Салон</button>
  </div>
  <div id="touchTools" hidden>
   <button data-touch="KeyF">Фары</button><button data-touch="KeyF" data-shift>Автосвет</button>
-  <button data-touch="KeyE">Дворники</button><button data-touch="KeyE" data-shift>Режим</button>
+  <button data-touch="KeyE">Дворники</button><button data-touch="KeyE" data-shift>Режим дворников</button>
   <button data-touch="KeyJ">Мигнуть</button><button data-touch="KeyL">Туманки</button>
   <button data-touch="KeyG">Аварийка</button><button data-touch="KeyM">Звук</button>
   <button data-touch="Digit5">Сохранить клип</button>
@@ -138,8 +139,9 @@
 <div class="buttons"><button id="restore">Сбросить раздел</button><button class="primary" id="done">Готово <kbd>Esc</kbd></button></div>
 </dialog>
 <dialog id="playerSetup" aria-label="Новый игрок">
-<div id="chooseCountry">
+<div id="chooseCountry" tabindex="-1">
 <small class="tag">Новый игрок · 1 / 2</small><h2>Выбери страну</h2>
+<p>Флаг появится рядом с твоим именем в рейтинге.</p>
 <input id="countrySearch" type="search" aria-label="Поиск страны" placeholder="Название или код страны" autofocus>
 <div id="countryList"></div>
 </div>
@@ -221,11 +223,11 @@
 <script src="src/game/fuel.js?v=4b4fdc6b5d6e"></script>
 <script src="src/ui/preferences.js?v=303789d7851e"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=bf9f63cc2a11"></script>
+<script src="src/ui/hud.js?v=e3b684c71dd3"></script>
 <script src="src/ui/world-scores.js?v=e8b26c12c0fb"></script>
-<script src="src/ui/players.js?v=74cbec230242"></script>
-<script src="src/game/session.js?v=09867fdf566e"></script>
-<script src="src/ui/controls.js?v=00510e1ae208"></script>
+<script src="src/ui/players.js?v=2de8f6de6388"></script>
+<script src="src/game/session.js?v=bf0402ddefec"></script>
+<script src="src/ui/controls.js?v=c11d4dbbebc7"></script>
 <script src="src/ui/settings.js?v=078f4d9e85ff"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -237,7 +239,7 @@
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
 <script src="src/game/input.js?v=3a217ec3359d"></script>
 <script src="src/game/gamepad.js?v=9ed6b74f1a9c"></script>
-<script src="src/game/touch.js?v=1d0be9714cfb"></script>
+<script src="src/game/touch.js?v=5a4b58899d09"></script>
 <script src="src/game/loop.js?v=872b1597698e"></script>
 </body>
 </html>
