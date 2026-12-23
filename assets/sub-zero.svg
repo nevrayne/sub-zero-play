@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <g transform="matrix(1 0 -.2 1 20 0)" fill="#ff6943">
+    <path id="turn" d="M0 64V33Q0 0 33 0H100L78 22H34Q23 22 23 34V41L62 32L39 55Z"/>
+    <use href="#turn" transform="rotate(180 50 50)" fill="#f5f8ff"/>
+  </g>
+</svg>
