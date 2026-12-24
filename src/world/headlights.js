@@ -1,4 +1,4 @@
-const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return e.woods<.32&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(+(foot>.04),switches.filament,+(gear<0),cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,s,r){if(cfg.preset<2||e*e+a*a>81)return;const i=signalUniforms.signalBlockers.value;let t=i[0];for(const o of i){if(!o.z){t=o;break}o.x*o.x+o.y*o.y>t.x*t.x+t.y*t.y&&(t=o)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,s,r)}const beamUniforms={...signalUniforms,beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){if(fuel.filling){this.clean();return}const a=snowAir.rate*canopyExposure(),s=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),i=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const o=t?"y":"x",n=s*(wheels[t].snow||0),p=a*(.002+.021*s)*(1+(t?-r:r))+.076*n,l=this.powder[o],c=this.grit[o];this.powder[o]=clamp(l+e*(p*(1-l)-(i+.009*s)*l),0,1),this.grit[o]=clamp(c+e*(85e-5*s+.004*n)*(1-c),0,1),beamUniforms.lensDepth.value[o]=1.72*this.powder[o]+.82*this.grit[o]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,s=max(0,forward),r=snowAir.rate,i=18+Math.ceil((a-18)/108)*108,t=i-108,o=30+min(15,s*.35),n=winterBlock(a).station-a,p=abs(n)<o||a-t<14&&lampAt(t)||i-a<o&&lampAt(i);if(gear<0||forward<20/3.6||p||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const m=s*1.05;!(i-a<o+m&&lampAt(i)||n>0&&n<o+m)&&snowfallRate(a+m*cos(yaw),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const l=beamUniforms.mainBeam,c=+this.high;l.value+=(c-l.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(l.value-c)<.001&&(l.value=c);const f=beamUniforms.fogBeam;f.value+=(+this.fog-f.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(f.value-+this.fog)<.001&&(f.value=+this.fog);const h=startup.active?startup.lampTime:4,v=T.MathUtils.smoothstep(h,0,.052);beamUniforms.hid.value.set(v*(.43+.57*T.MathUtils.smoothstep(h,.06,2.24)+.42*Math.exp(-h*9)),v*(1-T.MathUtils.smoothstep(h,.06,1.9)));const u=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=u*(chassisPitch-this.pitch),this.roll+=u*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,s=cos(yaw);let r=-1;for(let i=0;i<e.length;i++){const t=8*(i+1);r=max(r,(roadHeight(distance+s*(t+1.92))-a)/t),e[i]=r}}const lowBeams=`
+const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return e.woods<.32&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(switches.stopLight,switches.filament,switches.reverseLight,cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,s,r){if(cfg.preset<2||e*e+a*a>81)return;const i=signalUniforms.signalBlockers.value;let t=i[0];for(const o of i){if(!o.z){t=o;break}o.x*o.x+o.y*o.y>t.x*t.x+t.y*t.y&&(t=o)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,s,r)}const beamUniforms={...signalUniforms,streetAxes:{value:Array.from({length:9},()=>new T.Vector2)},beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){if(fuel.filling){this.clean();return}const a=snowAir.rate*canopyExposure(),s=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),i=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const o=t?"y":"x",n=s*(wheels[t].snow||0),f=a*(.002+.021*s)*(1+(t?-r:r))+.076*n,l=this.powder[o],c=this.grit[o];this.powder[o]=clamp(l+e*(f*(1-l)-(i+.009*s)*l),0,1),this.grit[o]=clamp(c+e*(85e-5*s+.004*n)*(1-c),0,1),beamUniforms.lensDepth.value[o]=1.72*this.powder[o]+.82*this.grit[o]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,s=max(0,forward),r=snowAir.rate,i=18+Math.ceil((a-18)/108)*108,t=i-108,o=30+min(15,s*.35),n=winterBlock(a).station-a,f=abs(n)<o||a-t<14&&lampAt(t)||i-a<o&&lampAt(i);if(gear<0||forward<20/3.6||f||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const p=s*1.05;!(i-a<o+p&&lampAt(i)||n>0&&n<o+p)&&snowfallRate(a+p*cos(yaw),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const l=beamUniforms.mainBeam,c=+this.high;l.value+=(c-l.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(l.value-c)<.001&&(l.value=c);const h=beamUniforms.fogBeam;h.value+=(+this.fog-h.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(h.value-+this.fog)<.001&&(h.value=+this.fog);const v=startup.active?startup.lampTime:4,m=T.MathUtils.smoothstep(v,0,.052);beamUniforms.hid.value.set(m*(.43+.57*T.MathUtils.smoothstep(v,.06,2.24)+.42*Math.exp(-v*9)),m*(1-T.MathUtils.smoothstep(v,.06,1.9)));const d=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=d*(chassisPitch-this.pitch),this.roll+=d*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,s=cos(yaw);let r=-1;for(let i=0;i<e.length;i++){const t=8*(i+1);r=max(r,(roadHeight(distance+s*(t+1.92))-a)/t),e[i]=r}}const lowBeams=`
 uniform vec2 beamTilt,aimLag,hid,lensDepth;
 uniform float fogBeam;
 const vec3 nightFog=vec3(.068,.070,.083);
@@ -31,7 +31,7 @@ vec3 projector(vec3 ray,float side){
  float focus=1./(1.+62.*az*az+625.*(below-.016)*(below-.016));
  float fill=1.-smoothstep(.105,.38,below);
  float field=fan*(.35*fill+.63*focus+.115*shoulder*fill);
- float range=smoothstep(.2,2.,d)*(1.-smoothstep(54.,88.,d))/(1.+.00135*d*d);
+ float range=smoothstep(.2,2.,d)*(1.-smoothstep(54.,88.,d))/(1.+.00135*dot(ray,ray));
  vec3 tint=mix(dippedWhite,vec3(.93,1.,1.16),hid.y);
  vec3 mask=tint*tint*shade+vec3(.033,.019,.17)*edge;
  return mask*hid.x*field*field*range;
@@ -44,7 +44,7 @@ float highProjector(vec3 ray,float side){
  float core=1./(1.+151.*spread);
  float skirt=1.-smoothstep(.065,.30,sqrt(spread));
  float field=(.14+.86*core)*skirt;
- return .69*field*field*smoothstep(.5,2.,d)*(1.-smoothstep(182.,224.,d))/(1.+.00048*d*d);
+ return .69*field*field*smoothstep(.5,2.,d)*(1.-smoothstep(182.,224.,d))/(1.+.00048*dot(ray,ray));
 }
 float fogProjector(vec3 ray,float side){
  float d=-ray.z;
@@ -60,6 +60,10 @@ uniform vec4 signalState; // brake, incandescent turn output, reverse, preset
 uniform vec4 signalBlockers[4]; // road x,z, radius, height of top
 const vec3 ruby=vec3(1.,.008,.003);
 const vec3 amber=vec3(1.,.265,.008);
+const vec3 reverseWhite=vec3(1.,.92,.76);
+vec3 turnLight(float level){
+ return level*mix(vec3(1.,.14,.003),amber,smoothstep(.04,.9,level));
+}
 float signalVisibility(vec3 source,vec3 ray){
  float visible=1.;
  if(signalState.w>1.5){
@@ -76,7 +80,7 @@ float signalVisibility(vec3 source,vec3 ray){
  return visible;
 }
 vec3 lampFlux(vec3 p,vec3 source,vec2 axis,vec3 cd,float reach,
-              vec3 n,vec3 v,float wet,float rough){
+              vec3 n,vec3 v,float wet,float rough,vec3 albedo){
  vec3 ray=p-source;
  float d2=dot(ray,ray);
  if(d2>=reach*reach)return vec3(0.);
@@ -85,42 +89,50 @@ vec3 lampFlux(vec3 p,vec3 source,vec2 axis,vec3 cd,float reach,
  if(facing<=0.)return vec3(0.);
  float lobe=smoothstep(0.,.48,facing)*(.22+.78*facing*facing)/(1.+3.*dir.y*dir.y);
  float range=1.-smoothstep(.41,1.,d2/(reach*reach));
- float response=dot(n,n)<.01?1.:max(0.,dot(n,-dir));
+ vec3 response=albedo*(dot(n,n)<.01?1.:max(0.,dot(n,-dir)));
 #ifdef SIGNAL_GROUND
  if(wet>.01&&signalState.w>.5)
-  response+=wet*3.14*fixtureSpecular(n,v,-dir,rough,1.31,d2);
+  response+=vec3(wet*min(8.,3.14159265*fixtureSpecular(n,v,-dir,rough,1.31,d2)));
 #endif
  float visibility=signalVisibility(source*signalFrame,ray*signalFrame);
  return cd*(.066*lobe*range*visibility*response/(d2+.048));
 }
-vec3 signals(vec3 point,vec3 normal,vec3 viewDir,float wet,float rough){
+vec3 signals(vec3 point,vec3 normal,vec3 viewDir,float wet,float rough,vec3 albedo){
  if(abs(point.x)>13.||point.z>15.||point.z< -10.||abs(point.y)>8.)return vec3(0.);
  vec3 p=signalFrame*point,n=signalFrame*normal,v=signalFrame*viewDir;
  if(p.z<=1.92&&signalState.y<=0.)return vec3(0.);
  vec3 energy=vec3(0.);
+ float brake=signalState.x;
+ if(brake>0.&&p.z>2.42)
+  energy+=lampFlux(p,vec3(0.,1.051,1.76),vec2(0.,1.),
+   ruby*brake*24.*smoothstep(2.42,3.02,p.z),8.5,n,v,wet,rough,albedo);
  for(int i=0;i<2;i++){
   float s=i==0?-1.:1.;
   if(p.z>1.92){
    float aft=smoothstep(1.92,2.7,p.z);
-   float brake=signalState.x;
-   energy+=lampFlux(p,vec3(.617*s,.781,2.39),vec2(.17*s,.985),ruby*(10.+65.*brake)*aft,4.6+3.4*brake,n,v,wet,rough);
+   vec3 red=ruby*(5.+35.*brake)*aft;
+   energy+=lampFlux(p,vec3(.549*s,.784,2.42),vec2(.092*s,.996),red,8.,n,v,wet,rough,albedo);
+   energy+=lampFlux(p,vec3(.685*s,.777,2.39),vec2(.315*s,.949),red,8.,n,v,wet,rough,albedo);
    if(signalState.z>0.)
-    energy+=lampFlux(p,vec3(.456*s,.677,2.41),vec2(.055*s,.998),vec3(1.,.94,.83)*102.*aft,12.,n,v,wet,rough);
+    energy+=lampFlux(p,vec3(.456*s,.677,2.41),vec2(.055*s,.998),reverseWhite*102.*aft*signalState.z,12.,n,v,wet,rough,albedo);
   }
   if(signalState.y>0.){
-   vec3 turn=amber*signalState.y;
+   vec3 turn=turnLight(signalState.y);
    // Wrap-around corners emit aft/forward and outboard. Clip the
    // inboard half-space to avoid shining through the boot or engine.
    float outboard=smoothstep(.78,1.14,s*p.x);
    if(p.z>2.25||outboard>0.)
-    energy+=lampFlux(p,vec3(.716*s,.658,2.36),vec2(.46*s,.888),turn*52.*max(outboard,smoothstep(2.25,2.63,p.z)),7.,n,v,wet,rough);
+    energy+=lampFlux(p,vec3(.716*s,.658,2.36),vec2(.46*s,.888),turn*52.*max(outboard,smoothstep(2.25,2.63,p.z)),7.,n,v,wet,rough,albedo);
    if(p.z< -1.66||outboard>0.)
-    energy+=lampFlux(p,vec3(.77*s,.656,-1.79),vec2(.59*s,-.807),turn*56.*max(outboard,smoothstep(1.66,2.11,-p.z)),7.,n,v,wet,rough);
+    energy+=lampFlux(p,vec3(.77*s,.656,-1.79),vec2(.59*s,-.807),turn*56.*max(outboard,smoothstep(1.66,2.11,-p.z)),7.,n,v,wet,rough,albedo);
    if(s*p.x>.87)
-    energy+=lampFlux(p,vec3(.87*s,.728,-.762),vec2(s,0.),turn*7.,3.,n,v,wet,rough);
+    energy+=lampFlux(p,vec3(.87*s,.728,-.762),vec2(s,0.),turn*7.,3.,n,v,wet,rough,albedo);
   }
  }
  return energy;
+}
+vec3 signals(vec3 p,vec3 n,vec3 v,float wet,float rough){
+ return signals(p,n,v,wet,rough,vec3(1.));
 }
 vec3 signalAir(vec3 p){
  return sqrt(signals(p,vec3(0.),vec3(0.),0.,1.));
@@ -133,8 +145,8 @@ vec3 panelSignals(vec3 p,vec3 normal,vec3 eye){
  bool rear=q.z>1.45,front=q.z< -1.32;
  vec3 source=rear?vec3(.69,.69,2.4):front?vec3(.77,.656,-1.79):vec3(.87,.728,-.762);
  vec3 d=source-q;
- vec3 heat=amber*signalState.y;
- if(rear)heat+=ruby*(.16+signalState.x)+vec3(1.,.94,.83)*signalState.z;
+ vec3 heat=turnLight(signalState.y);
+ if(rear)heat+=ruby*(.16+signalState.x)+reverseWhite*signalState.z;
  float nearLens=1./(1.+60.*dot(d,d));
  float panel=rear?smoothstep(1.45,2.25,q.z):front?smoothstep(1.32,1.75,-q.z):smoothstep(.59,.87,q.x);
  vec3 result=heat*(.094*nearLens*nearLens*panel);
@@ -152,7 +164,26 @@ vec3 panelSignals(vec3 p,vec3 normal,vec3 eye){
  float coat=pow(max(0.,dot(reflect(-v,n),l)),9.);
  return result+panel*bounce*(diffuse+.43*coat)*max(0.,-l.y)/(1.+r2);
 }
-`,headlightsGLSL=lowBeams+signalsGLSL+`
+`,streetGLSL=`
+uniform vec2 streetAxes[9];
+vec3 streetTint(vec2 axis){
+ return mix(vec3(.8,.88,1.),vec3(1.,.51,.23),dot(axis,axis));
+}
+// Broad lobes reach along the road. The housing shields the upper
+// hemisphere and the verge behind it.
+float streetFlux(vec3 delta,float power,vec2 axis){
+ float d2=max(1.,dot(delta,delta));
+ if(delta.y<=0.||d2>=1296.)return 0.;
+ vec3 dir=delta*inversesqrt(d2);
+ float along=dot(dir.xz,vec2(axis.y,-axis.x));
+ float across=-dot(dir.xz,axis);
+ float road=1.+.84*smoothstep(.15,.83,abs(along));
+ float shield=mix(.14,1.,smoothstep(-.6,.32,across));
+ float optic=mix(1.,road*shield,dot(axis,axis));
+ float down=smoothstep(.02,.31,dir.y)*(.31+.69*dir.y);
+ return 78.*power*optic*down*(1.-smoothstep(324.,1296.,d2))/d2;
+}
+`,headlightsGLSL=lowBeams+signalsGLSL+streetGLSL+`
 uniform float mainBeam,snowDensity,beamHorizon[30];
 uniform sampler2D beamDepthA,beamDepthB;
 uniform mat4 beamClipA,beamClipB;
@@ -182,7 +213,7 @@ vec2 beamVisibility(vec3 p){
 }
 // The projector cut-off controls the long beam. A weaker, broad lobe
 // below it accounts for foreground light from the outer lens and bezel.
-vec3 foregroundLit(vec3 point,vec3 normal,vec3 eye,float wet,float rough,vec2 visible){
+vec3 foregroundLit(vec3 point,vec3 normal,vec3 eye,float wet,float rough,vec2 visible,vec3 albedo){
  if(point.z> -1.65||point.z< -11.||abs(point.x)>9.)return vec3(0.);
  vec3 p=signalFrame*point,n=signalFrame*normal,v=signalFrame*eye;
  vec3 flux=vec3(0.);
@@ -191,24 +222,26 @@ vec3 foregroundLit(vec3 point,vec3 normal,vec3 eye,float wet,float rough,vec2 vi
   float s=i==0?-1.:1.;
   vec3 source=seat(dippedSeat,s);
   float below=1.-smoothstep(.42,.82,p.y);
-  flux+=visible[i]*exp(-lensDepth[i])*lampFlux(p,source,vec2(.17*s,-.985),dippedWhite*dippedWhite*(18.*hid.x+5.*mainBeam)*below,8.5,n,v,wet,rough);
+  flux+=visible[i]*exp(-lensDepth[i])*lampFlux(p,source,vec2(.17*s,-.985),dippedWhite*dippedWhite*(18.*hid.x+5.*mainBeam)*below,8.5,n,v,wet,rough,albedo);
  }
  return flux;
 }
-vec3 foregroundFlux(vec3 point,vec3 normal,vec3 eye,float wet,float rough){
+vec3 foregroundFlux(vec3 point,vec3 normal,vec3 eye,float wet,float rough,vec3 albedo){
  if(point.z> -1.65||point.z< -11.||abs(point.x)>9.)return vec3(0.);
- return foregroundLit(point,normal,eye,wet,rough,beamVisibility(point));
+ return foregroundLit(point,normal,eye,wet,rough,beamVisibility(point),albedo);
 }
-// Fixture positions in the rolling grid refer to the lower housing.
-// The aperture is 1.04 m higher. Use the same distribution for the
-// road, tree crowns and suspended ice particles.
-const vec3 sodium=vec3(1.,.497,.22);
-float streetFlux(vec3 delta,float power){
- float d2=max(1.,dot(delta,delta));
- float down=max(0.,delta.y*inversesqrt(d2));
- return power*54.*down*(.45+.55*down)*(1.-smoothstep(196.,625.,d2))/d2;
+vec3 foregroundFlux(vec3 p,vec3 n,vec3 v,float wet,float rough){
+ return foregroundFlux(p,n,v,wet,rough,vec3(1.));
 }
-vec3 headlampLight(vec3 p){
+#ifdef SIGNAL_GROUND
+float iceGlint(vec3 emitter,vec3 point,vec3 n,vec3 v,float rough){
+ vec3 delta=emitter-point;
+ float d2=max(.01,dot(delta,delta));
+ return min(8.,3.14159265*fixtureSpecular(n,v,delta*inversesqrt(d2),rough,1.31,d2));
+}
+#endif
+vec3 headlampLight(vec3 p,vec3 normal,vec3 viewDir,float wet,float rough,out vec3 reflected){
+ reflected=vec3(0.);
  if(p.z>=-1.6)return vec3(0.);
  vec3 q=signalFrame*p,energy=vec3(0.);
  // All projector lobes are exactly zero beyond these body-space limits.
@@ -218,14 +251,23 @@ vec3 headlampLight(vec3 p){
  if(visible.x+visible.y<=0.)return vec3(0.);
  for(int i=0;i<2;i++){
   float s=i==0?-1.:1.;
-  vec3 low=projector(q-seat(dippedSeat,s),s);
-  float high=mainBeam>0.?mainBeam*highProjector(q-seat(mainSeat,s),s):0.;
-  float fog=fogProjector(q-seat(fogSeat,s),s);
+  vec3 dipped=seat(dippedSeat,s),main=seat(mainSeat,s),fog=seat(fogSeat,s);
   float transmission=exp(-lensDepth[i]);
-  vec3 direct=transmission*(low+mainWhite*mainWhite*high)+fogWhite*fogWhite*fog*exp(-1.32*lensDepth[i]);
+  vec3 low=transmission*projector(q-dipped,s);
+  vec3 high=mainBeam>0.?transmission*mainWhite*mainWhite*mainBeam*highProjector(q-main,s):vec3(0.);
+  vec3 fogLight=fogWhite*fogWhite*fogProjector(q-fog,s)*exp(-1.32*lensDepth[i]);
+  vec3 direct=low+high+fogLight;
+#ifdef SIGNAL_GROUND
+  if(wet>.01&&signalState.w>.5){
+   vec3 n=signalFrame*normal,v=signalFrame*viewDir;
+   reflected+=visible[i]*wet*(low*iceGlint(dipped,q,n,v,rough)+
+    (mainBeam>0.?high*iceGlint(main,q,n,v,rough):vec3(0.))+
+    (fogBeam>0.?fogLight*iceGlint(fog,q,n,v,rough):vec3(0.)));
+  }
+#endif
   // Redirect a small fraction of the intercepted light into a soft veil.
   if(lensDepth[i]>.002&&q.z> -36.){
-   vec3 r=q-seat(dippedSeat,s);
+   vec3 r=q-dipped;
    vec2 spread=angles(r);
    float halo=smoothstep(.04,.9,-r.z)*(1.-smoothstep(22.,36.,-q.z));
    halo/=1.+dot(spread*spread,vec2(4.,15.))+.024*dot(r,r);
@@ -234,9 +276,15 @@ vec3 headlampLight(vec3 p){
   energy+=visible[i]*direct;
  }
 #ifndef SIGNAL_GROUND
- if(p.z> -11.)energy+=.25*foregroundLit(p,vec3(0.),vec3(0.),0.,1.,visible);
+ if(p.z> -11.)energy+=.25*foregroundLit(p,vec3(0.),vec3(0.),0.,1.,visible,vec3(1.));
 #endif
- return sqrt(energy)*exp(-.022*snowDensity*max(0.,-q.z-1.92));
+ float transmittance=exp(-.044*snowDensity*max(0.,-q.z-1.92));
+ reflected*=transmittance;
+ return sqrt(energy*transmittance);
+}
+vec3 headlampLight(vec3 p){
+ vec3 unused;
+ return headlampLight(p,vec3(0.),vec3(0.),0.,1.,unused);
 }
 // Return from airborne clusters. The high beam also reaches crystals
 // above the dipped cut-off. Dense squalls scatter part of that energy

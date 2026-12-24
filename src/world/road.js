@@ -1,7 +1,7 @@
 const winterSkyGLSL=`
  vec3 nightSky(vec3 panorama,float storm){
   return mix(panorama*vec3(.53,.386,.30),vec3(.084,.092,.11),.84*storm);
- }`;function winterSky(){const t=surface(4096,1024),o=rng(287674);t.fillStyle=gradient(t,0,520,"#060a12","#0e1726","#1b2b40","#405368"),t.fillRect(0,0,4096,1024);for(let f=0;f<2400;f++){const h=20+o()*410;disk(t,o()*4096,h,.2+o()**4*.85,"rgba(225,235,245,"+(.1+.35*o())*(1-h/520)+")")}t.globalCompositeOperation="lighter",glow(t,2940,365,156,"#97acc33b"),glow(t,2940,365,34,"#d7e3ed75"),disk(t,2940,365,4,"#f5f7fb"),t.globalCompositeOperation="source-over";for(let f=0;f<3;f++){t.fillStyle=["#243956","#172941","#0e1c31"][f];for(let h=0;h<4096;h++){const p=tau*h/4096,y=430+30*f+23*sin(7*p+f)+9*sin(22*p)+4*sin(65*p+f);t.fillRect(h,y-o()*(f===2?13:3),1,610)}}t.fillStyle=gradient(t,458,90,"#1b2b4200","#142238","#0a1120"),t.fillRect(0,458,4096,566);const n=tex(t);n.wrapS=T.RepeatWrapping;const a=new T.Mesh(new T.SphereGeometry(1,64,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:!1,depthTest:!1,uniforms:{map:{value:n},snowDensity:beamUniforms.snowDensity},vertexShader:`varying vec2 v;
+ }`;function winterSky(){const t=surface(4096,1024),i=rng(287674);t.fillStyle=gradient(t,0,520,"#060a12","#0e1726","#1b2b40","#405368"),t.fillRect(0,0,4096,1024);for(let d=0;d<2400;d++){const h=20+i()*410;disk(t,i()*4096,h,.2+i()**4*.85,"rgba(225,235,245,"+(.1+.35*i())*(1-h/520)+")")}t.globalCompositeOperation="lighter",glow(t,2940,365,156,"#97acc33b"),glow(t,2940,365,34,"#d7e3ed75"),disk(t,2940,365,4,"#f5f7fb"),t.globalCompositeOperation="source-over";for(let d=0;d<3;d++){t.fillStyle=["#243956","#172941","#0e1c31"][d];for(let h=0;h<4096;h++){const f=tau*h/4096,y=430+30*d+23*sin(7*f+d)+9*sin(22*f)+4*sin(65*f+d);t.fillRect(h,y-i()*(d===2?13:3),1,610)}}t.fillStyle=gradient(t,458,90,"#1b2b4200","#142238","#0a1120"),t.fillRect(0,458,4096,566);const n=tex(t);n.wrapS=T.RepeatWrapping;const a=new T.Mesh(new T.SphereGeometry(1,64,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:!1,depthTest:!1,uniforms:{map:{value:n},snowDensity:beamUniforms.snowDensity},vertexShader:`varying vec2 v;
   void main(){
    v=vec2(uv.x,2.*uv.y-.5);
    gl_Position=(projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.)).xyww;
@@ -36,11 +36,10 @@ const winterSkyGLSL=`
   float level=log2(max(1.,652.*rough*rough));
   vec3 c=nightSky(textureLod(skyMap,uv,level).rgb,storm);
   return c*c;
- }`,grain=surface(512,512);let data=grain.createImageData(512,512);for(let e=0;e<data.data.length;e+=4)data.data[e]=random()*255,data.data[e+3]=255;grain.putImageData(data,0,0);const noise=tex(grain);noise.wrapS=noise.wrapT=T.RepeatWrapping,noise.anisotropy=4;const lamps=Array.from({length:9},()=>new T.Vector3(999,0,999)),uniforms={...beamUniforms,bankNormal:{value:scan("Snow014","NormalGL")},trackNormal:{value:scan("Snow006","NormalGL")},trackAO:{value:scan("Snow006","AmbientOcclusion")},bankAO:{value:scan("Snow014","AmbientOcclusion")},lights:{value:lamps},grain:{value:noise},surfaceMap:{value:surfaceTexture},travel:{value:0},driver:{value:0}};function lampVisibility(e){return 1-(e<0?smoothSnow((-e-66)/21):smoothSnow((e-130)/108))}const lampPower=new Float32Array(lamps.length);uniforms.lampPower={value:lampPower},uniforms.skyMap=skyDome.material.uniforms.map,uniforms.forestShade={value:0},uniforms.reverseLight={value:0},uniforms.carShadow={value:new T.Vector4},uniforms.driftLip={value:new T.Vector4};const lighting=headlightsGLSL+`uniform vec3 lights[9];uniform float lampPower[9],forestShade;varying vec3 pos;
+ }`,grain=surface(512,512);let data=grain.createImageData(512,512);for(let e=0;e<data.data.length;e+=4)data.data[e]=random()*255,data.data[e+3]=255;grain.putImageData(data,0,0);const noise=tex(grain);noise.wrapS=noise.wrapT=T.RepeatWrapping,noise.anisotropy=4;const lamps=Array.from({length:9},()=>new T.Vector3(999,0,999)),uniforms={...beamUniforms,bankNormal:{value:scan("Snow014","NormalGL")},trackNormal:{value:scan("Snow006","NormalGL")},trackAO:{value:scan("Snow006","AmbientOcclusion")},bankAO:{value:scan("Snow014","AmbientOcclusion")},lights:{value:lamps},grain:{value:noise},surfaceMap:{value:surfaceTexture},travel:{value:0},driver:{value:0}};function lampVisibility(e){return 1-(e<0?smoothSnow((-e-66)/21):smoothSnow((e-130)/108))}const lampPower=new Float32Array(lamps.length),streetAxes=beamUniforms.streetAxes.value;uniforms.lampPower={value:lampPower},uniforms.skyMap=skyDome.material.uniforms.map,uniforms.forestShade={value:0},uniforms.carShadow={value:new T.Vector4},uniforms.driftLip={value:new T.Vector4};const lighting=headlightsGLSL+`uniform vec3 lights[9];uniform float lampPower[9],forestShade;varying vec3 pos;
 uniform vec4 driftLip;
-vec3 finish(vec3 color,float snow,float groove,out vec3 incident){
-float d=abs(pos.z),x=abs(pos.x);
-vec3 beam=headlampLight(pos)*crestShadow(pos);
+float groundBeamShadow(){
+float visibility=crestShadow(pos);
 // The crest intercepts both beams. Test the height of the ray where
 // it crosses the lip, preserving ambient light in the shadow behind it.
 if(driftLip.z>1.92&&-pos.z>driftLip.z){
@@ -48,22 +47,19 @@ if(driftLip.z>1.92&&-pos.z>driftLip.z){
  float ray=mix(.64,pos.y,t);
  float across=abs(pos.x*t-driftLip.x);
  float block=smoothstep(-.075,.09,driftLip.y-ray)*(1.-smoothstep(${laneWidth-.7},${laneWidth+.55},across));
- beam*=1.-.91*block*driftLip.w;
+ visibility*=1.-.91*block*driftLip.w;
 }
-// Resolve the two near-field penumbrae on the ground only.
-if(signalState.w>1.5&&d<19.&&pos.z< -2.&&abs(pos.x)>1.){
- vec3 left=seat(dippedSeat,-1.)*signalFrame,right=seat(dippedSeat,1.)*signalFrame;
- float shadow=signalVisibility(left,pos-left)+signalVisibility(right,pos-right);
- beam*=1.-.44*(2.-shadow)*(1.-smoothstep(12.,19.,d));
+return visibility;
 }
+vec3 finish(vec3 color,float groove,vec3 incident){
+float d=abs(pos.z),x=abs(pos.x);
 vec3 direct=color*.735+vec3(.028,.037,.057)*groove*pow(max(.0,1.-x*.18),3.);
 color*=vec3(.063,.068,.084)*(1.-.41*forestShade);
-incident=beam;
-return mix(color,nightFog,smoothstep(0.,88.-24.*snowDensity,d)*.98)+direct*beam;}`,snowX=20,flank=[...Array.from({length:30},(e,t)=>(t+1)*.18),5.55,5.75,5.95,6.15,6.35,6.6,6.85,7.1,7.4,7.7,8,8.5,10,12,16,24,29,33,44,180].map(e=>Math.round(e*snowX)/snowX),rows=674,profile=[...flank.map(e=>-e).reverse(),0,...flank],N=profile.length;let ground=new T.PlaneGeometry(1,1,N-1,rows-1),attr=ground.attributes.position;ground.setAttribute("lateral",new T.Float32BufferAttribute(Array.from({length:N*rows},(e,t)=>profile[t%N]),1));const canopyShade=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("canopyShade",canopyShade);const snowCover=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("cover",snowCover);function shadeBank(e,t,o,n=1){const a=2*o,f=1/(o*o);for(let h=0;h<N;h++){const p=profile[h]-t;if(abs(p)>=o)continue;const y=min(rows-1,Math.floor(e+a));for(let i=max(0,Math.ceil(e-a));i<=y;i++){const s=(i-e)*.5,c=max(0,1-(p*p+s*s)*f),r=i*N+h;canopyShade.array[r]=max(canopyShade.array[r],n*c*c)}}}function mesh(e,t){let o=new T.Mesh(e,t);return scene.add(o),o.frustumCulled=!1,o}const horizonBlend={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor},forecourtGLSL=`
+return mix(color,nightFog,smoothstep(0.,88.-24.*snowDensity,d)*.98)+direct*incident;}`,snowX=20,flank=[...Array.from({length:30},(e,t)=>(t+1)*.18),5.55,5.75,5.95,6.15,6.35,6.6,6.85,7.1,7.4,7.7,8,8.5,10,12,16,24,29,33,44,180].map(e=>Math.round(e*snowX)/snowX),rows=674,profile=[...flank.map(e=>-e).reverse(),0,...flank],N=profile.length;let ground=new T.PlaneGeometry(1,1,N-1,rows-1),attr=ground.attributes.position;ground.setAttribute("lateral",new T.Float32BufferAttribute(Array.from({length:N*rows},(e,t)=>profile[t%N]),1));const canopyShade=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("canopyShade",canopyShade);const snowCover=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("cover",snowCover);function shadeBank(e,t,i,n=1){const a=2*i,d=1/(i*i);for(let h=0;h<N;h++){const f=profile[h]-t;if(abs(f)>=i)continue;const y=min(rows-1,Math.floor(e+a));for(let o=max(0,Math.ceil(e-a));o<=y;o++){const s=(o-e)*.5,c=max(0,1-(f*f+s*s)*d),r=o*N+h;canopyShade.array[r]=max(canopyShade.array[r],n*c*c)}}}function mesh(e,t){let i=new T.Mesh(e,t);return scene.add(i),i.frustumCulled=!1,i}const horizonBlend={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor},forecourtGLSL=`
 uniform vec4 stationOrigin;
 uniform vec2 stationAxes;
 uniform vec3 stationTint;
-vec3 forecourt(vec3 col,vec3 p,float lat,float grain,float streak,float frost,float cut){
+vec3 forecourt(vec3 col,vec3 p,vec3 normal,vec3 viewDir,vec3 beam,float lat,float grain,float streak,float frost,float cut){
  if(stationOrigin.w<=0.||lat<2.)return col;
  vec2 a=stationAxes;
  mat2 local=mat2(a.x,a.y,-a.y,a.x);
@@ -94,24 +90,40 @@ vec3 forecourt(vec3 col,vec3 p,float lat,float grain,float streak,float frost,fl
  float head=max(abs(arrowX+.68*(q.y-sign(q.y)*12.+.88))-.12,arrowX-.56);
  float paint=1.-smoothstep(.015,.085,min(border-.03,min(shaft,head)));
  albedo=mix(albedo,vec3(.84,.83,.76),paint*(1.-slush)*smoothstep(.12,.77,grain+.25*frost));
- vec3 surface=albedo*(vec3(.16,.18,.23)+vec3(.75,.82,.92)*light)+col*.23;
- // Elongated broken reflections from the price tower and fascia on wet paving.
- vec2 view=normalize(local*(p.xz-cameraPosition.xz)+vec2(.0001));
- vec2 across=vec2(-view.y,view.x);
- float glint=exp(-abs(dot(across,tower)+.58*(grain-.5))*1.56)*smoothstep(0.,2.,dot(view,tower))*
-  (1.-smoothstep(4.,16.,length(tower)));
- float sheen=(.13+.87*streak)*(.3+.7*grain)*(1.-slush);
- surface+=stationTint*sheen*(glint*.54+.12*light);
- // Intersect a perturbed reflection with the underside of the canopy.
- // Break up the lamp images across salted bricks and tyre paths.
- vec3 ray=p-cameraPosition;
- vec2 hit=q+local*ray.xz*(4.73+stationOrigin.y-p.y)/max(.3,-ray.y);
- hit+=vec2(streak-.5,grain-.5)*vec2(.82,2.4);
- vec2 lamp=vec2(mod(hit.x-3.85,6.1)-3.05,mod(hit.y,4.88)-2.44);
- float glare=exp(-dot(lamp,lamp)*1.8)*(1.-smoothstep(8.,10.,abs(hit.x-13.)))*
-  (1.-smoothstep(8.,11.,abs(hit.y)));
- surface+=vec3(.73,.84,1.)*sheen*(.91*glare+light*.23*exp(-abs(side-6.1)*1.8));
- return mix(col,surface*(.24+.76*shadow),pad*stationOrigin.w);
+ vec3 surface=albedo*(vec3(.16,.18,.23)+vec3(.75,.82,.92)*light+.62*beam);
+ float film=(.26+.54*streak)*(.42+.58*grain)*(1.-slush)*(1.-.72*joint);
+ vec3 energy=surface*surface;
+ if(film>.025){
+  vec3 n=normalize(normal+vec3((streak-.5)*.043,0.,(grain-.5)*.037));
+  vec3 ray=reflect(-viewDir,n);
+  vec2 rayXZ=local*ray.xz;
+  float height=p.y-stationOrigin.y;
+  vec3 image=vec3(0.);
+  if(ray.y>.01){
+   // The underside carries three rows of four finite luminaires.
+   float t=(4.71-height)/ray.y;
+   vec2 hit=q+t*rayXZ;
+   vec2 source=vec2(clamp(round((hit.x-13.)/6.1),-1.,1.)*6.1+13.,
+    sign(hit.y)*(abs(hit.y)>4.9?7.3:2.5));
+   vec2 d=max(abs(hit-source)-vec2(.215,.23),vec2(0.));
+   float blur=.12+max(0.,t)*mix(.063,.022,film);
+   float aperture=exp(-dot(d,d)/(blur*blur))*.42/(.42+blur*blur);
+   image+=vec3(1.7,1.94,2.24)*aperture*(1.-smoothstep(25.,57.,t))*step(0.,t);
+  }
+  if(abs(rayXZ.y)>.01){
+   float signPlane=14.9+.27*sign(q.y-14.9);
+   float t=(signPlane-q.y)/rayXZ.y;
+   vec2 hit=vec2(q.x+t*rayXZ.x,height+t*ray.y);
+   float blur=.17+max(0.,t)*.046;
+   float frame=1.-smoothstep(.88,.92+blur,abs(hit.x-16.65));
+   float panel=smoothstep(.56-blur,.56,hit.y)*(1.-smoothstep(7.5,7.5+blur,hit.y));
+   float face=smoothstep(3.9,5.1,hit.y);
+   image+=stationTint*stationTint*frame*panel*mix(.19,.82,face)*step(0.,t)*(1.-smoothstep(14.,42.,t));
+  }
+  float fresnel=film*dielectricF(dot(n,viewDir),1.333);
+  energy=mix(energy,image,fresnel);
+ }
+ return mix(col,sqrt(energy)*(.24+.76*shadow),pad*stationOrigin.w);
 }`,groundMat=new T.ShaderMaterial({...horizonBlend,uniforms,side:T.DoubleSide,vertexShader:`attribute float lateral,canopyShade,cover;attribute vec4 snowMark;
 attribute float settled;
 // A thin bank triangle may cover only one MSAA sample. Interpolating at
@@ -180,8 +192,22 @@ float reliefScale=mix(.43,1.05,max(edge,powder))*(1.-.52*ice-.23*cut);
 normal=normalize(normal+(relief-normal*dot(relief,normal))*reliefScale);
 float white=(.54+.12*a+.09*b+.08*c+.14*f)*(.64+.36*abs(slope));
 vec3 albedo=mix(base,white*vec3(.91,.97,1.),edge);
-vec3 incident;
-vec3 col=finish(albedo,mix(.12+.21*ice,.31,edge),groove,incident);
+vec3 viewDir=normalize(cameraPosition-pos);
+float wet=clamp(ice*(.95+.24*b)+(.12*groove+.085*cut)*packGrain,0.,1.)*(1.-edge)*(1.-powder);
+// Powder disrupts a coherent reflection. Traffic polishes exposed glaze
+// unevenly, so the highlight fragments over the same ruts as the tyres.
+float glaze=wet*smoothstep(.22,.84,.42*groove+.38*packGrain+.35*l+.18*cut);
+float rough=clamp(mix(.59,.225,wet)+.08*(1.-l)-.126*glaze,.115,.68);
+vec3 micro=normalize(mix(normalize(snowGradient),normal,rough*.38));
+micro=normalize(micro+vec3(cos(driver),0.,-sin(driver))*((l-.5)*.045*glaze));
+vec3 lampReflection;
+float beamShadow=groundBeamShadow();
+vec3 incident=headlampLight(pos,micro,viewDir,wet,rough,lampReflection)*beamShadow;
+vec3 towardLamps=normalize(vec3(0.,.648,-1.91)*signalFrame-pos);
+float incidence=clamp((max(0.,dot(normalize(snowGradient),towardLamps))+.02)/
+ (max(.02,towardLamps.y)+.02),.12,1.8);
+incident*=sqrt(incidence);
+vec3 col=finish(albedo,groove,incident);
 // Cold skylight on rounded drifts, compressed walls and the broken lip.
 float hollow=smoothstep(.018,.31,-mark.x);
 float ridge=smoothstep(.001,.036,mark.x);
@@ -208,15 +234,8 @@ if(cut>.001){
  col*=1.-cut*(.16-.24*printMask);
  col+=vec3(.023,.031,.044)*cut*printMask*(.45+c);
 }
-vec3 viewDir=normalize(cameraPosition-pos);
-float wet=clamp(ice*(.95+.24*b)+(.12*groove+.085*cut)*packGrain,0.,1.)*(1.-edge)*(1.-powder);
-// Traffic polishes exposed ice along the road. Powder masks the glaze.
-float glaze=wet*smoothstep(.22,.84,.42*groove+.38*packGrain+.35*l+.18*cut);
-float rough=clamp(mix(.59,.225,wet)+.08*(1.-l)-.126*glaze,.115,.68);
 float pockets=wet*(1.-glaze)*smoothstep(.48,.91,a*.65+b*.35);
 col*=vec3(1.)-glaze*vec3(.21,.175,.14)+pockets*vec3(.05,.085,.12);
-vec3 micro=normalize(mix(normalize(snowGradient),normal,rough*.38));
-micro=normalize(micro+vec3(cos(driver),0.,-sin(driver))*((l-.5)*.045*glaze));
 if(wet>.01){
  float fresnel=dielectricF(dot(viewDir,micro),1.31);
  vec3 reflected=reflectedSky(reflect(-viewDir,micro),driver,snowDensity,rough);
@@ -228,25 +247,15 @@ float crystals=smoothstep(.76,.98,max(c,grains))*b*b*smoothstep(.075,.52,col.b)*
 // Facets fade into the diffuse lobe as their footprint drops below a pixel.
 float facet=smoothstep(.76,.98,dot(normal,viewDir)*.46+.76*grains);
 col+=vec3(.42,.52,.62)*crystals*(1.-.65*cut)*(1.-wet)*(.61+nearField*facet*1.9);
-if(signalState.w>.5&&wet>.01&&pos.z< -2.&&pos.z> -82.){
- // The two apertures subtend different angles close to the car.
- // Reuse the shadowed incident energy after the crest and drift tests.
- float specular=0.;
- for(int i=0;i<2;i++){
-  vec3 ray=seat(dippedSeat,i==0?-1.:1.)*signalFrame-pos;
-  float d2=max(.01,dot(ray,ray));
-  specular+=fixtureSpecular(micro,viewDir,ray*inversesqrt(d2),rough,1.31,d2);
- }
- col=sqrt(col*col+incident*incident*wet*min(1.4,1.57*specular));
-}
+col=sqrt(col*col+.4*lampReflection*beamShadow*beamShadow);
 col*=1.-edge*.22*smoothstep(4.5,7.,x);
 float shadeFraction=clamp(treeShade*edge,0.,1.);
 col*=1.-shadeFraction*.56*(1.-smoothstep(38.,80.,abs(pos.z)));
 vec3 street=vec3(0.);
 for(int i=0;i<9;i++){
- if(lampPower[i]<=0.)continue;
- vec3 lamp=lights[i]+vec3(0.,1.04,0.),delta=lamp-pos;
- float power=streetFlux(delta,lampPower[i]);
+ if(lampPower[i]<=0.)break;
+ vec3 lamp=lights[i],delta=lamp-pos;
+ float power=streetFlux(delta,lampPower[i],streetAxes[i]);
  if(power<=0.)continue;
  float d2=max(1.,dot(delta,delta));
  vec3 ldir=delta*inversesqrt(d2);
@@ -255,16 +264,17 @@ for(int i=0;i<9;i++){
  float visibility=abs(pos.z)<12.?signalVisibility(lamp,-delta):1.;
  // Broad snow bounce reaches banks even on the unlit side of a ridge.
  float bounce=.095*(1.-.74*wet)*ao*(1.-.65*shadeFraction)*(1.-.65*normal.y);
- street+=sodium*power*(albedo*albedo*(visibility*diffuse+bounce)+visibility*2.1*spec);
+ street+=streetTint(streetAxes[i])*power*(albedo*albedo*(visibility*diffuse+bounce)+visibility*2.1*spec);
 }
 col=sqrt(col*col+street*(1.-smoothstep(145.,230.,length(pos))));
-col=forecourt(col,pos,lat,b,l,a,cut);
+col=forecourt(col,pos,normalize(snowGradient),viewDir,incident,lat,b,l,a,cut);
 // The same displaced mesh and reflectance are visible in every mirror.
 if(abs(pos.z)<15.&&abs(pos.x)<13.){
- vec3 flux=signals(pos,micro,viewDir,wet,rough);
- flux+=foregroundFlux(pos,micro,viewDir,wet,rough);
  float scatter=(.84+.43*max(edge,powder))*(1.-.38*groove-.29*cut)*(1.-.23*wet);
- col=sqrt(col*col+flux*albedo*albedo*scatter*(.59+.41*ao));
+ vec3 diffuse=albedo*albedo*scatter*(.59+.41*ao);
+ vec3 flux=signals(pos,micro,viewDir,wet,rough,diffuse);
+ flux+=foregroundFlux(pos,micro,viewDir,wet,rough,diffuse);
+ col=sqrt(col*col+flux);
 }
 // Contact patch on the actual road surface, including its displacement.
 if(carShadow.w>0. && abs(pos.z)<5. && abs(pos.x)<4.){
@@ -280,12 +290,23 @@ if(carShadow.w>0. && abs(pos.z)<5. && abs(pos.x)<4.){
  col*=1.-carShadow.w*shade;
 }
 float horizon=max(smoothstep(190.,240.,length(pos.xz)),smoothstep(66.,89.,-ahead));
-gl_FragColor=vec4(col,1.-horizon);}`}),coarseMesh=mesh(ground,groundMat),dummy=new T.Object3D,batches=[];function batch(e,t,o=128){const n=new T.InstancedBufferAttribute(new Float32Array(o),1);e.setAttribute("visibility",n.setUsage(T.DynamicDrawUsage));let a=new T.InstancedMesh(e,t,o);return a.frustumCulled=!1,scene.add(a),batches.push(a),a.renderOrder=1,(f,h,p,y,i,s,c=1,r=0)=>{n.setX(a.count,f),dummy.position.set(h,p,y),dummy.scale.set(i,s,c),dummy.rotation.set(0,0,r),dummy.updateMatrix(),a.setMatrixAt(a.count++,dummy.matrix)}}const roadsideVert=`attribute float visibility;varying float power;varying vec2 v;
+gl_FragColor=vec4(col,1.-horizon);}`}),coarseMesh=mesh(ground,groundMat),dummy=new T.Object3D,batches=[];function batch(e,t,i=128){const n=new T.InstancedBufferAttribute(new Float32Array(i),1);e.setAttribute("visibility",n.setUsage(T.DynamicDrawUsage));let a=new T.InstancedMesh(e,t,i);return a.frustumCulled=!1,scene.add(a),batches.push(a),a.renderOrder=1,(d,h,f,y,o,s,c=1,r=0,g=0)=>{n.setX(a.count,d),dummy.position.set(h,f,y),dummy.scale.set(o,s,c),dummy.rotation.set(0,g,r,"YXZ"),dummy.updateMatrix(),a.setMatrixAt(a.count++,dummy.matrix)}}const roadsideVert=`attribute float visibility;varying float power;varying vec2 v;
 void main(){
  power=visibility;v=uv-.5;
  gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);
 }`;function solid(e,t=new T.BoxGeometry){return batch(t,new T.ShaderMaterial({...horizonBlend,uniforms:{tint:{value:new T.Color(e).convertLinearToSRGB()}},vertexShader:roadsideVert,fragmentShader:`uniform vec3 tint;varying float power;
-  void main(){gl_FragColor=vec4(tint,power);}`}))}const pole=solid(855568,new T.CylinderGeometry(.65,1,1,10)),metal=solid(2238522),bulb=solid(16774350);function markerMaterial(e,t){return batch(new T.BoxGeometry,new T.ShaderMaterial({...horizonBlend,uniforms:{...beamUniforms,lights:uniforms.lights,lampPower:uniforms.lampPower,tint:{value:new T.Color(e).convertLinearToSRGB()},gain:{value:t}},vertexShader:headlightsGLSL+`
+  void main(){gl_FragColor=vec4(tint,power);}`}))}const pole=solid(855568,new T.CylinderGeometry(.65,1,1,10)),metal=solid(2238522),bulb=batch(new T.BoxGeometry,new T.ShaderMaterial({...horizonBlend,vertexShader:`attribute float visibility;varying float power,underside;varying vec2 v;
+ void main(){
+  power=visibility;v=uv;underside=max(0.,-normal.y);
+  gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);
+ }`,fragmentShader:`varying float power,underside;varying vec2 v;
+ void main(){
+  vec2 edge=min(v,1.-v);
+  float band=smoothstep(.03,.095,min(edge.x,edge.y)+.5*fwidth(edge.y));
+  float ribs=mix(.88+.12*cos(v.y*60.),1.,smoothstep(.045,.15,fwidth(v.y)));
+  vec3 emitter=vec3(2.24,1.66,1.12)*ribs;
+  gl_FragColor=vec4(mix(vec3(.15,.16,.18),emitter,underside*band),power);
+ }`}));function markerMaterial(e,t){return batch(new T.BoxGeometry,new T.ShaderMaterial({...horizonBlend,uniforms:{...beamUniforms,lights:uniforms.lights,lampPower:uniforms.lampPower,tint:{value:new T.Color(e).convertLinearToSRGB()},gain:{value:t}},vertexShader:headlightsGLSL+`
    uniform vec3 lights[9],tint;
    uniform float lampPower[9],gain;
    attribute float visibility;
@@ -295,8 +316,8 @@ void main(){
     vec3 beam=headlampLight(p)*crestShadow(p)+.68*signalAir(p);
     vec3 light=vec3(.042,.062,.1)+min(vec3(gain>3.?2.6:1.25),gain*beam);
     for(int i=0;i<9;i++){
-     vec3 d=lights[i]-p;
-     light+=vec3(1.,.65,.33)*lampPower[i]*max(0.,68./(dot(d,d)+15.)-.25);
+     if(lampPower[i]<=0.)break;
+     light=sqrt(light*light+.66*streetTint(streetAxes[i])*streetFlux(lights[i]-p,lampPower[i],streetAxes[i]));
     }
     lit=vec4(tint*light,visibility);
     gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);
@@ -306,11 +327,4 @@ void main(){
  float r=length(v);
  float a=pow(max(0.,1.-2.*r),4.)*.52+exp(-r*22.)*.88+exp(-length(v*vec2(10.,220.)))*.38;
  gl_FragColor=vec4(1.24,.816,.397,a*.86*power);
-}`})),haze=batch(new T.PlaneGeometry,new T.ShaderMaterial({...glowMaterial,fragmentShader:`
-varying float power;varying vec2 v;
-void main(){
- float y=.5-v.y;
- float cone=exp(-pow(abs(v.x)/(.014+.28*y),2.))*(1.-smoothstep(.0,1.,y));
- float mist=exp(-5.*length(vec2(v.x,y-.38)))*smoothstep(.0,.32,y)*(1.-smoothstep(.52,1.,y));
- gl_FragColor=vec4(1.,.688,.383,(.26*cone+.27*mist)*power);
-}`}));function freshSnow(e,t){const o=winterAt(e),n=driftDepth(e,t,o),a=abs(t)-bankStart-bankSetback(o,t);if(a<-.16)return n;let f=Math.sign(t),h=smoothSnow((a+.1*sin(e*1.6)+.06*sin(e*3.4+f))/1.85);t-=f*vergeShift;let p=.045*sin(3*e+t*2)+.052*sin(e*2.7-t*4)+.036*sin(t*9+e*5)+.1*sin(e*.7+t*3),y=.82+.17*sin(e*.51+f+phase)+.12*sin(e*.92+t)+.085*sin(e*1.58+f*2),i=min(1,max(0,(a-1.78)*.22));return max(n,h*(y+p+i*(.96+.64*sin(e*.13+t*.43)+.58*sin(e*.23+t*.22))))}const roadsideRows=new Array(128);function objects(e,t){const o=e/3&127;let n=roadsideRows[o];if(!n||n.s!==e||n.seed!==seed||n.phase!==phase){const a=[];generateRoadside(e,(f,h,p,y,i)=>a.push({type:f,x:h,z:p,h:y,j:i})),n=roadsideRows[o]={s:e,seed,phase,items:a}}for(const a of n.items)t(a.type,a.x,a.z,a.h,a.j,a)}function generateRoadside(e,t){const o=rng(seed+Math.imul(e,789221)),n=winterAt(e),{woods:a,meadow:f,white:h}=n,p=signPlan(winterBlock(e)),y=p.boards.get(e),i=p.clear.get(e);y&&t("sign",y.x,y.s,2.7,y.kind);const s=i?(l,k,...v)=>{k*i<0&&t(l,k,...v)}:t,c=Math.round((e-firstLamp)/lampSpacing),r=e-firstLamp-c*lampSpacing,w=hasStreetLight(n),x=a>=.65&&e%12===0,m=x?heading(e+9)-heading(e-9):0;for(let l of[-1,1]){if(l>0&&n.bay)continue;w&&r===0&&l===(c%2===0?1:-1)&&t("lamp",l*lampX,e),e%24===0&&a<.65&&!h&&s("marker",l*markerX,e),x&&(e%36===0||l*m<-.078)&&s("marker",l*markerX,e,1.42);const k=.5+.3*sin(e*.029+l*2+phase)+.2*sin(e*.071+l),v=l>0?n.right:n.left,d=max(f,n.field,smoothSnow(-v/12),min(1,max(0,n.openness+.48*(k-.5)))),b=n.height*(1.09-.22*k),u=l*(treeLine+5*o()+d*8),g=(7+13*o())*b;o()>.33+.3*sin(e*.035+phase)+d&&(!w||abs(r)>3)&&s("pine",u,e,g,Math.floor(o()*8)),a>.01&&o()<a*.89*(1-d)&&s("pine",l*(treeLine+1.35*o()+2*(1-a)),e,(18+o()*10)*b,Math.floor(o()*8));for(let S=0;S<4;S++){const G=9+6*sin(phase+e*.028)**2+o()*22,M=vergeShift+G*(1-a*.68)+a*(3+S)+d*30;S>0&&d>.28*S||s("pine",l*M,e+o()*3,(10+18*o())*b,Math.floor(o()*8))}}}const bodyRotation=new T.Quaternion,bodyAngles=new T.Euler;function renderRoad(e=1/60){beginFilm(),bodyRotation.setFromEuler(bodyAngles.set(chassisPitch,0,chassisRoll)),aimHeadlights(),aimSignals(),uniforms.reverseLight.value=signalUniforms.signalState.value.z,uniforms.forestShade.value=winterAt(distance).woods;let t=Math.floor(distance/3)*3,o=route(distance),n=cos(yaw),a=sin(yaw);const f=i=>route(distance+i)-o-offset,h=uniforms.driftLip.value;h.set(0,0,0,0);for(const i of winterBlock(distance).drifts){const s=i.at-distance;if(s<1||s>66||!i.full||i.height<.16)continue;const c=roadHeight(i.at)+terrain(i.at,0)+powderDepth(i.at,0)-chassisHeave;h.set(f(s)*n-s*a,c,s*n+f(s)*a,clamp((s-2)/4,0,1)*clamp((66-s)/12,0,1));break}const p=snowStart!==t;if(p){const i=clamp((t-snowStart)*2,-rows,rows);snowCover.array.copyWithin(max(0,-i*N),max(0,i*N)),i>0?attr.array.copyWithin(0,i*N*3):attr.array.copyWithin(-i*N*3,0),snowStart=t;for(let s=0;s<rows;s++){const c=-90+s*.5,r=t+c;if(s+i>=0&&s+i<rows){for(let m=0;m<N;m++)attr.setZ(s*N+m,-c);continue}const w=route(r),x=roadHeight(r);for(let m=0;m<N;m++){const l=profile[m],k=freshSnow(r,l);snowCover.setX(s*N+m,k),attr.setXYZ(s*N+m,w+l,x+k+basePowder(r,l)+hillside(r,l),-c)}}attr.needsUpdate=snowCover.needsUpdate=!0,canopyShade.array.fill(0)}positionSnow(t,o,n,a),uniforms.travel.value=distance,uniforms.driver.value=yaw,treeCount=0,batches.forEach(i=>i.count=0),lamps.forEach(i=>i.set(999,0,999)),lampPower.fill(0);let y=serviceArea.place(o,n,a);for(let i=t-96;i<t+261;i+=3)objects(i,(s,c,r,w,x,m={})=>{let l=r-distance,k=(m.centre??=route(r))-o-offset+c,v=k*n-l*a,d=-l*n-k*a,b=Math.sign(c);const u=(m.bed??=roadHeight(r))-chassisHeave;if(s==="pine"){if(l<240&&l>-87){if(m.width===void 0){const A=w>=18?1.55*winterAt(r).woods:0;m.width=min(w*(.35+.04*x),max(2.2,(abs(c)-laneWidth+A)*1.7)),m.base=freshSnow(r,c),m.slope=hillside(r,c)}const M=m.width,P=u+m.base+m.slope;signalBlocker(v,d,.1+.006*w,P+w);let B=Math.abs(r*.73+x*1.91+c*.37)%tau+yaw;if(placeTree(x,v,P-.2,d,M*.5,w,B,l<0?smoothSnow((-l-66)/21):smoothSnow((l-180)/60)),p&&abs(c)<18&&shadeBank((r-t+90)*2,c,min(3.4,1+M*.29)),abs(l)<70&&abs(c)<24){let A=function(q,D,z,F,C){const U=z<0?"lower":"upper",L=m[U]??={centre:route(r+z),bed:roadHeight(r+z),base:freshSnow(r+z,D),slope:hillside(r+z,D)},O=L.centre-o-offset+D;p&&shadeBank((r+z-t+90)*2,D,.52+F*.26),placeTree(q,O*n-(l+z)*a,L.bed-chassisHeave+L.base+L.slope-.14,-(l+z)*n-O*a,F*.37,F,C+yaw,smoothSnow((abs(l)-48)/22))};var G=A;x%3!==0&&abs(c)>treeLine+1&&A(x+3+Math.floor(r)&7,c-b*(.8+.45*abs(r*.23%1)),-.19-.1*sin(r),1.05+1.5*abs((x*.37+r*.11)%1),r*.41+x),(x===1||x===5)&&abs(c)>6.8&&r%2===0&&A(x+5&7,c+b*1.15,.42,.9+1.35*abs((r*.17+x*.29)%1),r*.57)}}return}const g=lampVisibility(l);if(!g)return;if(s==="sign"){roadSigns.place(x,g,v,u,d,r,b),signalBlocker(v,d,.044,u+2.42),p&&shadeBank(Math.round((r-t+90)*2),c,.38,.55);return}if(s==="marker"){const M=u+terrain(r,c);knockedMarkers.has(r+","+b)||signalBlocker(v,d,w?.035:.055,M+(w||.82)),p&&shadeBank((r-t+90)*2,c,.34,.56),knockedMarkers.has(r+","+b)?w?wand(g,v+b*w*.47,M+.05,d,.064,w,.064,-b*1.5):postWhite(g,v+b*.38,M+.05,d,.102,.82,.1,-b*1.5):w?(wand(g,v,u+w*.5,d,.067,w,.067),tape(g,v,u+.63,d,.075,.16,.075),tape(g,v,u+1.23,d,.075,.12,.075)):(postWhite(g,v,u+.41,d,.102,.82,.1),postCap(g,v,u+.69,d,.11,.21,.11),reflect(g,v,u+.71,d+.06,.078,.115,.01));return}p&&shadeBank((r-t+90)*2,c,.58,.75),pole(g,v,u+3.48,d,.135,6.96,.135),signalBlocker(v,d,.075,u+6.96),metal(g,v-b*1.06,u+7.23,d,2.32,.095,.105,-b*.31),metal(g,v-b*.48,u+6.86,d,1.38,.06,.06,-b*.78);let S=v-b*2.39;metal(g,S,u+7.56,d,1.1,.19,.42),bulb(g,S,u+7.44,d,.97,.105,.38),aura(g,S,u+7.4,d+.25,22,22),haze(g,S,u+3.8,d+.38,22,7.3),lampPower[y]=g,lamps[y++].set(S,u+6.4,d)});p&&(canopyShade.needsUpdate=!0),updateSnowGrid(t,p);for(const i of batches)i.instanceMatrix.needsUpdate=!0,i.geometry.attributes.visibility.needsUpdate=!0;beamShadows.draw(),camera.fov=T.MathUtils.lerp(cfg.fov+min(8,speed*.2),introFov,windshield),camera.updateProjectionMatrix(),offsetProjection(camera),camera.position.copy(head).addScaledVector(introOffset,windshield).multiplyScalar(.001),camera.position.y+=1.39,camera.rotation.set(tilt-.066+.045*windshield,look+.106*windshield,roll,"YXZ"),camera.quaternion.premultiply(bodyRotation),snowfall(e),sprayStep(),skyDome.rotation.y=yaw,renderer.setRenderTarget(outside),renderer.render(scene,camera),inside(),finishFilm(e)}
+}`}));function freshSnow(e,t){const i=winterAt(e),n=driftDepth(e,t,i),a=abs(t)-bankStart-bankSetback(i,t);if(a<-.16)return n;let d=Math.sign(t),h=smoothSnow((a+.1*sin(e*1.6)+.06*sin(e*3.4+d))/1.85);t-=d*vergeShift;let f=.045*sin(3*e+t*2)+.052*sin(e*2.7-t*4)+.036*sin(t*9+e*5)+.1*sin(e*.7+t*3),y=.82+.17*sin(e*.51+d+phase)+.12*sin(e*.92+t)+.085*sin(e*1.58+d*2),o=min(1,max(0,(a-1.78)*.22));return max(n,h*(y+f+o*(.96+.64*sin(e*.13+t*.43)+.58*sin(e*.23+t*.22))))}const roadsideRows=new Array(128);function objects(e,t){const i=e/3&127;let n=roadsideRows[i];if(!n||n.s!==e||n.seed!==seed||n.phase!==phase){const a=[];generateRoadside(e,(d,h,f,y,o)=>a.push({type:d,x:h,z:f,h:y,j:o})),n=roadsideRows[i]={s:e,seed,phase,items:a}}for(const a of n.items)t(a.type,a.x,a.z,a.h,a.j,a)}function generateRoadside(e,t){const i=rng(seed+Math.imul(e,789221)),n=winterAt(e),{woods:a,meadow:d,white:h}=n,f=signPlan(winterBlock(e)),y=f.boards.get(e),o=f.clear.get(e);y&&t("sign",y.x,y.s,2.7,y.kind);const s=o?(l,S,...u)=>{S*o<0&&t(l,S,...u)}:t,c=Math.round((e-firstLamp)/lampSpacing),r=e-firstLamp-c*lampSpacing,g=hasStreetLight(n),x=a>=.65&&e%12===0,v=x?heading(e+9)-heading(e-9):0;for(let l of[-1,1]){if(l>0&&n.bay)continue;g&&r===0&&l===(c%2===0?1:-1)&&t("lamp",l*lampX,e),e%24===0&&a<.65&&!h&&s("marker",l*markerX,e),x&&(e%36===0||l*v<-.078)&&s("marker",l*markerX,e,1.42);const S=.5+.3*sin(e*.029+l*2+phase)+.2*sin(e*.071+l),u=l>0?n.right:n.left,m=max(d,n.field,smoothSnow(-u/12),min(1,max(0,n.openness+.48*(S-.5)))),p=n.height*(1.09-.22*S),w=l*(treeLine+5*i()+m*8),b=(7+13*i())*p;i()>.33+.3*sin(e*.035+phase)+m&&(!g||abs(r)>3)&&s("pine",w,e,b,Math.floor(i()*8)),a>.01&&i()<a*.89*(1-m)&&s("pine",l*(treeLine+1.35*i()+2*(1-a)),e,(18+i()*10)*p,Math.floor(i()*8));for(let k=0;k<4;k++){const z=9+6*sin(phase+e*.028)**2+i()*22,A=vergeShift+z*(1-a*.68)+a*(3+k)+m*30;k>0&&m>.28*k||s("pine",l*A,e+i()*3,(10+18*i())*p,Math.floor(i()*8))}}}const bodyRotation=new T.Quaternion,bodyAngles=new T.Euler;function renderRoad(e=1/60){beginFilm(),bodyRotation.setFromEuler(bodyAngles.set(chassisPitch,0,chassisRoll)),aimHeadlights(),aimSignals(),uniforms.forestShade.value=winterAt(distance).woods;let t=Math.floor(distance/3)*3,i=route(distance),n=cos(yaw),a=sin(yaw);const d=o=>route(distance+o)-i-offset,h=uniforms.driftLip.value;h.set(0,0,0,0);for(const o of winterBlock(distance).drifts){const s=o.at-distance;if(s<1||s>66||!o.full||o.height<.16)continue;const c=roadHeight(o.at)+terrain(o.at,0)+powderDepth(o.at,0)-chassisHeave;h.set(d(s)*n-s*a,c,s*n+d(s)*a,clamp((s-2)/4,0,1)*clamp((66-s)/12,0,1));break}const f=snowStart!==t;if(f){const o=clamp((t-snowStart)*2,-rows,rows);snowCover.array.copyWithin(max(0,-o*N),max(0,o*N)),o>0?attr.array.copyWithin(0,o*N*3):attr.array.copyWithin(-o*N*3,0),snowStart=t;for(let s=0;s<rows;s++){const c=-90+s*.5,r=t+c;if(s+o>=0&&s+o<rows){for(let v=0;v<N;v++)attr.setZ(s*N+v,-c);continue}const g=route(r),x=roadHeight(r);for(let v=0;v<N;v++){const l=profile[v],S=freshSnow(r,l);snowCover.setX(s*N+v,S),attr.setXYZ(s*N+v,g+l,x+S+basePowder(r,l)+hillside(r,l),-c)}}attr.needsUpdate=snowCover.needsUpdate=!0,canopyShade.array.fill(0)}positionSnow(t,i,n,a),uniforms.travel.value=distance,uniforms.driver.value=yaw,treeCount=0,batches.forEach(o=>o.count=0),lamps.forEach(o=>o.set(999,0,999)),lampPower.fill(0),streetAxes.forEach(o=>o.set(0,0));let y=serviceArea.place(i,n,a);for(let o=t-96;o<t+261;o+=3)objects(o,(s,c,r,g,x,v={})=>{let l=r-distance,S=(v.centre??=route(r))-i-offset+c,u=S*n-l*a,m=-l*n-S*a,p=Math.sign(c);const w=(v.bed??=roadHeight(r))-chassisHeave;if(s==="pine"){if(l<240&&l>-87){if(v.width===void 0){const L=g>=18?1.55*winterAt(r).woods:0;v.width=min(g*(.35+.04*x),max(2.2,(abs(c)-laneWidth+L)*1.7)),v.base=freshSnow(r,c),v.slope=hillside(r,c)}const D=v.width,B=w+v.base+v.slope;signalBlocker(u,m,.1+.006*g,B+g);let X=Math.abs(r*.73+x*1.91+c*.37)%tau+yaw;if(placeTree(x,u,B-.2,m,D*.5,g,X,l<0?smoothSnow((-l-66)/21):smoothSnow((l-180)/60)),f&&abs(c)<18&&shadeBank((r-t+90)*2,c,min(3.4,1+D*.29)),abs(l)<70&&abs(c)<24){let L=function(U,P,M,q,R){const V=M<0?"lower":"upper",O=v[V]??={centre:route(r+M),bed:roadHeight(r+M),base:freshSnow(r+M,P),slope:hillside(r+M,P)},C=O.centre-i-offset+P;f&&shadeBank((r+M-t+90)*2,P,.52+q*.26),placeTree(U,C*n-(l+M)*a,O.bed-chassisHeave+O.base+O.slope-.14,-(l+M)*n-C*a,q*.37,q,R+yaw,smoothSnow((abs(l)-48)/22))};var W=L;x%3!==0&&abs(c)>treeLine+1&&L(x+3+Math.floor(r)&7,c-p*(.8+.45*abs(r*.23%1)),-.19-.1*sin(r),1.05+1.5*abs((x*.37+r*.11)%1),r*.41+x),(x===1||x===5)&&abs(c)>6.8&&r%2===0&&L(x+5&7,c+p*1.15,.42,.9+1.35*abs((r*.17+x*.29)%1),r*.57)}}return}const b=lampVisibility(l);if(!b)return;if(s==="sign"){roadSigns.place(x,b,u,w,m,r,p),signalBlocker(u,m,.044,w+2.42),f&&shadeBank(Math.round((r-t+90)*2),c,.38,.55);return}if(s==="marker"){const D=w+terrain(r,c);knockedMarkers.has(r+","+p)||signalBlocker(u,m,g?.035:.055,D+(g||.82)),f&&shadeBank((r-t+90)*2,c,.34,.56),knockedMarkers.has(r+","+p)?g?wand(b,u+p*g*.47,D+.05,m,.064,g,.064,-p*1.5):postWhite(b,u+p*.38,D+.05,m,.102,.82,.1,-p*1.5):g?(wand(b,u,w+g*.5,m,.067,g,.067),tape(b,u,w+.63,m,.075,.16,.075),tape(b,u,w+1.23,m,.075,.12,.075)):(postWhite(b,u,w+.41,m,.102,.82,.1),postCap(b,u,w+.69,m,.11,.21,.11),reflect(b,u,w+.71,m+.06,.078,.115,.01));return}f&&shadeBank((r-t+90)*2,c,.58,.75),pole(b,u,w+3.48,m,.135,6.96,.135),signalBlocker(u,m,.075,w+6.96);const k=yaw-heading(r),z=cos(k),A=-sin(k),F=u-p*2.39*z,G=m-p*2.39*A;metal(b,u-p*1.06*z,w+7.23,m-p*1.06*A,2.32,.095,.105,-p*.31,k),metal(b,u-p*.48*z,w+6.86,m-p*.48*A,1.38,.06,.06,-p*.78,k),metal(b,F,w+7.56,G,1.1,.19,.42,0,k),bulb(b,F,w+7.44,G,.97,.105,.38,0,k),aura(b*(.22+.56*snowAir.rate),F,w+7.39,G+.12,14,14),lampPower[y]=b,streetAxes[y].set(-p*z,-p*A),lamps[y++].set(F,w+7.3875,G)});f&&(canopyShade.needsUpdate=!0),updateSnowGrid(t,f);for(const o of batches)o.instanceMatrix.needsUpdate=!0,o.geometry.attributes.visibility.needsUpdate=!0;beamShadows.draw(),camera.fov=T.MathUtils.lerp(cfg.fov+min(8,speed*.2),introFov,windshield),camera.updateProjectionMatrix(),offsetProjection(camera),camera.position.copy(head).addScaledVector(introOffset,windshield).multiplyScalar(.001),camera.position.y+=1.39,camera.rotation.set(tilt-.066+.045*windshield,look+.106*windshield,roll,"YXZ"),camera.quaternion.premultiply(bodyRotation),snowfall(e),sprayStep(),skyDome.rotation.y=yaw,renderer.setRenderTarget(outside),renderer.render(scene,camera),inside(),finishFilm(e)}

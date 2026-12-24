@@ -1,9 +1,9 @@
-const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,c,o){return e.set(c.x,c.y+1.04-1.39,c.z).applyQuaternion(o),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,c=new T.Quaternion,o=new T.Matrix4,r=new T.Matrix4,n=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),P=pass(`
+const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,n,o){return e.set(n.x,n.y-1.39,n.z).applyQuaternion(o),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,n=new T.Quaternion,o=new T.Matrix4,s=new T.Matrix4,c=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),R=pass(`
  uniform sampler2D source;
  void main(){
   vec3 c=texture2D(source,v).rgb;
   gl_FragColor=vec4(min(c*c,vec3(4.)),1.);
- }`,{source:outside.texture}),w=new T.WebGLRenderTarget(3,1,{depthBuffer:!1,type:bufferType}),s=pass(headlightsGLSL+`
+ }`,{source:outside.texture}),y=new T.WebGLRenderTarget(3,1,{depthBuffer:!1,type:bufferType}),d=pass(headlightsGLSL+`
  uniform vec3 banks[3],bed;
  uniform sampler2D deposit;
  void main(){
@@ -25,8 +25,8 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    cover+=min(.97,.94*m.r+.22*m.g+.13*m.b);
   }
   gl_FragColor=vec4(radiance,1.-cover/64.);
- }`,{banks:[new T.Vector3,new T.Vector3,new T.Vector3],bed:new T.Vector3,deposit:liquid});Object.assign(s.u,beamUniforms);const y=[new T.Vector3,new T.Vector3],t={cabGrip:{value:y},cabTier:{value:1},cabLamp:{value:e},cabPower:{value:0},cabWet:{value:liquid},cabSky:{value:new T.Vector3},cabSnow:{value:w.texture},cabNav:{value:0},cabPaths:{value:0},cabAtlas:{value:null},cabRoad:{value:n.texture},cabClip:{value:r}},p=`
- uniform vec3 cabLamp,cabSky,cabGrip[2];
+ }`,{banks:[new T.Vector3,new T.Vector3,new T.Vector3],bed:new T.Vector3,deposit:liquid});Object.assign(d.u,beamUniforms);const S=[new T.Vector3,new T.Vector3],a={cabGrip:{value:S},cabTier:{value:1},cabLamp:{value:e},cabPower:{value:0},cabTint:{value:new T.Vector3(1,.51,.23)},cabWet:{value:liquid},cabSky:{value:new T.Vector3},cabSnow:{value:y.texture},cabNav:{value:0},cabPaths:{value:0},cabAtlas:{value:null},cabRoad:{value:c.texture},cabClip:{value:s}},m=`
+ uniform vec3 cabLamp,cabSky,cabGrip[2],cabTint;
  uniform float cabPower,cabNav;
  void boxHit(vec3 p,vec3 inv,vec3 lo,vec3 hi,inout float t,inout vec3 normal){
   vec3 a=(lo-p)*inv,b=(hi-p)*inv;
@@ -83,7 +83,6 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   cabLeft=texelFetch(cabSnow,ivec2(1,0),0);
   cabRight=texelFetch(cabSnow,ivec2(2,0),0);
  }
- const vec3 sodium=vec3(1.,.497,.22);
  const vec3 frontNormal=normalize(vec3(0.,.95,-1.));
  // Exit from the occupied volume through the first pane. The opaque
  // margins follow the header, A/B pillars and belt line of buildCabin.
@@ -147,7 +146,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   return panelLight(p,n,vec3(-.072,-.17,-.724),dial,.018)
    +panelLight(p,n,vec3(.072,-.17,-.724),dial,.018)
    +panelLight(p,n,vec3(.384,-.285,-.658),mix(vec3(.24,.102,.03),vec3(.11,.18,.24),cabNav),mix(.005,.018,cabNav));
- }`,q=`
+ }`,F=`
  uniform mat4 cabClip;
  uniform sampler2D cabRoad,cabAtlas;
  uniform float cabPaths;
@@ -240,11 +239,11 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    weight+=w;
   }
   return mix(sum/weight,fill,alpha*mix(count==0?.52:.32,.78,matte));
- }`,R=T.ShaderChunk.lights_fragment_begin.replace("getSpotLightInfo( spotLight, geometryPosition, directLight );",`getSpotLightInfo( spotLight, geometryPosition, directLight );
-   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function F(i){Object.assign(i.uniforms,t),i.fragmentShader=glassOptics+p+q+`
+ }`,C=T.ShaderChunk.lights_fragment_begin.replace("getSpotLightInfo( spotLight, geometryPosition, directLight );",`getSpotLightInfo( spotLight, geometryPosition, directLight );
+   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function N(i){Object.assign(i.uniforms,a),i.fragmentShader=glassOptics+m+F+`
 `+i.fragmentShader.replace("#include <lights_fragment_begin>",`
     vec3 cabP=(cameraPosition-vViewPosition*mat3(viewMatrix))*.001;
-    `+R).replace("#include <lights_fragment_end>",`
+    `+C).replace("#include <lights_fragment_end>",`
     readSnow();
     vec3 cabN=inverseTransformDirection(geometryNormal,viewMatrix);
     vec3 cabV=inverseTransformDirection(geometryViewDir,viewMatrix);
@@ -261,7 +260,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
      // Resolve the independent normal of the smooth top layer once.
      clearcoatRadiance=cabinRay(cabP,reflect(-cabV,coatN),material.clearcoatRoughness,fill);
     #endif
-    #include <lights_fragment_end>`)}let l;function C(){let i=0;for(let a=1;a<lamps.length;a++)lamps[a].lengthSq()<lamps[i].lengthSq()&&(i=a);const f=lamps[i],m=Math.hypot(f.x,f.z),d=lampPower[i]*(1-T.MathUtils.smoothstep(m,21,30));lampSpill=lampPower[i]*max(0,1-m/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-m/18)**2,c.copy(bodyRotation).invert(),fixtureInCabin(e,f,c),d||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const u=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/u)),warm.shadow.camera.near=max(50,u-1900),warm.shadow.camera.far=u+1900,warm.shadow.camera.updateProjectionMatrix(),t.cabPower.value=d*114,warm.intensity=t.cabPower.value*1e6,warm.shadow.needsUpdate=d>0;const{woods:b,white:S}=winterAt(distance),v=t.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*b+.22*S);v.addScaledVector(N,t.cabPower.value*(.062+.09*S)/e.lengthSq());const h=(a,x,V)=>{const j=(e.x-x)**2+(e.z-V)**2+(e.y+1.39)**2;return a.set(1,.497,.22).multiplyScalar(d*max(0,41/j-.038))},[M,z,k]=s.u.banks.value;h(z,-2.6,-.6).addScaledVector(v,1.1),h(k,3.1,-.6).addScaledVector(v,1.1),h(M,.26,-7).addScaledVector(v,.56);const D=.5+.5*sin(.59*distance+.87*sin(.31*distance));z.multiplyScalar(1+b*(D-.5)*.33),k.multiplyScalar(1+b*.14*sin(.47*distance+1.6));const g=a=>roadHeight(distance+a*cos(yaw))-chassisHeave;s.u.bed.value.set(g(7),g(12),g(20)),s.draw(w),t.cabNav.value=+ui.navigation,t.cabTier.value=cfg.preset;for(const[a,x]of driver.hands.entries())x.palm.localToWorld(y[a].set(0,0,24)).multiplyScalar(.001);t.cabPaths.value=cfg.tracing,cfg.tracing&&(l||(l=createCabinPaths(glassOptics+p,t)),l.draw(),t.cabAtlas.value=l.texture),r.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(o.makeRotationFromQuaternion(bodyRotation));const L=[192,320,512][cfg.preset];n.setSize(L,max(1,Math.round(L/camera.aspect))),P.draw(n)}const N=new T.Vector3(1,.497,.22);return{update:C,shade:F,windows:p,exterior:n.texture}})();function createCabinPaths(e,c){const o=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),r=pass(e+`
+    #include <lights_fragment_end>`)}let v;function M(){let i=0,z=0;for(let t=0;t<lamps.length&&lampPower[t]>0;t++){const l=lampPower[t]/lamps[t].lengthSq();l>z&&(z=l,i=t)}const u=lamps[i],b=Math.hypot(u.x,u.z),p=lampPower[i]*(1-T.MathUtils.smoothstep(b,21,30));lampSpill=lampPower[i]*max(0,1-b/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-b/18)**2,n.copy(bodyRotation).invert(),fixtureInCabin(e,u,n),p||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const h=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/h)),warm.shadow.camera.near=max(50,h-1900),warm.shadow.camera.far=h+1900,warm.shadow.camera.updateProjectionMatrix(),a.cabPower.value=p*114;const r=a.cabTint.value;streetAxes[i].lengthSq()>.5?r.set(1,.51,.23):r.set(.8,.88,1),warm.color.setRGB(r.x,r.y,r.z),warm.intensity=a.cabPower.value*1e6,warm.shadow.needsUpdate=p>0;const{woods:g,white:k}=winterAt(distance),f=a.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*g+.22*k);f.addScaledVector(r,a.cabPower.value*(.062+.09*k)/e.lengthSq());const x=(t,l,j)=>{const G=(e.x-l)**2+(e.z-j)**2+(e.y+1.39)**2;return t.copy(r).multiplyScalar(p*max(0,41/G-.038))},[D,L,P]=d.u.banks.value;x(L,-2.6,-.6).addScaledVector(f,1.1),x(P,3.1,-.6).addScaledVector(f,1.1),x(D,.26,-7).addScaledVector(f,.56);const V=.5+.5*sin(.59*distance+.87*sin(.31*distance));L.multiplyScalar(1+g*(V-.5)*.33),P.multiplyScalar(1+g*.14*sin(.47*distance+1.6));const w=t=>roadHeight(distance+t*cos(yaw))-chassisHeave;d.u.bed.value.set(w(7),w(12),w(20)),d.draw(y),a.cabNav.value=+ui.navigation,a.cabTier.value=cfg.preset;for(const[t,l]of driver.hands.entries())l.palm.localToWorld(S[t].set(0,0,24)).multiplyScalar(.001);a.cabPaths.value=cfg.tracing,cfg.tracing&&(v||(v=createCabinPaths(glassOptics+m,a)),v.draw(),a.cabAtlas.value=v.texture),s.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(o.makeRotationFromQuaternion(bodyRotation));const q=[192,320,512][cfg.preset];c.setSize(q,max(1,Math.round(q/camera.aspect))),R.draw(c)}return{update:M,shade:N,windows:m,exterior:c.texture}})();function createCabinPaths(e,n){const o=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),s=pass(e+`
  uniform int sampleCount;
  vec3 cosineSample(vec3 n,float u,float v){
   float a=v*6.2831853;
@@ -296,7 +295,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
     float dist=20.;
     vec3 blocker=vec3(0.);
     furniture(p,l,dist,blocker);
-    if(dist==20.)sum+=throughput*sodium*throughGlass(p,l)*cabPower*cosine/(3.14159*dot(delta,delta));
+    if(dist==20.)sum+=throughput*cabTint*throughGlass(p,l)*cabPower*cosine/(3.14159*dot(delta,delta));
    }
    d=cosineSample(n,xi.x,xi.y);
    xi=fract(xi*vec2(23.37,17.13)+vec2(.31,.43));
@@ -321,4 +320,4 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    sum+=tracePath(p,d,fract(k*vec2(.41421356,.73205081)));
   }
   gl_FragColor=vec4(sum/float(sampleCount),1.);
- }`,{sampleCount:0});for(const n of["cabLamp","cabPower","cabWet","cabSky","cabSnow","cabNav","cabGrip"])r.u[n]=c[n];return{texture:o.texture,draw(){r.u.sampleCount.value=[48,96,160][cfg.preset],r.draw(o)}}}
+ }`,{sampleCount:0});for(const c of["cabLamp","cabPower","cabTint","cabWet","cabSky","cabSnow","cabNav","cabGrip"])s.u[c]=n[c];return{texture:o.texture,draw(){s.u.sampleCount.value=[48,96,160][cfg.preset],s.draw(o)}}}
