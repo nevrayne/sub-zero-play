@@ -137,6 +137,17 @@
 <article id="video">
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
 <p id="details"></p>
+<label>Разрешение рендеринга<select id="renderWidth" aria-describedby="resolutionHint">
+ <option value="0">Авто</option>
+ <option value="960">960 × 540</option>
+ <option value="1280">1280 × 720 · HD</option>
+ <option value="1600">1600 × 900</option>
+ <option value="1920">1920 × 1080 · Full HD</option>
+ <option value="2560">2560 × 1440 · QHD</option>
+ <option value="3200">3200 × 1800</option>
+ <option value="3840">3840 × 2160 · 4K</option>
+</select></label>
+<p id="resolutionHint"></p>
 <label>Стиль изображения<select id="imageMode" aria-describedby="imageHint"><option value="0">Естественный</option><option value="1">Реалистичный</option><option value="2">Экшен-камера</option></select></label>
 <p id="imageHint"></p>
 <label>Ограничение FPS<select id="limit"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
@@ -261,7 +272,7 @@
 <script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
 <script src="src/render/glass.js?v=c0aca77b8cfa"></script>
 <script src="src/render/cabin-lighting.js?v=8bf4026d39a0"></script>
-<script src="src/ui/graphics.js?v=cb3ee9b4d8aa"></script>
+<script src="src/ui/graphics.js?v=af5f601a8594"></script>
 <script src="src/camera/view.js?v=9af17581efa8"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
@@ -284,7 +295,7 @@
 <script src="src/ui/standings.js?v=ff8740d54b0e"></script>
 <script src="src/game/session.js?v=dd80146e0fc5"></script>
 <script src="src/ui/controls.js?v=ad9ac33f3710"></script>
-<script src="src/ui/settings.js?v=b87c074e613c"></script>
+<script src="src/ui/settings.js?v=cdefa00e9157"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -296,6 +307,6 @@
 <script src="src/game/input.js?v=50420dfc46e6"></script>
 <script src="src/game/gamepad.js?v=a3422b317b7e"></script>
 <script src="src/game/touch.js?v=105892d244ac"></script>
-<script src="src/game/loop.js?v=da3f4807fb1d"></script>
+<script src="src/game/loop.js?v=871ef2188631"></script>
 </body>
 </html>
