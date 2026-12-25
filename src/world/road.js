@@ -125,7 +125,8 @@ vec3 forecourt(vec3 col,vec3 p,vec3 normal,vec3 viewDir,vec3 beam,float lat,floa
  }
  return mix(col,sqrt(energy)*(.24+.76*shadow),pad*stationOrigin.w);
 }`,groundMat=new T.ShaderMaterial({...horizonBlend,uniforms,side:T.DoubleSide,vertexShader:`attribute float lateral,canopyShade,cover;attribute vec4 snowMark;
-attribute float settled;
+attribute float settled,tyrePolish;
+centroid varying float burnish;
 // A thin bank triangle may cover only one MSAA sample. Interpolating at
 // the pixel centre can extrapolate shade past 2 and negate lamp energy.
 centroid varying float depthSnow,freshLayer;
@@ -133,6 +134,7 @@ centroid varying vec3 snowGradient;
 centroid varying float lat,treeShade;varying vec3 pos;centroid varying vec4 mark;
 void main(){
  lat=lateral;treeShade=canopyShade;mark=snowMark;
+ burnish=tyrePolish;
  snowGradient=mat3(modelMatrix)*normal;
  depthSnow=max(0.,cover+mark.x);
  freshLayer=settled;
@@ -141,7 +143,7 @@ void main(){
 }`,fragmentShader:exteriorOptics+`
 #define SIGNAL_GROUND
 `+lighting+forecourtGLSL+`
-centroid varying float treeShade,depthSnow,freshLayer;
+centroid varying float treeShade,depthSnow,freshLayer,burnish;
 uniform vec4 carShadow;
 centroid varying vec3 snowGradient;
 centroid varying vec4 mark;
@@ -228,7 +230,8 @@ normal=normalize(normal+(relief-normal*dot(relief,normal))*reliefScale);
 float white=(.54+.12*a+.09*b+.08*c+.14*f)*(.64+.36*abs(slope));
 vec3 albedo=mix(base,white*vec3(.91,.97,1.),edge);
 vec3 viewDir=normalize(cameraPosition-pos);
-float wet=clamp(ice*(.95+.24*b)+(.12*groove+.085*cut)*packGrain,0.,1.)*(1.-edge)*(1.-powder);
+float wet=clamp(ice*(.95+.24*b)+(.12*groove+.085*cut)*packGrain+
+ .37*burnish*cut,0.,1.)*(1.-edge)*(1.-powder);
 // Powder disrupts a coherent reflection. Traffic polishes exposed glaze
 // unevenly, so the highlight fragments over the same ruts as the tyres.
 float glaze=wet*smoothstep(.22,.84,.42*groove+.38*packGrain+.35*l+.18*cut);
@@ -265,17 +268,27 @@ col*=1.+forwardLight*buried*clamp(2.4*face,-.51,.44);
 col*=1.+crest*(.21*(ripples-.5)+.1*b-.54*lee);
 col*=mix(vec3(1.),vec3(.59,.72,.87),crest*lee);
 col*=clamp((.49+.58*ao)*(1.-.36*normal.z-.19*normal.x),.49,1.32);
-col*=1.+.21*ridge-.21*hollow+.35*(grains-.5)+.19*(c-.5);
+col*=1.+.23*ridge-.14*hollow+.35*(grains-.5)+.19*(c-.5);
 if(cut>.001){
- // Sipes and staggered blocks in tyre coordinates, filtered at distance.
- float u=mark.z;
- float phase=mark.w*10.8-.49*abs(u)+.13*sign(u)+.07*(c-.5);
- float aa=max(.02,fwidth(phase));
- float blocks=1.-smoothstep(.061,.061+aa,abs(fract(phase)-.5));
- float ribs=1.-smoothstep(.021,.021+max(.012,fwidth(u)),abs(abs(u)-.42));
- float printMask=mix(.22,max(blocks,ribs),1.-smoothstep(.12,.53,aa));
- col*=1.-cut*(.16-.24*printMask);
- col+=vec3(.023,.031,.044)*cut*printMask*(.45+c);
+ // Compression darkens the floor, leaving a broken rim of loose snow.
+ // Resolve the shoulders, two evacuation channels and staggered tread
+ // blocks only while the pitch covers enough pixels in this view.
+ float u=mark.z,a=abs(u),shoulder=smoothstep(.55,.79,a);
+ float wear=smoothstep(.37,.84,burnish);
+ float phase=mark.w*13.4-.54*a-.21*shoulder+.14*sign(u)+.12*(c-.5);
+ float du=max(.01,fwidth(u)),aa=max(.015,fwidth(phase));
+ float clarity=(1.-smoothstep(.18,.62,aa))*(1.-smoothstep(.09,.42,du))*(1.-wear);
+ float tooth=fract(phase)-.5;
+ float slot=1.-smoothstep(.065,.092+aa,abs(tooth));
+ float rib=1.-smoothstep(.026,.06+du,abs(a-.46));
+ float sipe=1.-smoothstep(.015,.033+aa,abs(abs(tooth)-.31));
+ float crest=max(rib,slot)+.28*sipe;
+ float bevel=tooth*(1.-smoothstep(.09,.19+aa,abs(tooth)));
+ float grainBreak=.72+.48*b+.26*(grains-.5);
+ float relief=(.36*(crest-.38)+1.85*bevel)*clarity*grainBreak;
+ float wall=smoothstep(.52,.98,a)*(1.-smoothstep(.95,1.3,a));
+ col*=1.+cut*(relief+.11*wall*(b+.35)-.09-.12*wear+.1*(l-.5));
+ col+=vec3(.016,.029,.045)*cut*hollow*(1.-wear);
 }
 float pockets=wet*(1.-glaze)*smoothstep(.48,.91,a*.65+b*.35);
 col*=vec3(1.)-glaze*vec3(.21,.175,.14)+pockets*vec3(.05,.085,.12);
@@ -344,7 +357,7 @@ float horizon=max(smoothstep(190.,240.,length(pos.xz)),smoothstep(66.,89.,-ahead
 gl_FragColor=vec4(col,1.-horizon);}`}),mirrorSurface=touchDisplay?new T.ShaderMaterial({...horizonBlend,side:T.DoubleSide,uniforms,vertexShader:groundMat.vertexShader,fragmentShader:exteriorOptics+`
 #define SIGNAL_GROUND
 `+lighting+forecourtGLSL+`
- centroid varying float lat,treeShade,depthSnow,freshLayer;
+ centroid varying float lat,treeShade,depthSnow,freshLayer,burnish;
  centroid varying vec4 mark;
  centroid varying vec3 snowGradient;
  uniform sampler2D surfaceMap;
@@ -356,7 +369,8 @@ gl_FragColor=vec4(col,1.-horizon);}`}),mirrorSurface=touchDisplay?new T.ShaderMa
   float powder=max(edge,smoothstep(.002,.065,depthSnow+freshLayer+.04*mask.g))*(1.-mark.y);
   float groove=mask.b*(1.-powder),ice=mask.r*(1.-powder);
   float shade=1.-.41*clamp(treeShade*edge,0.,1.);
-  vec3 albedo=vec3(.86,.92,.99)*(.685+.077*powder-.07*groove-.17*mark.y-.13*ice)*shade;
+  float lip=smoothstep(.001,.024,mark.x);
+  vec3 albedo=vec3(.86,.92,.99)*(.685+.077*powder-.07*groove-(.16+.1*burnish)*mark.y+.12*lip-.13*ice)*shade;
   vec3 n=normalize(snowGradient),v=normalize(cameraPosition-pos);
   vec3 energy=vec3(0.);
   for(int i=0;i<9;i++){
@@ -408,4 +422,4 @@ void main(){
  float r=length(v);
  float a=pow(max(0.,1.-2.*r),4.)*.52+exp(-r*22.)*.88+exp(-length(v*vec2(10.,220.)))*.38;
  gl_FragColor=vec4(1.24,.816,.397,a*.86*power);
-}`}));function freshSnow(e,t){const i=winterAt(e),r=driftDepth(e,t,i),a=abs(t)-bankStart-bankSetback(i,t);if(a<-.16)return r;let s=Math.sign(t),n=smoothSnow((a+.1*sin(e*1.6)+.06*sin(e*3.4+s))/1.85);t-=s*vergeShift;let c=.045*sin(3*e+t*2)+.052*sin(e*2.7-t*4)+.036*sin(t*9+e*5)+.1*sin(e*.7+t*3),u=.82+.17*sin(e*.51+s+phase)+.12*sin(e*.92+t)+.085*sin(e*1.58+s*2),o=min(1,max(0,(a-1.78)*.22));return max(r,n*(u+c+o*(.96+.64*sin(e*.13+t*.43)+.58*sin(e*.23+t*.22))))}const roadsideRows=new Array(128);function objects(e,t){const i=e/3&127;let r=roadsideRows[i];if(!r||r.s!==e||r.seed!==seed||r.phase!==phase){const a=[];generateRoadside(e,(s,n,c,u,o)=>a.push({type:s,x:n,z:c,h:u,j:o})),r=roadsideRows[i]={s:e,seed,phase,items:a}}for(const a of r.items)t(a.type,a.x,a.z,a.h,a.j,a)}function generateRoadside(e,t){const i=rng(seed+Math.imul(e,789221)),r=winterAt(e),{woods:a,meadow:s,white:n}=r,c=signPlan(winterBlock(e)),u=c.boards.get(e),o=c.clear.get(e);u&&t("sign",u.x,u.s,2.7,u.kind);const d=o?(w,m,...p)=>{m*o<0&&t(w,m,...p)}:t,f=Math.round((e-firstLamp)/lampSpacing),l=e-firstLamp-f*lampSpacing,b=hasStreetLight(r),x=a>=.65&&e%12===0,y=x?heading(e+9)-heading(e-9):0;for(let w of[-1,1]){if(w>0&&r.bay)continue;b&&l===0&&w===(f%2===0?1:-1)&&t("lamp",w*lampX,e),e%24===0&&a<.65&&!n&&d("marker",w*markerX,e),x&&(e%36===0||w*y<-.078)&&d("marker",w*markerX,e,1.42);const m=.5+.3*sin(e*.029+w*2+phase)+.2*sin(e*.071+w),p=w>0?r.right:r.left,h=max(s,r.field,smoothSnow(-p/12),min(1,max(0,r.openness+.48*(m-.5)))),v=r.height*(1.09-.22*m),g=w*(treeLine+5*i()+h*8),S=(7+13*i())*v;i()>.33+.3*sin(e*.035+phase)+h&&(!b||abs(l)>3)&&d("pine",g,e,S,Math.floor(i()*8)),a>.01&&i()<a*.89*(1-h)&&d("pine",w*(treeLine+1.35*i()+2*(1-a)),e,(18+i()*10)*v,Math.floor(i()*8));for(let k=0;k<4;k++){const z=9+6*sin(phase+e*.028)**2+i()*22,A=vergeShift+z*(1-a*.68)+a*(3+k)+h*30;k>0&&h>.28*k||d("pine",w*A,e+i()*3,(10+18*i())*v,Math.floor(i()*8))}}}const roadsideWindow={items:[],start:1/0};function collectRoadside(e,t,i,r,a,s){roadsideWindow.items.push(s||{type:e,x:t,z:i,h:r,j:a})}function visibleRoadside(e){const t=roadsideWindow;if(t.start!==e||t.seed!==seed||t.phase!==phase||t.source!==objects){t.items.length=0;for(let i=e-96;i<e+261;i+=3)objects(i,collectRoadside);t.start=e,t.seed=seed,t.phase=phase,t.source=objects}return t.items}function smallFir(e,t,i,r,a,s){return{variant:t,q:i,ds:r,h:a,angle:s,centre:route(e+r),bed:roadHeight(e+r),base:freshSnow(e+r,i),slope:hillside(e+r,i)}}const bodyRotation=new T.Quaternion,bodyAngles=new T.Euler;function renderRoad(e=1/60){beginFilm(),bodyRotation.setFromEuler(bodyAngles.set(chassisPitch,0,chassisRoll)),aimHeadlights(),aimSignals(),uniforms.forestShade.value=winterAt(distance).woods;let t=Math.floor(distance/3)*3,i=route(distance),r=cos(yaw),a=sin(yaw);const s=o=>route(distance+o)-i-offset,n=uniforms.driftLip.value;n.set(0,0,0,0);for(const o of winterBlock(distance).drifts){const d=o.at-distance;if(d<1||d>66||!o.full||o.height<.16)continue;const f=roadHeight(o.at)+terrain(o.at,0)+powderDepth(o.at,0)-chassisHeave;n.set(s(d)*r-d*a,f,d*r+s(d)*a,clamp((d-2)/4,0,1)*clamp((66-d)/12,0,1));break}const c=snowStart!==t;c&&scrollRoad(t),positionSnow(t,i,r,a),uniforms.travel.value=distance,uniforms.driver.value=yaw,beginForest(r,a);for(const o of batches)o.count=0;for(const o of lamps)o.set(999,0,999);lampPower.fill(0);for(const o of streetAxes)o.set(0,0);let u=serviceArea.place(i,r,a);for(const o of visibleRoadside(t)){const{type:d,x:f,z:l,h:b,j:x}=o;let y=l-distance,w=(o.centre??=route(l))-i-offset+f,m=w*r-y*a,p=-y*r-w*a,h=Math.sign(f);const v=(o.bed??=roadHeight(l))-chassisHeave;if(d==="pine"){if(y<240&&y>-87){if(o.width===void 0){const M=b>=18?1.55*winterAt(l).woods:0;o.width=min(b*(.35+.04*x),max(2.2,(abs(f)-laneWidth+M)*1.7)),o.base=freshSnow(l,f),o.slope=hillside(l,f),o.angle=abs(l*.73+x*1.91+f*.37)%tau}const L=o.width,D=v+o.base+o.slope;if(signalBlocker(m,p,.1+.006*b,D+b),placeTree(x,m,D-.2,p,L*.5,b,o.angle+yaw,y<0?smoothSnow((-y-66)/21):smoothSnow((y-180)/60)),c&&abs(f)<18&&shadeBank((l-t+90)*2,f,min(3.4,1+L*.29)),abs(y)<70&&abs(f)<24){o.firs||(o.firs=[],x%3!==0&&abs(f)>treeLine+1&&o.firs.push(smallFir(l,x+3+Math.floor(l)&7,f-h*(.8+.45*abs(l*.23%1)),-.19-.1*sin(l),1.05+1.5*abs((x*.37+l*.11)%1),l*.41+x)),(x===1||x===5)&&abs(f)>6.8&&l%2===0&&o.firs.push(smallFir(l,x+5&7,f+h*1.15,.42,.9+1.35*abs((l*.17+x*.29)%1),l*.57)));for(const M of o.firs){const{variant:U,q:P,ds:G,h:O,angle:q}=M,B=M.centre-i-offset+P;c&&shadeBank((l+G-t+90)*2,P,.52+O*.26),placeTree(U,B*r-(y+G)*a,M.bed-chassisHeave+M.base+M.slope-.14,-(y+G)*r-B*a,O*.37,O,q+yaw,smoothSnow((abs(y)-48)/22))}}}continue}const g=lampVisibility(y);if(!g)continue;if(d==="sign"){roadSigns.place(x,g,m,v,p,l,h),signalBlocker(m,p,.044,v+2.42),c&&shadeBank(Math.round((l-t+90)*2),f,.38,.55);continue}if(d==="marker"){const L=v+terrain(l,f),D=knockedMarkers.has(o.markerKey??=l+","+h);D||signalBlocker(m,p,b?.035:.055,L+(b||.82)),c&&shadeBank((l-t+90)*2,f,.34,.56),D?b?wand(g,m+h*b*.47,L+.05,p,.064,b,.064,-h*1.5):postWhite(g,m+h*.38,L+.05,p,.102,.82,.1,-h*1.5):b?(wand(g,m,v+b*.5,p,.067,b,.067),tape(g,m,v+.63,p,.075,.16,.075),tape(g,m,v+1.23,p,.075,.12,.075)):(postWhite(g,m,v+.41,p,.102,.82,.1),postCap(g,m,v+.69,p,.11,.21,.11),reflect(g,m,v+.71,p+.06,.078,.115,.01));continue}c&&shadeBank((l-t+90)*2,f,.58,.75),pole(g,m,v+3.48,p,.135,6.96,.135),signalBlocker(m,p,.075,v+6.96);const S=yaw-heading(l),k=cos(S),z=-sin(S),A=m-h*2.39*k,F=p-h*2.39*z;metal(g,m-h*1.06*k,v+7.23,p-h*1.06*z,2.32,.095,.105,-h*.31,S),metal(g,m-h*.48*k,v+6.86,p-h*.48*z,1.38,.06,.06,-h*.78,S),metal(g,A,v+7.56,F,1.1,.19,.42,0,S),bulb(g,A,v+7.44,F,.97,.105,.38,0,S),aura(g*(.22+.56*snowAir.rate),A,v+7.39,F+.12,14,14),lampPower[u]=g,streetAxes[u].set(-h*k,-h*z),lamps[u++].set(A,v+7.3875,F)}c&&(canopyShade.needsUpdate=!0),updateSnowGrid(t,c);for(const o of batches){if(!o.count)continue;const d=o.geometry.attributes.visibility;d.clearUpdateRanges(),d.addUpdateRange(0,o.count),d.needsUpdate=!0,o.instanceMatrix.clearUpdateRanges(),o.instanceMatrix.addUpdateRange(0,o.count*16),o.instanceMatrix.needsUpdate=!0}beamShadows.draw(),camera.fov=T.MathUtils.lerp(cfg.fov+min(8,speed*.2),introFov,windshield),camera.updateProjectionMatrix(),offsetProjection(camera),camera.position.copy(head).addScaledVector(introOffset,windshield).multiplyScalar(.001),camera.position.y+=1.39,camera.rotation.set(tilt-.066+.045*windshield,look+.106*windshield,roll,"YXZ"),camera.quaternion.premultiply(bodyRotation),snowfall(e),sprayStep(),skyDome.rotation.y=yaw,renderer.setRenderTarget(outside),renderer.render(scene,camera),inside(),finishFilm(e)}
+}`}));function freshSnow(e,t){const i=winterAt(e),r=driftDepth(e,t,i),a=abs(t)-bankStart-bankSetback(i,t);if(a<-.16)return r;let s=Math.sign(t),n=smoothSnow((a+.1*sin(e*1.6)+.06*sin(e*3.4+s))/1.85);t-=s*vergeShift;let c=.045*sin(3*e+t*2)+.052*sin(e*2.7-t*4)+.036*sin(t*9+e*5)+.1*sin(e*.7+t*3),u=.82+.17*sin(e*.51+s+phase)+.12*sin(e*.92+t)+.085*sin(e*1.58+s*2),o=min(1,max(0,(a-1.78)*.22));return max(r,n*(u+c+o*(.96+.64*sin(e*.13+t*.43)+.58*sin(e*.23+t*.22))))}const roadsideRows=new Array(128);function objects(e,t){const i=e/3&127;let r=roadsideRows[i];if(!r||r.s!==e||r.seed!==seed||r.phase!==phase){const a=[];generateRoadside(e,(s,n,c,u,o)=>a.push({type:s,x:n,z:c,h:u,j:o})),r=roadsideRows[i]={s:e,seed,phase,items:a}}for(const a of r.items)t(a.type,a.x,a.z,a.h,a.j,a)}function generateRoadside(e,t){const i=rng(seed+Math.imul(e,789221)),r=winterAt(e),{woods:a,meadow:s,white:n}=r,c=signPlan(winterBlock(e)),u=c.boards.get(e),o=c.clear.get(e);u&&t("sign",u.x,u.s,2.7,u.kind);const d=o?(w,h,...p)=>{h*o<0&&t(w,h,...p)}:t,f=Math.round((e-firstLamp)/lampSpacing),l=e-firstLamp-f*lampSpacing,b=hasStreetLight(r),y=a>=.65&&e%12===0,x=y?heading(e+9)-heading(e-9):0;for(let w of[-1,1]){if(w>0&&r.bay)continue;b&&l===0&&w===(f%2===0?1:-1)&&t("lamp",w*lampX,e),e%24===0&&a<.65&&!n&&d("marker",w*markerX,e),y&&(e%36===0||w*x<-.078)&&d("marker",w*markerX,e,1.42);const h=.5+.3*sin(e*.029+w*2+phase)+.2*sin(e*.071+w),p=w>0?r.right:r.left,m=max(s,r.field,smoothSnow(-p/12),min(1,max(0,r.openness+.48*(h-.5)))),v=r.height*(1.09-.22*h),g=w*(treeLine+5*i()+m*8),S=(7+13*i())*v;i()>.33+.3*sin(e*.035+phase)+m&&(!b||abs(l)>3)&&d("pine",g,e,S,Math.floor(i()*8)),a>.01&&i()<a*.89*(1-m)&&d("pine",w*(treeLine+1.35*i()+2*(1-a)),e,(18+i()*10)*v,Math.floor(i()*8));for(let k=0;k<4;k++){const z=9+6*sin(phase+e*.028)**2+i()*22,A=vergeShift+z*(1-a*.68)+a*(3+k)+m*30;k>0&&m>.28*k||d("pine",w*A,e+i()*3,(10+18*i())*v,Math.floor(i()*8))}}}const roadsideWindow={items:[],start:1/0};function collectRoadside(e,t,i,r,a,s){roadsideWindow.items.push(s||{type:e,x:t,z:i,h:r,j:a})}function visibleRoadside(e){const t=roadsideWindow;if(t.start!==e||t.seed!==seed||t.phase!==phase||t.source!==objects){t.items.length=0;for(let i=e-96;i<e+261;i+=3)objects(i,collectRoadside);t.start=e,t.seed=seed,t.phase=phase,t.source=objects}return t.items}function smallFir(e,t,i,r,a,s){return{variant:t,q:i,ds:r,h:a,angle:s,centre:route(e+r),bed:roadHeight(e+r),base:freshSnow(e+r,i),slope:hillside(e+r,i)}}const bodyRotation=new T.Quaternion,bodyAngles=new T.Euler;function renderRoad(e=1/60){beginFilm(),bodyRotation.setFromEuler(bodyAngles.set(chassisPitch,0,chassisRoll)),aimHeadlights(),aimSignals(),uniforms.forestShade.value=winterAt(distance).woods;let t=Math.floor(distance/3)*3,i=route(distance),r=cos(yaw),a=sin(yaw);const s=o=>route(distance+o)-i-offset,n=uniforms.driftLip.value;n.set(0,0,0,0);for(const o of winterBlock(distance).drifts){const d=o.at-distance;if(d<1||d>66||!o.full||o.height<.16)continue;const f=roadHeight(o.at)+terrain(o.at,0)+powderDepth(o.at,0)-chassisHeave;n.set(s(d)*r-d*a,f,d*r+s(d)*a,clamp((d-2)/4,0,1)*clamp((66-d)/12,0,1));break}const c=snowStart!==t;c&&scrollRoad(t),positionSnow(t,i,r,a),uniforms.travel.value=distance,uniforms.driver.value=yaw,beginForest(r,a);for(const o of batches)o.count=0;for(const o of lamps)o.set(999,0,999);lampPower.fill(0);for(const o of streetAxes)o.set(0,0);let u=serviceArea.place(i,r,a);for(const o of visibleRoadside(t)){const{type:d,x:f,z:l,h:b,j:y}=o;let x=l-distance,w=(o.centre??=route(l))-i-offset+f,h=w*r-x*a,p=-x*r-w*a,m=Math.sign(f);const v=(o.bed??=roadHeight(l))-chassisHeave;if(d==="pine"){if(x<240&&x>-87){if(o.width===void 0){const M=b>=18?1.55*winterAt(l).woods:0;o.width=min(b*(.35+.04*y),max(2.2,(abs(f)-laneWidth+M)*1.7)),o.base=freshSnow(l,f),o.slope=hillside(l,f),o.angle=abs(l*.73+y*1.91+f*.37)%tau}const L=o.width,D=v+o.base+o.slope;if(signalBlocker(h,p,.1+.006*b,D+b),placeTree(y,h,D-.2,p,L*.5,b,o.angle+yaw,x<0?smoothSnow((-x-66)/21):smoothSnow((x-180)/60)),c&&abs(f)<18&&shadeBank((l-t+90)*2,f,min(3.4,1+L*.29)),abs(x)<70&&abs(f)<24){o.firs||(o.firs=[],y%3!==0&&abs(f)>treeLine+1&&o.firs.push(smallFir(l,y+3+Math.floor(l)&7,f-m*(.8+.45*abs(l*.23%1)),-.19-.1*sin(l),1.05+1.5*abs((y*.37+l*.11)%1),l*.41+y)),(y===1||y===5)&&abs(f)>6.8&&l%2===0&&o.firs.push(smallFir(l,y+5&7,f+m*1.15,.42,.9+1.35*abs((l*.17+y*.29)%1),l*.57)));for(const M of o.firs){const{variant:U,q:O,ds:P,h:G,angle:q}=M,B=M.centre-i-offset+O;c&&shadeBank((l+P-t+90)*2,O,.52+G*.26),placeTree(U,B*r-(x+P)*a,M.bed-chassisHeave+M.base+M.slope-.14,-(x+P)*r-B*a,G*.37,G,q+yaw,smoothSnow((abs(x)-48)/22))}}}continue}const g=lampVisibility(x);if(!g)continue;if(d==="sign"){roadSigns.place(y,g,h,v,p,l,m),signalBlocker(h,p,.044,v+2.42),c&&shadeBank(Math.round((l-t+90)*2),f,.38,.55);continue}if(d==="marker"){const L=v+terrain(l,f),D=knockedMarkers.has(o.markerKey??=l+","+m);D||signalBlocker(h,p,b?.035:.055,L+(b||.82)),c&&shadeBank((l-t+90)*2,f,.34,.56),D?b?wand(g,h+m*b*.47,L+.05,p,.064,b,.064,-m*1.5):postWhite(g,h+m*.38,L+.05,p,.102,.82,.1,-m*1.5):b?(wand(g,h,v+b*.5,p,.067,b,.067),tape(g,h,v+.63,p,.075,.16,.075),tape(g,h,v+1.23,p,.075,.12,.075)):(postWhite(g,h,v+.41,p,.102,.82,.1),postCap(g,h,v+.69,p,.11,.21,.11),reflect(g,h,v+.71,p+.06,.078,.115,.01));continue}c&&shadeBank((l-t+90)*2,f,.58,.75),pole(g,h,v+3.48,p,.135,6.96,.135),signalBlocker(h,p,.075,v+6.96);const S=yaw-heading(l),k=cos(S),z=-sin(S),A=h-m*2.39*k,F=p-m*2.39*z;metal(g,h-m*1.06*k,v+7.23,p-m*1.06*z,2.32,.095,.105,-m*.31,S),metal(g,h-m*.48*k,v+6.86,p-m*.48*z,1.38,.06,.06,-m*.78,S),metal(g,A,v+7.56,F,1.1,.19,.42,0,S),bulb(g,A,v+7.44,F,.97,.105,.38,0,S),aura(g*(.22+.56*snowAir.rate),A,v+7.39,F+.12,14,14),lampPower[u]=g,streetAxes[u].set(-m*k,-m*z),lamps[u++].set(A,v+7.3875,F)}c&&(canopyShade.needsUpdate=!0),updateSnowGrid(t,c);for(const o of batches){if(!o.count)continue;const d=o.geometry.attributes.visibility;d.clearUpdateRanges(),d.addUpdateRange(0,o.count),d.needsUpdate=!0,o.instanceMatrix.clearUpdateRanges(),o.instanceMatrix.addUpdateRange(0,o.count*16),o.instanceMatrix.needsUpdate=!0}beamShadows.draw(),camera.fov=T.MathUtils.lerp(cfg.fov+min(8,speed*.2),introFov,windshield),camera.updateProjectionMatrix(),offsetProjection(camera),camera.position.copy(head).addScaledVector(introOffset,windshield).multiplyScalar(.001),camera.position.y+=1.39,camera.rotation.set(tilt-.066+.045*windshield,look+.106*windshield,roll,"YXZ"),camera.quaternion.premultiply(bodyRotation),snowfall(e),sprayStep(),skyDome.rotation.y=yaw,renderer.setRenderTarget(outside),renderer.render(scene,camera),inside(),finishFilm(e)}
