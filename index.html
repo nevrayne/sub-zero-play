@@ -5,9 +5,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
 <link rel="stylesheet" href="styles/ui.css?v=23194b37610a">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
-<link rel="stylesheet" href="styles/notifications.css?v=3827cbc05734">
+<link rel="stylesheet" href="styles/notifications.css?v=60159cacf692">
 <link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
-<link rel="stylesheet" href="styles/touch.css?v=41d81f368343">
+<link rel="stylesheet" href="styles/touch.css?v=5ac7e4f09b65">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
 <link rel="stylesheet" href="styles/menus.css?v=3073a73b8f7c">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
@@ -128,7 +128,10 @@
   <button data-touch="Space">Ручник</button>
   <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
  </div>
- <button data-touch="KeyB" hidden>Заправка</button>
+ <div class="touchService">
+  <button data-touch="KeyB" hidden>Заправка</button>
+  <button data-touch="KeyK" aria-label="Очистить фары" hidden>Фары</button>
+ </div>
 </div>
 <dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
 <div class="buttons"><button id="padGuide">Xbox</button><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
@@ -230,11 +233,11 @@
 <script src="src/render/context.js?v=94158616af80"></script>
 <script src="src/world/surface.js?v=2d54e5eb77df"></script>
 <script src="src/world/forest.js?v=450e370df6d3"></script>
-<script src="src/world/headlights.js?v=c1cfd5169002"></script>
+<script src="src/world/headlights.js?v=249f476a9956"></script>
 <script src="src/world/road.js?v=e6d8ed1e8593"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/signs.js?v=cb847ee56f37"></script>
-<script src="src/world/station.js?v=5f11a375d514"></script>
+<script src="src/world/station.js?v=3345872c20a4"></script>
 <script src="src/world/snowpack.js?v=ebadc3a8b20f"></script>
 <script src="src/world/wind.js?v=6e1993d9b60d"></script>
 <script src="src/world/trees.js?v=ceb9cb745877"></script>
@@ -258,10 +261,10 @@
 <script src="assets/audio/details.js?v=240d97612436"></script>
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
 <script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
-<script src="src/audio/foley.js?v=ee8e587466bd"></script>
+<script src="src/audio/foley.js?v=86bf3da25e45"></script>
 <script src="src/audio/transmission.js?v=2256c7bc4898"></script>
 <script src="src/audio/motor.js?v=6aaa5b7c6b9f"></script>
-<script src="src/audio/surroundings.js?v=bce7d0d1832f"></script>
+<script src="src/audio/surroundings.js?v=9037b3bfc75e"></script>
 <script src="src/audio/tyres.js?v=a0f521bcd7af"></script>
 <script src="src/audio/engine.js?v=f712f1c3b40d"></script>
 <script src="src/physics/vehicle.js?v=b19eec74e479"></script>
@@ -273,7 +276,7 @@
 <script src="src/render/glass.js?v=c0aca77b8cfa"></script>
 <script src="src/render/cabin-lighting.js?v=6112dec7d82b"></script>
 <script src="src/ui/graphics.js?v=af5f601a8594"></script>
-<script src="src/camera/view.js?v=9af17581efa8"></script>
+<script src="src/camera/view.js?v=f7e79a78fbd2"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
 <script src="src/exterior/tail.js?v=4c296387d169"></script>
@@ -283,18 +286,18 @@
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
-<script src="src/game/fuel.js?v=cd7b9aed240f"></script>
-<script src="src/ui/preferences.js?v=c2bdd281a048"></script>
+<script src="src/game/fuel.js?v=837e7d633f85"></script>
+<script src="src/ui/preferences.js?v=4160bb93b957"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=5acf0b06872d"></script>
-<script src="src/game/competition.js?v=872b6cfad6b4"></script>
+<script src="src/ui/hud.js?v=0392a1532e6a"></script>
+<script src="src/game/competition.js?v=0c721f02824e"></script>
 <script src="assets/audio/navigator.js?v=168238e3360d"></script>
 <script src="src/ui/pace-notes.js?v=88f92615c609"></script>
 <script src="src/ui/world-scores.js?v=2fd46c340366"></script>
 <script src="src/ui/players.js?v=53a413601078"></script>
 <script src="src/ui/standings.js?v=ff8740d54b0e"></script>
 <script src="src/game/session.js?v=879b79446995"></script>
-<script src="src/ui/controls.js?v=ad9ac33f3710"></script>
+<script src="src/ui/controls.js?v=08088d8b9973"></script>
 <script src="src/ui/settings.js?v=cdefa00e9157"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -304,9 +307,9 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
-<script src="src/game/input.js?v=3eb373f9133e"></script>
-<script src="src/game/gamepad.js?v=a3422b317b7e"></script>
-<script src="src/game/touch.js?v=fe18cb3ab1e0"></script>
+<script src="src/game/input.js?v=b1ebe566cc86"></script>
+<script src="src/game/gamepad.js?v=38e726c4beca"></script>
+<script src="src/game/touch.js?v=2d9ced87c5b7"></script>
 <script src="src/game/loop.js?v=2cc9e8e4ed24"></script>
 </body>
 </html>
