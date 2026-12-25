@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="b2e1e1403660f856"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="fc887cc76db52566"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles/touch.css?v=cdbe868080b2">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
 <link rel="stylesheet" href="styles/menus.css?v=3a5c513c3741">
+<link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
@@ -182,12 +183,43 @@
   <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
  </div>
 </div>
+<dialog id="wheelPanel" aria-labelledby="wheelTitle">
+ <div class="wheelHead"><h2 id="wheelTitle">Руль и педали</h2><button id="wheelDone">Готово</button></div>
+ <div class="wheelBody">
+  <label>Руль<select id="wheelDevice"></select></label>
+  <label id="pedalRow">Педали<select id="wheelPedals"></select></label>
+  <p id="wheelHint" role="status"></p>
+  <div id="wheelLive" hidden>
+   <div><span>Поворот</span><meter id="wheelTurn" aria-label="Поворот" min="-1" max="1"></meter><output></output></div>
+   <div><span>Газ</span><meter id="wheelGas" aria-label="Газ"></meter><output></output></div>
+   <div><span>Тормоз</span><meter id="wheelBrake" aria-label="Тормоз"></meter><output></output></div>
+  </div>
+  <div class="buttons"><button id="wheelCal" class="primary">Калибровать</button><button id="wheelSkip" hidden>Без педалей</button><button id="wheelCancel" hidden>Отмена</button></div>
+  <div id="wheelControls" hidden>
+   <label>Управление рулём<input id="wheelEnabled" type="checkbox"></label>
+   <label>Мёртвая зона руля<input type="range" min="0" max="15" id="wheelDead"><output></output></label>
+   <details id="wheelKeys"><summary>Кнопки руля</summary>
+    <p>Выбери действие и нажми кнопку на руле. Повторное назначение той же кнопки снимет привязку.</p>
+    <div id="wheelActions"></div>
+   </details>
+   <details id="wheelPower"><summary>Силовая отдача · Logitech</summary>
+    <p>Экспериментальная отдача WebHID для G923 в режиме ПК, G29 и G920. Без TRUEFORCE. Отключи пружину центрирования в драйвере. Держи руль обеими руками.</p>
+    <label>Сила<input type="range" min="0" max="70" step="5" id="wheelGain"><output></output></label>
+    <label>Демпфирование<input type="range" min="0" max="100" step="5" id="wheelDamp"><output></output></label>
+    <label>Неровности дороги<input type="range" min="0" max="100" step="5" id="wheelRoad"><output></output></label>
+    <label>Инверсия усилия<input type="checkbox" id="wheelInvert"></label>
+    <p id="wheelStatus" role="status"></p>
+    <div class="buttons"><button id="wheelConnect">Подключить WebHID</button><button id="wheelTest" hidden>Проверить вправо</button><button class="primary" id="wheelArm" hidden>Тянет вправо · Включить</button></div>
+   </details>
+  </div>
+ </div>
+</dialog>
 <dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
 <div class="buttons"><button id="padGuide">Xbox</button><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
 <dialog id="graphics"><small class="tag">Sub Zero</small><h2>Настройки</h2>
 <nav aria-label="Разделы настроек"><button data-tab="generalTab">Основные</button><button data-tab="controlTab">Управление</button><button data-tab="video">Графика</button><button data-tab="cameraTab">Камера</button><button data-tab="audioTab">Звук</button><button data-tab="voiceTab">Штурман</button><button data-tab="interfaceTab">Интерфейс</button><button data-tab="captureTab">Запись</button></nav>
 <article id="generalTab"></article>
-<article id="controlTab" hidden><button id="controlGuide">Управление и клавиши →</button></article>
+<article id="controlTab" hidden><button id="wheelSetup">Руль и педали →</button><button id="controlGuide">Управление и клавиши →</button></article>
 <article id="voiceTab" hidden></article>
 <article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
@@ -336,7 +368,7 @@
 <script src="src/audio/tyres.js?v=e6e676cc0fe8"></script>
 <script src="src/audio/engine.js?v=407345c66b84"></script>
 <script src="src/physics/turbo.js?v=3a190c2c3395"></script>
-<script src="src/physics/vehicle.js?v=7d5426848db5"></script>
+<script src="src/physics/vehicle.js?v=93dae55766e1"></script>
 <script src="src/cockpit/wipers.js?v=1e2e6383153b"></script>
 <script src="src/world/weather.js?v=384163f470a5"></script>
 <script src="src/world/windscreen-snow.js?v=9e36b813c227"></script>
@@ -354,7 +386,7 @@
 <script src="src/exterior/evo.js?v=68cf29ee4844"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
-<script src="src/game/state.js?v=656b0e8f6c54"></script>
+<script src="src/game/state.js?v=ca1f5fdb3563"></script>
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=66d754df498a"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
@@ -369,11 +401,11 @@
 <script src="src/ui/players.js?v=ef40b3a5f35d"></script>
 <script src="src/ui/standings.js?v=68c2d5d080bf"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
-<script src="src/game/session.js?v=b8aa2d7f01d3"></script>
+<script src="src/game/session.js?v=0a0868ecd8f3"></script>
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=19df2efa24d3"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=d62b52fa2274"></script>
+<script src="src/ui/changelog.js?v=69380f87eb01"></script>
 <script src="src/ui/updates.js?v=161a870c4cea"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -383,9 +415,12 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=c254289581bc"></script>
-<script src="src/game/input.js?v=dcdec7eb9884"></script>
-<script src="src/game/gamepad.js?v=d9f506370db4"></script>
+<script src="src/game/input.js?v=b6ce63be8465"></script>
+<script src="src/game/gamepad.js?v=4b63f88e98b2"></script>
+<script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
+<script src="src/game/wheel.js?v=b64cbbcbbf91"></script>
+<script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
 <script src="src/game/touch.js?v=4a0e214d089e"></script>
-<script src="src/game/loop.js?v=01613ffb58fd"></script>
+<script src="src/game/loop.js?v=0d97865fbefa"></script>
 </body>
 </html>
