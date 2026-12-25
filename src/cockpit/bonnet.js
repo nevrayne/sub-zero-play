@@ -1,4 +1,4 @@
-function buildBonnet(){const p=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],P=[],w=[];function m(e,t,n,o){const r=w.length;for(let i=0;i<=t;i++)for(let a=0;a<=e;a++){const[v,y,b]=o(a/e,i/t);if(l.push(258+v,y,-b),w.push(n),a&&i){const s=r+i*(e+1)+a,d=s-e-2,S=s-e-1,B=s-1;(l[3*S]-l[3*d])*(l[3*B+2]-l[3*d+2])>(l[3*B]-l[3*d])*(l[3*S+2]-l[3*d+2])?P.push(d,B,s,d,s,S):P.push(d,S,s,d,s,B)}}}const M=e=>1170-82*(e/775)**2,z=e=>2220-102*(e/750)**2,h=e=>774-81*((e-1120)/1100)**2;function c(e,t){const n=abs(e),o=(t-1170)/1050,r=458-127*o,i=7*Math.exp(-(((n-r)/44)**2))*x(o,.04,.45),a=25*o*o+175*o**5,v=15*(n/760)**2+10*x(n,r,730),y=9*x(t,1280,1610)*(1-x(t,1790,2020))*(1-x(n,210,357));return-111-6*o-a-v+i+y}function g(e,t){const n=2*e-1,o=310-76*t-42*t**4-9*(1-t)**12,r=1552+339*t-(17+21*t)*n*n+11*(1-t)**9*n**10-24*t**4*n**4;return[o*n,r]}const L=64,A=36;function C(e,t){return[e,c(e,t),t]}for(const e of[-1,1]){const t=o=>g(e<0?0:1,o),n=(o,r)=>{const[i,a]=t(r);return p(i,e*h(a),o)};m(32,A,0,(o,r)=>C(n(o,r),t(r)[1]));for(let o of[0,1]){const[r,i]=t(o),a=o?z:M;m(32,30,0,(v,y)=>{const b=p(r,e*h(a(730)),v),s=p(i,a(b),y);return C(p(r,e*h(s),v),s)})}m(14,86,3,(o,r)=>{const i=p(1060,2140,r),a=h(i)+o*99;return[e*a,c(a,i)+5*sin(o*Math.PI)-88*o**4,i]}),m(2,86,1,(o,r)=>{const i=p(1060,2140,r),a=h(i)+4*o-2;return[e*a,c(a,i)+1,i]})}for(let e of[0,1])m(L,30,0,(t,n)=>{const[o,r]=g(t,e);return C(o,p(r,e?z(o):M(o),n))});m(L,A,2,(e,t)=>{const[n,o]=g(e,t);return[n,c(n,o)-8-17*sin(Math.PI*t),o]});function D(e,t){const n=[[1.012,-1.4],[1,1.3],[.978,2],[.953,.6],[.949,-28]];function o(r,i){const[a,v]=t(r),[y,b]=n[Math.round(i)],s=a*y,d=1720+(v-1720)*y;return[s,c(s,d)+b,d]}m(e,3,3,(r,i)=>o(r,3*i)),m(e,1,1,(r,i)=>o(r,3+i))}for(let e of[0,1])D(L,t=>g(t,e)),D(A,t=>g(e,t));m(80,8,1,(e,t)=>{const n=(2*e-1)*773,o=M(n);return[n,p(-145,c(n,o)-3,t),p(1050,o,t)]});for(const e of[-283,283])m(16,6,1,(n,o)=>{const r=cos(o*Math.PI/2);return[e+8*r*cos(n*tau),c(e,1330)-2+9*sin(o*Math.PI/2),1330+12*r*sin(n*tau)]});const f=new T.BufferGeometry;f.setAttribute("position",new T.Float32BufferAttribute(l,3)),f.setAttribute("finish",new T.Float32BufferAttribute(w,1)),f.setIndex(P),f.computeVertexNormals();const E=f.attributes.normal;for(let e=0;e<w.length;e++)if(w[e]===0){const t=l[3*e]-258,n=-l[3*e+2];E.setXYZ(e,c(t-1,n)-c(t+1,n),2,c(t,n+1)-c(t,n-1))}f.normalizeNormals();const F=createBonnetSnow(f,258,c,z,M,h),R=new T.Matrix4,k=new T.Matrix4,q=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{bodyTint:{value:new T.Color(evoBodyColor)},landscape:{value:null},roadToClip:{value:R},toBody:{value:new T.Matrix3},lights:{value:lamps},grainMap:{value:noise},snowMap:uniforms.bankNormal,skyMap:uniforms.skyMap,heading:uniforms.driver,storm:beamUniforms.snowDensity,lampPower:uniforms.lampPower,streetAxes:beamUniforms.streetAxes},vertexShader:`
+function buildBonnet(){const f=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],L=[],g=[];function m(e,t,o,n){const r=g.length;for(let i=0;i<=t;i++)for(let a=0;a<=e;a++){const[v,h,b]=n(a/e,i/t);if(l.push(258+v,h,-b),g.push(o),a&&i){const s=r+i*(e+1)+a,d=s-e-2,B=s-e-1,P=s-1;(l[3*B]-l[3*d])*(l[3*P+2]-l[3*d+2])>(l[3*P]-l[3*d])*(l[3*B+2]-l[3*d+2])?L.push(d,P,s,d,s,B):L.push(d,B,s,d,s,P)}}}const M=e=>1170-82*(e/775)**2,z=e=>2220-102*(e/750)**2,y=e=>774-81*((e-1120)/1100)**2;function c(e,t){const o=abs(e),n=(t-1170)/1050,r=458-127*n,i=7*Math.exp(-(((o-r)/44)**2))*x(n,.04,.45),a=25*n*n+175*n**5,v=15*(o/760)**2+10*x(o,r,730),h=9*x(t,1280,1610)*(1-x(t,1790,2020))*(1-x(o,210,357));return-111-6*n-a-v+i+h}function w(e,t){const o=2*e-1,n=310-76*t-42*t**4-9*(1-t)**12,r=1552+339*t-(17+21*t)*o*o+11*(1-t)**9*o**10-24*t**4*o**4;return[n*o,r]}const q=64,A=36;function C(e,t){return[e,c(e,t),t]}for(const e of[-1,1]){const t=n=>w(e<0?0:1,n),o=(n,r)=>{const[i,a]=t(r);return f(i,e*y(a),n)};m(32,A,0,(n,r)=>C(o(n,r),t(r)[1]));for(let n of[0,1]){const[r,i]=t(n),a=n?z:M;m(32,30,0,(v,h)=>{const b=f(r,e*y(a(730)),v),s=f(i,a(b),h);return C(f(r,e*y(s),v),s)})}m(14,86,3,(n,r)=>{const i=f(1060,2140,r),a=y(i)+n*99;return[e*a,c(a,i)+5*sin(n*Math.PI)-88*n**4,i]}),m(2,86,1,(n,r)=>{const i=f(1060,2140,r),a=y(i)+4*n-2;return[e*a,c(a,i)+1,i]})}for(let e of[0,1])m(q,30,0,(t,o)=>{const[n,r]=w(t,e);return C(n,f(r,e?z(n):M(n),o))});m(q,A,2,(e,t)=>{const[o,n]=w(e,t);return[o,c(o,n)-8-17*sin(Math.PI*t),n]});function F(e,t){const o=[[1.012,-1.4],[1,1.3],[.978,2],[.953,.6],[.949,-28]];function n(r,i){const[a,v]=t(r),[h,b]=o[Math.round(i)],s=a*h,d=1720+(v-1720)*h;return[s,c(s,d)+b,d]}m(e,3,3,(r,i)=>n(r,3*i)),m(e,1,1,(r,i)=>n(r,3+i))}for(let e of[0,1])F(q,t=>w(t,e)),F(A,t=>w(e,t));m(80,8,1,(e,t)=>{const o=(2*e-1)*773,n=M(o);return[o,f(-145,c(o,n)-3,t),f(1050,n,t)]});for(const e of[-283,283])m(16,6,1,(o,n)=>{const r=cos(n*Math.PI/2);return[e+8*r*cos(o*tau),c(e,1330)-2+9*sin(n*Math.PI/2),1330+12*r*sin(o*tau)]});const p=new T.BufferGeometry;p.setAttribute("position",new T.Float32BufferAttribute(l,3)),p.setAttribute("finish",new T.Float32BufferAttribute(g,1)),p.setIndex(L),p.computeVertexNormals();const E=p.attributes.normal;for(let e=0;e<g.length;e++)if(g[e]===0){const t=l[3*e]-258,o=-l[3*e+2];E.setXYZ(e,c(t-1,o)-c(t+1,o),2,c(t,o+1)-c(t,o-1))}p.normalizeNormals();const D=createBonnetSnow(p,258,c,z,M,y),R=new T.Matrix4,k=new T.Matrix4,S=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{bodyTint:{value:new T.Color(evoBodyColor)},landscape:{value:null},roadToClip:{value:R},toBody:{value:new T.Matrix3},lights:{value:lamps},grainMap:{value:noise},snowMap:uniforms.bankNormal,skyMap:uniforms.skyMap,heading:uniforms.driver,storm:beamUniforms.snowDensity,lampPower:uniforms.lampPower,streetAxes:beamUniforms.streetAxes,heat:{value:0}},vertexShader:`
    attribute float finish,snowDepth;
    attribute vec2 snowSlope;
    centroid varying float kind,cover;
@@ -16,7 +16,7 @@ function buildBonnet(){const p=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],P=
    uniform mat4 roadToClip;
    uniform mat3 toBody;
    uniform vec3 lights[9];
-   uniform float heading,storm,lampPower[9];
+   uniform float heading,storm,lampPower[9],heat;
    float lattice(vec2 xy){
     vec2 cell=vec2(xy.x/14.+xy.y/8.,xy.x/14.-xy.y/8.);
     vec2 width=max(fwidth(cell),vec2(.001));
@@ -47,7 +47,8 @@ function buildBonnet(){const p=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],P=
     // reflected analytically even when the light itself is above the frame.
     vec3 origin=(p-vec3(0.,0.,73.))*.001;
     vec3 direct=vec3(0.);
-    vec3 spec=vec3(0.),wash=vec3(0.);
+    vec3 spec=vec3(0.),wash=vec3(0.),snowLight=vec3(0.);
+    vec3 up=normalize(normal+vec3(slope.x,0.,slope.y));
     for(int i=0;i<9;i++){
      if(lampPower[i]<=0.)break;
      vec3 world=lights[i]-vec3(0.,1.39,0.)-origin*toBody;
@@ -58,6 +59,7 @@ function buildBonnet(){const p=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],P=
      direct+=illuminance*.65*silverLamp(paint,normal,view,l,d2);
      spec+=illuminance*fixtureSpecular(normal,view,l,.18,1.5,d2);
      wash+=illuminance*max(0.,dot(normal,l));
+     if(cover>.04)snowLight+=illuminance*clamp(.17+.86*dot(up,l),0.,1.);
     }
     vec3 diffuse=.65*reflectedSky(normal*toBody,heading,storm,.62)+vec3(.029,.039,.061);
     vec3 enamel=sqrt(silverEnvironment(paint,view,diffuse,broad,environment)
@@ -70,12 +72,16 @@ function buildBonnet(){const p=T.MathUtils.lerp,x=T.MathUtils.smoothstep,l=[],P=
     if(cover>.04){
      vec2 grains=textureLod(snowMap,p.xz/360.,2.).xy*2.-1.;
      float fine=textureLod(grainMap,p.xz/510.,1.).r;
-     float crust=smoothstep(.04,2.1,cover+(.86*fleck+.51*(fine-.5))*smoothstep(.04,.5,cover));
-     vec2 bump=slope+grains*.54;
-     vec3 up=normalize(normal+vec3(bump.x,0.,bump.y));
-     float scatter=.68+.38*up.y-.24*up.x+.21*up.z+.29*fleck+.24*(fine-.5);
-     vec3 snow=vec3(.155,.19,.246)*scatter+.38*wash+.13*env;
+     float drift=textureLod(grainMap,p.xz/9940.+grains*.0008,0.).r-.5;
+     float mm=max(0.,cover*(1.+.65*drift+.51*fleck+.32*(fine-.5)));
+     float crust=1.-exp(-1.32*mm);
+     vec3 facet=normalize(up+vec3(grains.x,0.,grains.y)*.42);
+     float scatter=.82+.26*facet.y-.23*facet.x+.21*facet.z+.32*fleck+.31*(fine-.5)+.19*drift;
+     vec3 snow=sqrt(.95*diffuse+.5*snowLight)*vec3(.89,.95,1.)*scatter;
+     // Melting grains leave a dark, reflective meniscus on the paint.
+     float wet=heat*(1.-smoothstep(.2,2.,mm))*smoothstep(.04,.25,cover);
+     enamel=mix(enamel,enamel*.76+env*.21+sqrt(spec)*.26,wet);
      enamel=mix(enamel,snow,crust);
     }
     gl_FragColor=vec4(enamel,1.);
-   }`}),I=new T.Scene,u=new T.PerspectiveCamera;I.add(new T.Mesh(f,q),outerWings);const j=new T.Mesh(f,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:!1}));j.layers.set(1),eye.layers.enable(1),interior.add(j);function N(){F.sync(),q.uniforms.landscape.value=cabinLighting.exterior,k.identity(),typeof bodyRotation<"u"&&k.makeRotationFromQuaternion(bodyRotation),q.uniforms.toBody.value.setFromMatrix4(k).transpose(),R.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(k),u.position.copy(eye.position),u.quaternion.copy(eye.quaternion),u.aspect=eye.aspect,u.fov=eye.fov,u.near=camera.near*1e3,u.far=camera.far*1e3,u.updateProjectionMatrix(),offsetProjection(u),renderer.setRenderTarget(outside),renderer.render(I,u)}return{renderBonnet:N,bonnetSnow:F}}
+   }`}),I=new T.Scene,u=new T.PerspectiveCamera;I.add(new T.Mesh(p,S),outerWings);const j=new T.Mesh(p,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:!1}));j.layers.set(1),eye.layers.enable(1),interior.add(j);function N(){D.sync(),S.uniforms.heat.value=D.warmth,S.uniforms.landscape.value=cabinLighting.exterior,k.identity(),typeof bodyRotation<"u"&&k.makeRotationFromQuaternion(bodyRotation),S.uniforms.toBody.value.setFromMatrix4(k).transpose(),R.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(k),u.position.copy(eye.position),u.quaternion.copy(eye.quaternion),u.aspect=eye.aspect,u.fov=eye.fov,u.near=camera.near*1e3,u.far=camera.far*1e3,u.updateProjectionMatrix(),offsetProjection(u),renderer.setRenderTarget(outside),renderer.render(I,u)}return{renderBonnet:N,bonnetSnow:D}}
