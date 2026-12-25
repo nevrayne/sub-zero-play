@@ -1,10 +1,11 @@
 const landscapeProjection=`
  vec4 landscapeClip(vec3 p){
   vec4 q=projectionMatrix*viewMatrix*vec4(p,1.);
-  if(q.w>0.){
-   float d=235.+180.*q.w/(q.w+570.);
-   q.z=(-projectionMatrix[2][2]+projectionMatrix[3][2]/d)*q.w;
-  }
+  // Keep the entire triangle on the same depth curve, including vertices
+  // behind the eye. Otherwise clipping can leave a wedge across the sky.
+  float z=max(q.w,0.);
+  float d=246.+169.*z/(z+570.);
+  q.z=(-projectionMatrix[2][2]+projectionMatrix[3][2]/d)*q.w;
   return q;
  }`,landscapeUniforms={snowDensity:uniforms.snowDensity,moonDirection:uniforms.moonDirection,grain:uniforms.grain,reach:{value:0},pixelScale:{value:1}},landscapeAir=`
  uniform float snowDensity,reach;
@@ -17,16 +18,19 @@ const landscapeProjection=`
   return vec3(.064,.075,.096)+vec3(.029,.032,.037)*(halo+snowDensity*.65);
  }`,reliefMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:landscapeUniforms,...horizonBlend,vertexShader:landscapeProjection+`
   attribute vec4 land;
+  attribute vec2 corridor;
+  varying vec2 road;
   varying vec4 vLand;
   varying vec3 eye;
   varying vec2 uvLand;
   void main(){
    eye=(modelMatrix*vec4(position,1.)).xyz;
-   vLand=land;
+   vLand=land;road=corridor;
    uvLand=position.xz;
    gl_Position=landscapeClip(eye);
   }`,fragmentShader:landscapeAir+`
   uniform sampler2D grain;
+  varying vec2 road;
   varying vec4 vLand;
   varying vec3 eye;
   varying vec2 uvLand;
@@ -64,6 +68,15 @@ const landscapeProjection=`
      vec3(.21,.25,.31)*sheen*(.41+sweep)*(1.-snowDensity);
     col=mix(ice,col,smoothstep(-5.,3.,shore));
    }
+   // The distant carriageway belongs to the terrain. Use a separate
+   // unsigned range so adjacent return legs cannot paint a false road.
+   if(road.y<14.){
+    float x=abs(road.x);
+    float tarmac=1.-smoothstep(4.4,5.9,x);
+    float edge=1.-smoothstep(0.,1.8,abs(x-6.7));
+    vec3 bed=vec3(.064,.071,.087)*(.87+.22*detail-.15*tarmac+.25*edge);
+    col=mix(col,bed,1.-smoothstep(8.,14.,road.y));
+   }
    if(vLand.w<0.){
     // Crossed spruce silhouettes above the canopy.
     float t=vLand.y,u=abs(vLand.x)/max(.001,1.-t);
@@ -75,4 +88,4 @@ const landscapeProjection=`
    float fade=(vLand.w<0.?smoothstep(75.,171.,d):smoothstep(14.,42.,d))*(1.-smoothstep(reach-730.,reach,d));
    if(fade<.005)discard;
    gl_FragColor=vec4(mix(airlight(eye),col,haze(d)),fade);
-  }`});function reliefGeometry(o,r){const i=[],t=[],c=[],s=r+1,f=o.i*atlasSize,m=o.j*atlasSize,p=o.kind==="lake"||o.kind==="river",g=rng(o.code^366243);for(let e=0;e<=r;e++)for(let a=0;a<=r;a++){const v=!e||!a||a===r||e===r,h=((a+(v?0:(g()-.5)*.49))/r-.5)*atlasSize,l=((e+(v?0:(g()-.5)*.49))/r-.5)*atlasSize,u=h+f,y=l+m,x=featureGap(o,u,y),w=mapHeight(u,y,o,x),z=forestCover(u,y,o,x);if(i.push(h,w,-l),o.plots){const d=(u-o.x)/o.scale,b=(y-o.z)/o.scale;t.push(z,d*o.c-b*o.s,b*o.c+d*o.s,o.rowCount*10)}else t.push(z,p?x:250,p?1:0,0);if(a&&e){const d=a+e*s;c.push(d-s-1,d-s,d,d-s-1,d,d-1)}}for(let e=0;e<s*s;e++){const a=3*e,v=4*e;if(t[v]<.22+g()*.65||p&&t[v+1]<22)continue;const h=i[a],l=i[a+1],u=i[a+2],y=7+g()*11,x=2+g()*3;for(let w=0;w<2;w++){const z=i.length/3,d=w?0:x,b=w?x:0;i.push(h-d,l-2,u-b,h,l+y,u,h+d,l-2,u+b),t.push(-1,0,0,-1,0,1,0,-1,1,0,0,-1),c.push(z,z+1,z+2)}}const n=new T.BufferGeometry;return n.setAttribute("position",new T.Float32BufferAttribute(i,3)),n.setAttribute("land",new T.Float32BufferAttribute(t,4)),n.setIndex(c),n}const landscapeTiles=new Map;let atlasWindow="";const atlasQueue=[];function landscapeView(o,r,i){const t=landAt(o.x,o.z),c=touchDisplay&&cfg.preset<2,s=c?3:4,f=c?20:32,m=[seed,t.i,t.j,f].join("/"),p=s*atlasSize-512;if(landscapeUniforms.reach.value=p-(p-1040)*smoothSnow((uniforms.snowDensity.value-.29)/.6),landscapeUniforms.pixelScale.value=renderer.domElement.height/820,atlasWindow!==m){atlasWindow=m,atlasQueue.length=0;for(const[n,e]of landscapeTiles)if(!(e.seed===seed&&e.steps===f&&abs(e.i-t.i)<=s&&abs(e.j-t.j)<=s)){for(const a of e.objects)scene.remove(a),a.geometry.dispose();landscapeTiles.delete(n)}for(let n=t.i-s;n<=t.i+s;n++)for(let e=t.j-s;e<=t.j+s;e++){const a=n*1048576+e;landscapeTiles.has(a)||atlasQueue.push({i:n,j:e,key:a,d:(n-t.i)**2+(e-t.j)**2})}atlasQueue.sort((n,e)=>e.d-n.d)}let g=2;for(;atlasQueue.length&&(g-- >0||atlasQueue[atlasQueue.length-1].d<=2);){const{i:n,j:e,key:a}=atlasQueue.pop(),v=landCell(n,e),h=mesh(reliefGeometry(v,f),reliefMaterial);h.renderOrder=-8;const l=[h];v.kind==="village"&&addVillage(v,l),landscapeTiles.set(a,{i:n,j:e,steps:f,seed,objects:l})}for(const n of landscapeTiles.values()){const e=n.i*atlasSize-o.x,a=o.z-n.j*atlasSize,v=r*e+i*a,h=r*a-i*e;for(const l of n.objects)l.rotation.y=yaw,l.position.set(v,-chassisHeave,h)}}function clipLandscape(o,r){for(const{objects:i}of landscapeTiles.values()){const{x:t,z:c}=i[0].position;let s=o===camera&&t*t+c*c<(landscapeUniforms.reach.value+730)**2;for(let f=0;s&&f<6;f++){if(f===4)continue;const m=r.planes[f],p=m.normal;p.x*t+p.z*c+m.constant<-780&&(s=!1)}i[0].visible=s,i.length>1&&(i[1].visible=s&&t*t+c*c<1350*1350,i[2].visible=s)}}
+  }`});function reliefGeometry(e,f){const n=[],o=[],h=[],a=f+1,r=[],y=[],x={},L=e.i*atlasSize,s=e.j*atlasSize,t=e.kind==="lake"||e.kind==="river",c=rng(e.code^366243);function w(i,l){const p=i+L,u=l+s,z=featureGap(e,p,u);let d=mapHeight(p,u,e,z),j=forestCover(p,u,e,z);reliefRoad.nearest(p,u,x);const S=x.range;if(r.push(S),S<70){const m=x.station,g=x.lat,D=(t||e.plots?smoothSnow(z/22):1)*smoothSnow((m+500)/160),M=roadHeight(m)+hillside(m,g)+.7*smoothSnow((abs(g)-5)/3)*(1-smoothSnow((S-17)/26));d+=(M-d)*D,j*=smoothSnow((S-13)/19),y.push(g,abs(g))}else y.push(0,128);if(n.push(i,d,-l),e.plots){const m=(p-e.x)/e.scale,g=(u-e.z)/e.scale;o.push(j,m*e.c-g*e.s,g*e.c+m*e.s,e.rowCount*10)}else o.push(j,t?z:250,t?1:0,0);return r.length-1}for(let i=0;i<=f;i++)for(let l=0;l<=f;l++){const p=!i||!l||l===f||i===f,u=((l+(p?0:(c()-.5)*.49))/f-.5)*atlasSize,z=((i+(p?0:(c()-.5)*.49))/f-.5)*atlasSize;if(w(u,z),l&&i){const d=l+i*a;h.push(d-a-1,d-a,d,d-a-1,d,d-1)}}const b=r.some(i=>i<100)?refineRoadTerrain(h,r,n,w,f===20):h;for(let i=0;i<a*a;i++){const l=3*i,p=4*i;if(o[p]<.22+c()*.65||t&&o[p+1]<22)continue;const u=n[l],z=n[l+1],d=n[l+2],j=7+c()*11,S=2+c()*3;for(let m=0;m<2;m++){const g=n.length/3,k=m?0:S,D=m?S:0;n.push(u-k,z-2,d-D,u,z+j,d,u+k,z-2,d+D),o.push(-1,0,0,-1,0,1,0,-1,1,0,0,-1),b.push(g,g+1,g+2),y.push(0,128,0,128,0,128)}}const v=new T.BufferGeometry;return v.setAttribute("position",new T.Float32BufferAttribute(n,3)),v.setAttribute("land",new T.Float32BufferAttribute(o,4)),v.setAttribute("corridor",new T.Float32BufferAttribute(y,2)),v.setIndex(b),v}const landscapeTiles=new Map;let atlasWindow="";const atlasQueue=[];function landscapeView(e,f,n){const o=landAt(e.x,e.z),h=touchDisplay&&cfg.preset<2,a=h?3:4,r=h?20:32,y=[seed,phase,o.i,o.j,r].join("/"),x=a*atlasSize-512;if(landscapeUniforms.reach.value=x-(x-1040)*smoothSnow((uniforms.snowDensity.value-.29)/.6),landscapeUniforms.pixelScale.value=renderer.domElement.height/820,atlasWindow!==y){atlasWindow=y,atlasQueue.length=0;for(const[s,t]of landscapeTiles)if(!(t.seed===seed&&t.phase===phase&&t.steps===r&&abs(t.i-o.i)<=a&&abs(t.j-o.j)<=a)){for(const c of t.objects)scene.remove(c),c.geometry.dispose();landscapeTiles.delete(s)}for(let s=o.i-a;s<=o.i+a;s++)for(let t=o.j-a;t<=o.j+a;t++){const c=s*1048576+t;if(!landscapeTiles.has(c)){const w=max(0,abs(s*atlasSize-e.x)-atlasSize/2),b=max(0,abs(t*atlasSize-e.z)-atlasSize/2);atlasQueue.push({i:s,j:t,key:c,d:Math.hypot(w,b)})}}atlasQueue.sort((s,t)=>t.d-s.d)}let L=2;for(atlasQueue.length&&reliefRoad.survey(distance);atlasQueue.length&&(L>0||atlasQueue[atlasQueue.length-1].d<=400);){const{i:s,j:t,key:c}=atlasQueue.pop(),w=landCell(s,t),b=mesh(reliefGeometry(w,r),reliefMaterial);L-=b.geometry.attributes.position.count>4*r*r?2:1,b.renderOrder=-8;const v=[b];w.kind==="village"&&addVillage(w,v),landscapeTiles.set(c,{i:s,j:t,steps:r,seed,phase,objects:v})}if(atlasQueue.length){const s=atlasQueue[atlasQueue.length-1];landscapeUniforms.reach.value=min(landscapeUniforms.reach.value,s.d)}for(const s of landscapeTiles.values()){const t=s.i*atlasSize-e.x,c=e.z-s.j*atlasSize,w=f*t+n*c,b=f*c-n*t;for(const v of s.objects)v.rotation.y=yaw,v.position.set(w,-chassisHeave,b)}}function clipLandscape(e,f){for(const{objects:n}of landscapeTiles.values()){const{x:o,z:h}=n[0].position;let a=e===camera&&o*o+h*h<(landscapeUniforms.reach.value+730)**2;for(let r=0;a&&r<6;r++){if(r===4)continue;const y=f.planes[r],x=y.normal;x.x*o+x.z*h+y.constant<-780&&(a=!1)}n[0].visible=a,n.length>1&&(n[1].visible=a&&o*o+h*h<1350*1350,n[2].visible=a)}}
