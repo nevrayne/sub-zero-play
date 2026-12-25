@@ -1,0 +1,10 @@
+{
+  "name": "Sub Zero",
+  "short_name": "Sub Zero",
+  "start_url": "../",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#080d14",
+  "theme_color": "#080d14",
+  "icons": [{"src":"sub-zero.svg","sizes":"any","type":"image/svg+xml"}]
+}

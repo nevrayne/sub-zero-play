@@ -1,37 +1,43 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
 <link rel="license" href="credits.txt">
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
-<link rel="stylesheet" href="styles/ui.css?v=23194b37610a">
+<link rel="stylesheet" href="styles/ui.css?v=e8a6b0f14001">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
-<link rel="stylesheet" href="styles/notifications.css?v=60159cacf692">
+<link rel="stylesheet" href="styles/notifications.css?v=913fb71946a1">
 <link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
-<link rel="stylesheet" href="styles/touch.css?v=5ac7e4f09b65">
+<link rel="stylesheet" href="styles/touch.css?v=074e3c2c2eaf">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
-<link rel="stylesheet" href="styles/menus.css?v=3073a73b8f7c">
+<link rel="stylesheet" href="styles/menus.css?v=c57027ab5803">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=95df4a1da626">
-<link rel="stylesheet" href="styles/garage.css?v=346dbe448564">
+<link rel="stylesheet" href="styles/garage.css?v=86f2e1913161">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
 <div id="load"><strong class="logo">SUB ZERO</strong><i></i>Готовим дорогу…</div>
 <div id="impactTitle" role="status" hidden><span></span></div>
+<dialog id="phoneScreen" aria-labelledby="phoneTitle" aria-describedby="phoneNote">
+<strong class="logo">SUB ZERO</strong>
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="17" width="52" height="30" rx="5"/><path d="M51 29v6M13 28v-5h6m22 18h5v-5"/></svg>
+<h2 id="phoneTitle"></h2>
+<p id="phoneNote" role="status"></p>
+<button class="primary" id="enterScreen">На весь экран</button>
+</dialog>
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
-<div class="record"><span id="wallet"></span><small>Личный рекорд</small><span id="personalBest"></span></div></header>
+<button id="showProfile" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span id="playerName">Мой профиль</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
-<select id="driveType" aria-label="Режим поездки">
- <option value="own">Личная поездка</option>
- <option value="ranked">Рейтинговый заезд</option>
-</select>
-<p id="tripHint"></p>
-<button class="primary" data-act="go">В путь <kbd id="gas">W</kbd></button>
-<div class="playerActions"><button id="showProfile" aria-haspopup="dialog">
- <span id="playerName"></span><span>Мой профиль</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
-</button></div>
+<div class="records"><div><small>Личный рекорд</small><span id="personalBest"></span></div><div><small>Место в мире</small><span id="menuRank">—</span></div></div>
+<div class="launch">
+<button class="primary" data-act="go">В путь <kbd id="gas">W</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button id="showLeaders" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</button>
+<button id="settingsButton" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки <kbd>F2</kbd></button>
+</div>
 </section>
 <section id="dialog" hidden>
 <small class="tag" id="caption"></small><h2 id="reason"></h2>
@@ -41,19 +47,35 @@
  <button id="saveRide">↓ Скачать MP4 <span id="clipSize"></span></button>
 </div>
 </section>
-<footer><button data-act="help"><kbd>F1</kbd> Управление</button><button id="settingsButton" data-act="settings"><kbd>F2</kbd> Настройки</button>
-<button id="openMusic"><kbd class="mediaKey">F3</kbd> Музыка</button>
-<button id="openVideo"><kbd class="mediaKey">F4</kbd> <span>Запись</span></button>
-<button id="showLeaders" aria-haspopup="dialog">Лидеры</button>
+<footer><button data-act="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Управление <kbd>F1</kbd></button>
+<button data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки</button>
+<button id="openMusic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0m12-2a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0"/></svg>Музыка <kbd class="mediaKey">F3</kbd></button>
+<button id="openVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
+<div id="distanceHUD"><b></b><small></small></div>
+<dialog id="endTrip"><h2>Завершить заезд?</h2><p>Дистанция пойдёт в зачёт. Машина сохранит остаток топлива, баланс и состояние щёток.</p><div class="buttons"><button data-act="cancelEnd">Отмена</button><button class="primary" data-act="finish">Завершить</button></div></dialog>
 <button id="serviceButton" hidden></button>
 <dialog id="workshop" aria-labelledby="shopTitle">
- <small class="tag" id="shopBrand"></small>
- <h2 id="shopTitle">Замена щёток</h2>
- <p id="shopState"></p><div id="kits"></div>
- <p>Установка и обслуживание привода входят в цену. Работа занимает 10 секунд.</p>
- <button id="shopClose">Назад <kbd>Esc</kbd></button>
+ <div class="shopHead"><div><small class="tag" id="shopBrand"></small><h2 id="shopTitle"></h2></div><button id="shopClose">К машине <kbd>Esc</kbd></button></div>
+ <nav><button id="petrolTab">Топливо</button><button id="partsTab">Обслуживание</button></nav>
+ <div id="pumpPanel">
+  <div><div class="row"><strong id="octane"></strong><span id="perLitre"></span></div>
+   <div class="row">В баке <span id="levelLabel"></span></div><progress id="tankBar" max="55" aria-label="Заполнение бака"></progress>
+   <div class="row">Баланс <span id="cashLabel"></span></div>
+   <button id="aid" hidden>Помощь · 3 л за $3.60 в долг</button>
+  </div>
+  <div>
+   <div id="volumes"><button>+5 л</button><button>+10 л</button><button>Максимум</button></div>
+   <div id="pumpSummary" aria-live="polite"></div>
+   <button class="primary" id="buyFuel"></button>
+  </div>
+ </div>
+ <div id="partsPanel" hidden>
+  <div><p id="shopState"></p><button id="wash">Очистить стекло и фары бесплатно</button></div>
+  <div><div id="kits"></div><button id="replaceKit" class="primary"></button><p>Замена и ремонт привода займут 10 секунд.</p></div>
+ </div>
+ <div id="jobPanel" hidden><strong id="jobLabel"></strong><progress id="jobBar" max="1" aria-label="Выполнение заказа"></progress><button id="stopJob">Остановить</button></div>
 </dialog>
 <dialog id="mediaPanel" aria-labelledby="mediaTitle">
  <div class="mediaHead"><h2 id="mediaTitle">Моя музыка</h2><button id="closeMedia">Закрыть <kbd>Esc</kbd></button></div>
@@ -141,16 +163,15 @@
   <button data-touch="Space">Ручник</button>
   <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
  </div>
- <div class="touchService">
-  <button data-touch="KeyB" hidden>Заправка</button>
-  <button data-touch="KeyK" aria-label="Очистить фары" hidden>Фары</button>
- </div>
 </div>
 <dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
 <div class="buttons"><button id="padGuide">Xbox</button><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
 <dialog id="graphics"><small class="tag">Sub Zero</small><h2>Настройки</h2>
-<nav aria-label="Разделы настроек"><button data-tab="video">Изображение</button><button data-tab="audioTab">Звук</button><button data-tab="interfaceTab">Интерфейс</button></nav>
-<article id="video">
+<nav aria-label="Разделы настроек"><button data-tab="generalTab">Основные</button><button data-tab="controlTab">Управление</button><button data-tab="video">Графика</button><button data-tab="cameraTab">Камера</button><button data-tab="audioTab">Звук</button><button data-tab="voiceTab">Штурман</button><button data-tab="interfaceTab">Интерфейс</button><button data-tab="captureTab">Запись</button></nav>
+<article id="generalTab"></article>
+<article id="controlTab" hidden><button id="controlGuide">Управление и клавиши →</button></article>
+<article id="voiceTab" hidden></article>
+<article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
 <p id="details"></p>
 <label>Разрешение рендеринга<select id="renderWidth" aria-describedby="resolutionHint">
@@ -167,20 +188,21 @@
 <label>Стиль изображения<select id="imageMode" aria-describedby="imageHint"><option value="0">Естественный</option><option value="1">Реалистичный</option><option value="2">Экшен-камера</option></select></label>
 <p id="imageHint"></p>
 <label>Ограничение FPS<select id="limit"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
+</article><article id="cameraTab" hidden>
 <label>Угол обзора<input id="fov" type="range" min="48" max="70"><output id="fovOut" for="fov"></output></label>
 <label>Покачивание камеры<input id="motion" type="range" min="0" max="100" step="5" aria-describedby="motionHint"><output id="motionOut" for="motion"></output></label>
 <p id="motionHint"></p>
-<details id="captureSettings">
- <summary>Запись заездов</summary>
+</article><article id="captureTab" hidden><div id="captureSettings">
  <label>Автозапись<select id="movieLength"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
  <label>Частота кадров<select id="movieRate"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
  <label>Качество MP4<select id="movieQuality"><option value="0">Экономное · 720p</option><option value="1">Обычное · 1080p</option><option value="2">Высокое · 1080p</option></select></label>
  <p id="movieHint"></p>
-</details></article>
+</div></article>
 <article id="audioTab" hidden></article><article id="interfaceTab" hidden></article>
-<div class="buttons"><button id="restore">Сбросить раздел</button><button class="primary" id="done">Готово <kbd>Esc</kbd></button></div>
+<div class="buttons"><button id="allSettings">Все разделы</button><button id="restore">Сбросить раздел</button><button class="primary" id="done">Готово <kbd>Esc</kbd></button></div>
 </dialog>
 <dialog id="playerSetup" aria-label="Новый игрок">
+<button id="skipSetup">Назад</button>
 <div id="chooseCountry" tabindex="-1">
 <small class="tag">Новый игрок · 1 / 2</small><h2>Выбери страну</h2>
 <p>Флаг появится рядом с твоим именем в рейтинге.</p>
@@ -199,7 +221,7 @@
 <dialog id="leaders" aria-label="Лидеры и мой профиль">
  <nav aria-label="Результаты">
   <button id="leadersTab" aria-controls="ranking" aria-pressed="true">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Лидеры
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Рейтинг
   </button>
   <button id="profileTab" aria-controls="profilePage" aria-pressed="false">
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0Z"/></svg>Мой профиль
@@ -230,6 +252,8 @@
    </svg>
    <h2 id="driverName" dir="auto"></h2><div id="driverCountry"></div>
   </div>
+  <button id="createProfile" class="primary">Создать профиль для рейтинга</button>
+  <h3>Lancer Evolution IX</h3>
   <dl id="garageStats" class="driverStats"></dl>
   <dl class="driverStats">
    <div><dt>Личный рекорд</dt><dd id="driverBest"></dd></div>
@@ -300,34 +324,35 @@
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
-<script src="src/game/fuel.js?v=13f634a2495c"></script>
-<script src="src/ui/preferences.js?v=535b9d5e26ba"></script>
+<script src="src/game/fuel.js?v=645259f6a35d"></script>
+<script src="src/ui/preferences.js?v=fe6259ca1712"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=681664368416"></script>
-<script src="src/game/economy.js?v=1c1d9cb21857"></script>
+<script src="src/ui/hud.js?v=4a7561678fd4"></script>
+<script src="src/game/economy.js?v=4260be4917f8"></script>
 <script src="src/game/blade-wear.js?v=8a5e279b6ab3"></script>
-<script src="src/ui/workshop.js?v=7a26ed5b25af"></script>
-<script src="src/game/competition.js?v=76b87ee713d9"></script>
+<script src="src/ui/workshop.js?v=5b4ee65cf7a2"></script>
+<script src="src/game/competition.js?v=560f91a5ef23"></script>
 <script src="assets/audio/navigator.js?v=2410609a8db3"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=73db970e94ec"></script>
-<script src="src/ui/world-scores.js?v=2fd46c340366"></script>
-<script src="src/ui/players.js?v=53a413601078"></script>
-<script src="src/ui/standings.js?v=9fd9191eeceb"></script>
-<script src="src/game/session.js?v=22530c94d362"></script>
-<script src="src/ui/controls.js?v=1a9495648258"></script>
-<script src="src/ui/settings.js?v=67cd3b9fdc79"></script>
-<script src="src/ui/actions.js?v=37ca08510d7d"></script>
+<script src="src/ui/world-scores.js?v=a4d9d46590b8"></script>
+<script src="src/ui/players.js?v=ef40b3a5f35d"></script>
+<script src="src/ui/standings.js?v=68c2d5d080bf"></script>
+<script src="src/game/session.js?v=a70f04e41f46"></script>
+<script src="src/ui/controls.js?v=b9ab608e53b8"></script>
+<script src="src/ui/settings.js?v=1bbbca7527cf"></script>
+<script src="src/ui/screen.js?v=cec174c1c27b"></script>
+<script src="src/ui/actions.js?v=b1a4203b030e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
-<script src="src/game/recorder.js?v=9777d1a2ce57"></script>
+<script src="src/game/recorder.js?v=0a76c1d8e485"></script>
 <script src="src/ui/media.js?v=0507b9bf9e53"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
-<script src="src/game/input.js?v=516ee1f33dcc"></script>
-<script src="src/game/gamepad.js?v=f65443dc7445"></script>
-<script src="src/game/touch.js?v=9306d7468031"></script>
-<script src="src/game/loop.js?v=84007bd60b36"></script>
+<script src="src/game/input.js?v=82f403e9c799"></script>
+<script src="src/game/gamepad.js?v=b7da7bcc94af"></script>
+<script src="src/game/touch.js?v=6588cf6913a9"></script>
+<script src="src/game/loop.js?v=09ad77d5e593"></script>
 </body>
 </html>
