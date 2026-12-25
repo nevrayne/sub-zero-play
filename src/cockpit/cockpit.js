@@ -71,7 +71,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   (1.-smoothstep(.18,.84,abs(p.x)/max(1.,-p.z)))*(1.-smoothstep(9.,19.,dist));
  float clear=sqrt(.5*dot(exp(-lensDepth),vec2(1.)));
  vec3 reflected=clear*(hid.x*dippedWhite+.31*mainBeam*mainWhite+.24*fogBeam*fogWhite);
- vec3 light=vec3(.10,.125,.16)+beam*1.12+reflected*bounce*(.16+.21*snowDensity);
+ vec3 light=vec3(.10,.125,.16)+solFill*1.72*solData.x+beam*1.12+reflected*bounce*(.16+.21*snowDensity);
  light=sqrt(light*light+.85*signals(p,vec3(0.),vec3(0.),0.,1.));
  for(int i=0;i<9;i++){
  if(lampPower[i]<=0.)break;
