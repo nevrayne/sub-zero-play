@@ -1,9 +1,9 @@
-const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,n,o){return e.set(n.x,n.y-1.39,n.z).applyQuaternion(o),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,n=new T.Quaternion,o=new T.Matrix4,s=new T.Matrix4,c=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),R=pass(`
+const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,n,r){return e.set(n.x,n.y-1.39,n.z).applyQuaternion(r),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,n=new T.Quaternion,r=new T.Matrix4,s=new T.Matrix4,c=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),R=pass(`
  uniform sampler2D source;
  void main(){
   vec3 c=texture2D(source,v).rgb;
   gl_FragColor=vec4(min(c*c,vec3(4.)),1.);
- }`,{source:outside.texture}),y=new T.WebGLRenderTarget(3,1,{depthBuffer:!1,type:bufferType}),d=pass(headlightsGLSL+`
+ }`,{source:outside.texture}),w=new T.WebGLRenderTarget(3,1,{depthBuffer:!1,type:bufferType}),d=pass(headlightsGLSL+`
  uniform vec3 banks[3],bed;
  uniform sampler2D deposit;
  void main(){
@@ -25,7 +25,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    cover+=min(.97,.94*m.r+.22*m.g+.13*m.b);
   }
   gl_FragColor=vec4(radiance,1.-cover/64.);
- }`,{banks:[new T.Vector3,new T.Vector3,new T.Vector3],bed:new T.Vector3,deposit:liquid});Object.assign(d.u,beamUniforms);const S=[new T.Vector3,new T.Vector3],a={cabGrip:{value:S},cabTier:{value:1},cabLamp:{value:e},cabPower:{value:0},cabTint:{value:new T.Vector3(1,.51,.23)},cabWet:{value:liquid},cabSky:{value:new T.Vector3},cabSnow:{value:y.texture},cabNav:{value:0},cabPaths:{value:0},cabAtlas:{value:null},cabRoad:{value:c.texture},cabClip:{value:s}},m=`
+ }`,{banks:[new T.Vector3,new T.Vector3,new T.Vector3],bed:new T.Vector3,deposit:liquid});Object.assign(d.u,beamUniforms);const S=[new T.Vector3,new T.Vector3],a={cabGrip:{value:S},cabTier:{value:1},cabLamp:{value:e},cabPower:{value:0},cabTint:{value:new T.Vector3(1,.51,.23)},cabWet:{value:liquid},cabSky:{value:new T.Vector3},cabSnow:{value:w.texture},cabNav:{value:0},cabPaths:{value:0},cabAtlas:{value:null},cabRoad:{value:c.texture},cabClip:{value:s}},m=`
  uniform vec3 cabLamp,cabSky,cabGrip[2],cabTint;
  uniform float cabPower,cabNav;
  void boxHit(vec3 p,vec3 inv,vec3 lo,vec3 hi,inout float t,inout vec3 normal){
@@ -225,13 +225,22 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   // Broad plastic lobes already sample a filtered exterior. Spend the
   // second ring on glossy trim and reserve one ray for matte surfaces.
   float matte=smoothstep(.48,.78,rough);
+#ifdef SZ_MOBILE
+  // One filtered sample on plastic. Symmetric pairs on glossy trim.
+  int count=rough<.12||rough>=.48?0:int(cabTier)*2;
+#else
   int count=rough<.12||matte>=1.?0:int(cabTier)*4;
+#endif
   if(matte>.5)count=min(count,4);
   for(int i=0;i<=count;i++){
    vec3 d=r;
    float w=1.;
    if(i>0){
+#ifdef SZ_MOBILE
+    float a=(count==2?3.14159265:1.57079633)*float(i);
+#else
     float a=1.57079633*float(i)+(i>4?.78539816:0.);
+#endif
     d=normalize(r+alpha*(i>4?1.85:.87)*(cos(a)*x+sin(a)*y));
     w=smoothstep(0.,.35,dot(n,d))*(i>4?.42:.72);
    }
@@ -240,7 +249,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   }
   return mix(sum/weight,fill,alpha*mix(count==0?.52:.32,.78,matte));
  }`,C=T.ShaderChunk.lights_fragment_begin.replace("getSpotLightInfo( spotLight, geometryPosition, directLight );",`getSpotLightInfo( spotLight, geometryPosition, directLight );
-   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function N(i){Object.assign(i.uniforms,a),i.fragmentShader=glassOptics+m+F+`
+   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function M(i){Object.assign(i.uniforms,a),i.fragmentShader=mobileGLSL+glassOptics+m+F+`
 `+i.fragmentShader.replace("#include <lights_fragment_begin>",`
     vec3 cabP=(cameraPosition-vViewPosition*mat3(viewMatrix))*.001;
     `+C).replace("#include <lights_fragment_end>",`
@@ -260,7 +269,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
      // Resolve the independent normal of the smooth top layer once.
      clearcoatRadiance=cabinRay(cabP,reflect(-cabV,coatN),material.clearcoatRoughness,fill);
     #endif
-    #include <lights_fragment_end>`)}let v;function M(){let i=0,z=0;for(let t=0;t<lamps.length&&lampPower[t]>0;t++){const l=lampPower[t]/lamps[t].lengthSq();l>z&&(z=l,i=t)}const u=lamps[i],b=Math.hypot(u.x,u.z),p=lampPower[i]*(1-T.MathUtils.smoothstep(b,21,30));lampSpill=lampPower[i]*max(0,1-b/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-b/18)**2,n.copy(bodyRotation).invert(),fixtureInCabin(e,u,n),p||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const h=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/h)),warm.shadow.camera.near=max(50,h-1900),warm.shadow.camera.far=h+1900,warm.shadow.camera.updateProjectionMatrix(),a.cabPower.value=p*114;const r=a.cabTint.value;streetAxes[i].lengthSq()>.5?r.set(1,.51,.23):r.set(.8,.88,1),warm.color.setRGB(r.x,r.y,r.z),warm.intensity=a.cabPower.value*1e6,warm.shadow.needsUpdate=p>0;const{woods:g,white:k}=winterAt(distance),f=a.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*g+.22*k);f.addScaledVector(r,a.cabPower.value*(.062+.09*k)/e.lengthSq());const x=(t,l,j)=>{const G=(e.x-l)**2+(e.z-j)**2+(e.y+1.39)**2;return t.copy(r).multiplyScalar(p*max(0,41/G-.038))},[D,L,P]=d.u.banks.value;x(L,-2.6,-.6).addScaledVector(f,1.1),x(P,3.1,-.6).addScaledVector(f,1.1),x(D,.26,-7).addScaledVector(f,.56);const V=.5+.5*sin(.59*distance+.87*sin(.31*distance));L.multiplyScalar(1+g*(V-.5)*.33),P.multiplyScalar(1+g*.14*sin(.47*distance+1.6));const w=t=>roadHeight(distance+t*cos(yaw))-chassisHeave;d.u.bed.value.set(w(7),w(12),w(20)),d.draw(y),a.cabNav.value=+ui.navigation,a.cabTier.value=cfg.preset;for(const[t,l]of driver.hands.entries())l.palm.localToWorld(S[t].set(0,0,24)).multiplyScalar(.001);a.cabPaths.value=cfg.tracing,cfg.tracing&&(v||(v=createCabinPaths(glassOptics+m,a)),v.draw(),a.cabAtlas.value=v.texture),s.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(o.makeRotationFromQuaternion(bodyRotation));const q=[192,320,512][cfg.preset];c.setSize(q,max(1,Math.round(q/camera.aspect))),R.draw(c)}return{update:M,shade:N,windows:m,exterior:c.texture}})();function createCabinPaths(e,n){const o=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),s=pass(e+`
+    #include <lights_fragment_end>`)}let v;function N(){let i=0,z=0;for(let t=0;t<lamps.length&&lampPower[t]>0;t++){const l=lampPower[t]/lamps[t].lengthSq();l>z&&(z=l,i=t)}const u=lamps[i],b=Math.hypot(u.x,u.z),p=lampPower[i]*(1-T.MathUtils.smoothstep(b,21,30));lampSpill=lampPower[i]*max(0,1-b/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-b/18)**2,n.copy(bodyRotation).invert(),fixtureInCabin(e,u,n),p||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const h=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/h)),warm.shadow.camera.near=max(50,h-1900),warm.shadow.camera.far=h+1900,warm.shadow.camera.updateProjectionMatrix(),a.cabPower.value=p*114;const o=a.cabTint.value;streetAxes[i].lengthSq()>.5?o.set(1,.51,.23):o.set(.8,.88,1),warm.color.setRGB(o.x,o.y,o.z),warm.intensity=a.cabPower.value*1e6,warm.shadow.needsUpdate=p>0;const{woods:g,white:L}=winterAt(distance),f=a.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*g+.22*L);f.addScaledVector(o,a.cabPower.value*(.062+.09*L)/e.lengthSq());const x=(t,l,j)=>{const _=(e.x-l)**2+(e.z-j)**2+(e.y+1.39)**2;return t.copy(o).multiplyScalar(p*max(0,41/_-.038))},[D,k,P]=d.u.banks.value;x(k,-2.6,-.6).addScaledVector(f,1.1),x(P,3.1,-.6).addScaledVector(f,1.1),x(D,.26,-7).addScaledVector(f,.56);const V=.5+.5*sin(.59*distance+.87*sin(.31*distance));k.multiplyScalar(1+g*(V-.5)*.33),P.multiplyScalar(1+g*.14*sin(.47*distance+1.6));const y=t=>roadHeight(distance+t*cos(yaw))-chassisHeave;d.u.bed.value.set(y(7),y(12),y(20)),d.draw(w),a.cabNav.value=+ui.navigation,a.cabTier.value=cfg.preset;for(const[t,l]of driver.hands.entries())l.palm.localToWorld(S[t].set(0,0,24)).multiplyScalar(.001);a.cabPaths.value=cfg.tracing,cfg.tracing&&(v||(v=createCabinPaths(glassOptics+m,a)),v.draw(),a.cabAtlas.value=v.texture),s.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(r.makeRotationFromQuaternion(bodyRotation));const q=(touchDisplay?[192,256,384]:[192,320,512])[cfg.preset];c.setSize(q,max(1,Math.round(q/camera.aspect))),R.draw(c)}return{update:N,shade:M,windows:m,exterior:c.texture}})();function createCabinPaths(e,n){const r=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),s=pass(e+`
  uniform int sampleCount;
  vec3 cosineSample(vec3 n,float u,float v){
   float a=v*6.2831853;
@@ -320,4 +329,4 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    sum+=tracePath(p,d,fract(k*vec2(.41421356,.73205081)));
   }
   gl_FragColor=vec4(sum/float(sampleCount),1.);
- }`,{sampleCount:0});for(const c of["cabLamp","cabPower","cabTint","cabWet","cabSky","cabSnow","cabNav","cabGrip"])s.u[c]=n[c];return{texture:o.texture,draw(){s.u.sampleCount.value=[48,96,160][cfg.preset],s.draw(o)}}}
+ }`,{sampleCount:0});for(const c of["cabLamp","cabPower","cabTint","cabWet","cabSky","cabSnow","cabNav","cabGrip"])s.u[c]=n[c];return{texture:r.texture,draw(){s.u.sampleCount.value=[48,96,160][cfg.preset],s.draw(r)}}}
