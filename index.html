@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="abd17adace9792b5"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="9e2a9a85d57f5c1c"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="styles/menus.css?v=3a5c513c3741">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
-<link rel="stylesheet" href="styles/garage.css?v=d2a837adaa21">
+<link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
 <link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
 <link rel="stylesheet" href="styles/motion.css?v=186cd3cf4859">
 <body data-mode="ready">
@@ -78,6 +78,7 @@
  <nav><button id="petrolTab">Топливо</button><button id="partsTab">Обслуживание</button></nav>
  <div id="pumpPanel">
   <div><div class="row"><strong id="octane"></strong><span id="perLitre"></span></div>
+   <div id="fuelDiscount"></div>
    <div class="row">В баке <span id="levelLabel"></span></div><progress id="tankBar" max="55" aria-label="Заполнение бака"></progress>
    <div class="row">Баланс <span id="cashLabel"></span></div>
    <button id="aid" hidden>Помощь · 3 л за $3.60 в долг</button>
@@ -297,7 +298,7 @@
 <script src="src/world/road.js?v=438b4cac4892"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/signs.js?v=cb847ee56f37"></script>
-<script src="src/world/station.js?v=9a09a5bae0c8"></script>
+<script src="src/world/station.js?v=886e39d8ee19"></script>
 <script src="src/world/snowpack.js?v=d6915525416a"></script>
 <script src="src/world/wind.js?v=56ccda616f20"></script>
 <script src="src/world/trees.js?v=81eb570a5c61"></script>
@@ -347,13 +348,13 @@
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
-<script src="src/game/fuel.js?v=ab6b1656f3c1"></script>
+<script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=66d754df498a"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
 <script src="src/ui/hud.js?v=3b9bf17c8ebb"></script>
-<script src="src/game/economy.js?v=ba55fb221945"></script>
+<script src="src/game/economy.js?v=d520017d2e00"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
-<script src="src/ui/workshop.js?v=0384974f411d"></script>
+<script src="src/ui/workshop.js?v=74e82dc4bdbd"></script>
 <script src="src/game/competition.js?v=83d2ca071969"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=e1e66d3ee0d2"></script>
@@ -365,7 +366,7 @@
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=19df2efa24d3"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=138b9d6e7992"></script>
+<script src="src/ui/changelog.js?v=11525d91536c"></script>
 <script src="src/ui/updates.js?v=161a870c4cea"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
