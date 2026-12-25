@@ -54,7 +54,23 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  a*=1.-smoothstep(.015,.14,flash);
  float balance=clamp(.5+tint/weights*1.6+.11*spill,0.,1.);
  gl_FragColor=vec4(mix(old,vec2(aim,balance),max(a,vec2(resetMeter))),0.,1.);
- }`,{frame:target.texture,previous:null,dt:0,resetMeter:1,spill:0});meter.u.flash={value:0};const extract=pass(`
+ }`,{frame:target.texture,previous:null,dt:0,resetMeter:1,spill:0});meter.u.flash={value:0};const mobileGlow=touchDisplay?pass(`
+ uniform sampler2D frame;
+ uniform vec2 px;
+ uniform float radius;
+ vec4 lightAt(vec2 offset){
+  vec3 c=texture2D(frame,v+px*offset).rgb;
+  float knee=smoothstep(.59,1.22,max(c.r,max(c.b,c.g)));
+  return vec4(min(c*c,vec3(5.))*knee,min(1.,dot(c,vec3(.2126,.7152,.0722))));
+ }
+ void main(){
+  vec4 sum=lightAt(vec2(0.))*.16;
+  vec2 a=vec2(1.35,1.35),b=vec2(1.35,-1.35);
+  sum+=(lightAt(a)+lightAt(-a)+lightAt(b)+lightAt(-b))*.11;
+  a=vec2(.92,.39)*radius;b=vec2(-a.y,a.x);
+  sum+=(lightAt(a)+lightAt(-a)+lightAt(b)+lightAt(-b))*.10;
+  gl_FragColor=sum;
+ }`,{frame:target.texture,px:stepPixel,radius:5}):null,extract=pass(`
  uniform sampler2D frame;uniform vec2 px;
  void main(){
  vec3 g=vec3(0.);
@@ -125,7 +141,7 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  }
  }
  gl_FragColor=vec4(c,code);
- }`,{frame:target.texture,prevFrame:null,roadDepth:outside.depthTexture,cabDepth:target.depthTexture,px:stepPixel,shift:new T.Vector2,roadMotion:new T.Matrix4,cabMotion:new T.Matrix4,valid:0,stable:1,shutter:0}),finishFrame=pass(`
+ }`,{frame:target.texture,prevFrame:null,roadDepth:outside.depthTexture,cabDepth:target.depthTexture,px:stepPixel,shift:new T.Vector2,roadMotion:new T.Matrix4,cabMotion:new T.Matrix4,valid:0,stable:1,shutter:0}),finishFrame=pass(mobileGLSL+`
 #define toneMappingExposure 1.0
 `+T.ShaderChunk.tonemapping_pars_fragment.slice(T.ShaderChunk.tonemapping_pars_fragment.indexOf("const mat3 LINEAR_REC2020_TO_LINEAR_SRGB"))+`
  uniform sampler2D image,glowMap,meterMap,depth,smudge;
@@ -145,7 +161,9 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  vec2 p=.5+d*(1.-L*(.011+.138*r))+scanSkew*d.y;
  vec2 fringe=d*r*.012*L;
  vec3 c=texture2D(image,p).rgb;
+#ifndef SZ_MOBILE
  vec3 a=texture2D(image,p-fringe).rgb,b=texture2D(image,p+fringe).rgb;
+#endif
  vec3 n=texture2D(image,p+vec2(px.x,0.)).rgb;
  vec3 s=texture2D(image,p-vec2(px.x,0.)).rgb;
  vec3 e=texture2D(image,p+vec2(0.,px.y)).rgb;
@@ -169,7 +187,14 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  sharp=(c+4.*k*avg)/(1.+4.*k);
  }
  c=mix(sharp,avg,clamp(focus*(.24+.52*L)+r*r*4.2*L,0.,.78));
+#ifdef SZ_MOBILE
+ // Approximate subpixel lens separation with the four existing edge samples.
+ vec2 shift=clamp(fringe/px,vec2(-1.),vec2(1.));
+ vec3 slopeRGB=(n-s)*shift.x+(e-w)*shift.y;
+ c.rb+=vec2(-.18,.18)*slopeRGB.rb;
+#else
  c=mix(c,vec3(a.r,c.g,b.b),.52);
+#endif
  if(impactGrade.x>0.){
   vec2 stepUV=px*(1.+6.*r);
   vec3 blur=texture2D(image,p+stepUV).rgb+texture2D(image,p-stepUV).rgb
@@ -222,4 +247,4 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  vec3 cold=mix(y*tint,outRGB,.065)*(1.-.6*smoothstep(.04,.44,r));
  outRGB=mix(outRGB,cold,impactGrade.x);
  gl_FragColor=vec4(mix(outRGB,vec3(1.),impactGrade.z),1.);
- }`,{image:null,glowMap:soft.texture,meterMap:null,depth:target.depthTexture,smudge:noise,px:stepPixel,lensPower:0,scanSkew:new T.Vector2,tick:0,contact:1,cas:0,impactGrade:new T.Vector4(0,0,0,0)});finishFrame.u.edgeAA={value:0},finishFrame.u.signalFog={value:signalMist.texture},finishFrame.u.fogActive={value:0};let frameId=0,historyValid=!1,lastSteer=0;const lastRoad=new T.Matrix4,lastCab=new T.Matrix4,carBasis=new T.Matrix4,vp=new T.Matrix4;function filmResize(){const e=target.width,t=target.height;stepPixel.set(1/e,1/t);const o=!cfg.preset&&!touchDisplay;historyPair[0].setSize(touchDisplay?1:e,touchDisplay?1:t),historyPair[1].setSize(!touchDisplay&&cfg.preset?e:1,!touchDisplay&&cfg.preset?t:1),smaa.setSize(o?e:1,o?t:1);const r=touchDisplay?mobileProfile().glow:[6,4,3][cfg.preset];for(let a of[bright,soft])a.setSize(Math.ceil(e/r),Math.ceil(t/r));historyValid=!1}const halton=[0,-.167,-.25,.167,.25,-.389,-.375,-.056,.125,.278,-.125,-.278,.375,.056,-.4375,.389];function beginFilm(){if(touchDisplay||!cfg.preset){jitter.set(0,0);return}let e=frameId%8*2;temporal.u.shift.value.copy(jitter),jitter.set(halton[e]*stepPixel.x,halton[e+1]*stepPixel.y),temporal.u.shift.value.sub(jitter).negate()}function offsetProjection(e){const t=e.projectionMatrix;t.elements[8]+=2*jitter.x,t.elements[9]+=2*jitter.y,e.projectionMatrixInverse.copy(t).invert()}let lastPan=0,lastPitch=0;function finishFilm(e,t=eye){const o=t===camera&&(touchDisplay?cfg.preset===2:cfg.preset>0);if(finishFrame.u.fogActive.value=+o,o){const c=scatterSignals.u;signalMist.setSize(bright.width,bright.height),c.samples.value=touchDisplay?4:cfg.preset===2?10:6,c.rayMatrix.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse),c.observer.value.copy(camera.position),scatterSignals.draw(signalMist)}const r=profiles[cfg.imageMode];let a=temporal.u,i=frameId%2;!touchDisplay&&cfg.preset?(carBasis.makeRotationY(yaw),carBasis.elements[12]=-(route(distance)+offset)*cos(yaw)+distance*sin(yaw),carBasis.elements[13]=-chassisHeave,carBasis.elements[14]=(route(distance)+offset)*sin(yaw)+distance*cos(yaw),vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(carBasis),a.roadMotion.value.copy(lastRoad),lastRoad.copy(vp),a.roadMotion.value.multiply(vp.invert()),vp.multiplyMatrices(t.projectionMatrix,t.matrixWorldInverse),a.cabMotion.value.copy(lastCab),lastCab.copy(vp),a.cabMotion.value.multiply(vp.invert()),a.valid.value=historyValid?1:0,a.stable.value=(wipePhase?.68:1)*max(.28,1-abs(steer-lastSteer)*12),lastSteer=steer,a.shutter.value=historyValid?min(.7,r.exposure/max(.001,e))*(1-.55*plowNoise):0,a.prevFrame.value=historyPair[1-i].texture,temporal.draw(historyPair[i])):touchDisplay||smaa.render(renderer,historyPair[0],target),meter.u.dt.value=e,meter.u.previous.value=meters[1-i].texture,meter.u.flash.value=t===camera?signalUniforms.signalState.value.y:0,meter.u.resetMeter.value=historyValid?0:1,meter.u.spill.value=lampSpill,meter.draw(meters[i]),extract.draw(bright),diffuse.draw(soft);let s=finishFrame.u;s.image.value=touchDisplay?target.texture:historyPair[cfg.preset?i:0].texture,s.meterMap.value=meters[i].texture,s.edgeAA.value=+touchDisplay,s.lensPower.value=r.lens;const l=historyValid?r.readout*cfg.motion*.01/max(.001,e):0;s.scanSkew.value.set(clamp((look-lastPan-yawRate*e)*l,-.012,.012),clamp((tilt-lastPitch)*l,-.008,.008)),lastPan=look,lastPitch=tilt,s.tick.value=frameId%1024,s.contact.value=touchDisplay?0:[0,7,12][cfg.preset],s.cas.value=!touchDisplay&&cfg.preset===2?1:0,finishFrame.draw(null),frameId++,historyValid=!0}
+ }`,{image:null,glowMap:soft.texture,meterMap:null,depth:target.depthTexture,smudge:noise,px:stepPixel,lensPower:0,scanSkew:new T.Vector2,tick:0,contact:1,cas:0,impactGrade:new T.Vector4(0,0,0,0)});finishFrame.u.edgeAA={value:0},finishFrame.u.signalFog={value:signalMist.texture},finishFrame.u.fogActive={value:0};let frameId=0,historyValid=!1,lastSteer=0;const lastRoad=new T.Matrix4,lastCab=new T.Matrix4,carBasis=new T.Matrix4,vp=new T.Matrix4;function filmResize(){const e=target.width,t=target.height;stepPixel.set(1/e,1/t);const o=!cfg.preset&&!touchDisplay;historyPair[0].setSize(touchDisplay?1:e,touchDisplay?1:t),historyPair[1].setSize(!touchDisplay&&cfg.preset?e:1,!touchDisplay&&cfg.preset?t:1),smaa.setSize(o?e:1,o?t:1);const r=touchDisplay?mobileProfile().glow:[6,4,3][cfg.preset];soft.setSize(Math.ceil(e/r),Math.ceil(t/r)),touchDisplay?mobileGlow.u.radius.value=r*1.12:bright.setSize(soft.width,soft.height),historyValid=!1}const halton=[0,-.167,-.25,.167,.25,-.389,-.375,-.056,.125,.278,-.125,-.278,.375,.056,-.4375,.389];function beginFilm(){if(touchDisplay||!cfg.preset){jitter.set(0,0);return}let e=frameId%8*2;temporal.u.shift.value.copy(jitter),jitter.set(halton[e]*stepPixel.x,halton[e+1]*stepPixel.y),temporal.u.shift.value.sub(jitter).negate()}function offsetProjection(e){const t=e.projectionMatrix;t.elements[8]+=2*jitter.x,t.elements[9]+=2*jitter.y,e.projectionMatrixInverse.copy(t).invert()}let lastPan=0,lastPitch=0;function finishFilm(e,t=eye){const o=t===camera&&(touchDisplay?cfg.preset===2:cfg.preset>0);if(finishFrame.u.fogActive.value=+o,o){const c=scatterSignals.u;signalMist.setSize(soft.width,soft.height),c.samples.value=touchDisplay?4:cfg.preset===2?10:6,c.rayMatrix.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse),c.observer.value.copy(camera.position),scatterSignals.draw(signalMist)}const r=profiles[cfg.imageMode];let a=temporal.u,i=frameId%2;!touchDisplay&&cfg.preset?(carBasis.makeRotationY(yaw),carBasis.elements[12]=-(route(distance)+offset)*cos(yaw)+distance*sin(yaw),carBasis.elements[13]=-chassisHeave,carBasis.elements[14]=(route(distance)+offset)*sin(yaw)+distance*cos(yaw),vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(carBasis),a.roadMotion.value.copy(lastRoad),lastRoad.copy(vp),a.roadMotion.value.multiply(vp.invert()),vp.multiplyMatrices(t.projectionMatrix,t.matrixWorldInverse),a.cabMotion.value.copy(lastCab),lastCab.copy(vp),a.cabMotion.value.multiply(vp.invert()),a.valid.value=historyValid?1:0,a.stable.value=(wipePhase?.68:1)*max(.28,1-abs(steer-lastSteer)*12),lastSteer=steer,a.shutter.value=historyValid?min(.7,r.exposure/max(.001,e))*(1-.55*plowNoise):0,a.prevFrame.value=historyPair[1-i].texture,temporal.draw(historyPair[i])):touchDisplay||smaa.render(renderer,historyPair[0],target),meter.u.dt.value=e,meter.u.previous.value=meters[1-i].texture,meter.u.flash.value=t===camera?signalUniforms.signalState.value.y:0,meter.u.resetMeter.value=historyValid?0:1,meter.u.spill.value=lampSpill,meter.draw(meters[i]),touchDisplay?mobileGlow.draw(soft):(extract.draw(bright),diffuse.draw(soft));let s=finishFrame.u;s.image.value=touchDisplay?target.texture:historyPair[cfg.preset?i:0].texture,s.meterMap.value=meters[i].texture,s.edgeAA.value=+touchDisplay,s.lensPower.value=r.lens;const l=historyValid?r.readout*cfg.motion*.01/max(.001,e):0;s.scanSkew.value.set(clamp((look-lastPan-yawRate*e)*l,-.012,.012),clamp((tilt-lastPitch)*l,-.008,.008)),lastPan=look,lastPitch=tilt,s.tick.value=frameId%1024,s.contact.value=touchDisplay?0:[0,7,12][cfg.preset],s.cas.value=!touchDisplay&&cfg.preset===2?1:0,finishFrame.draw(null),frameId++,historyValid=!0}
