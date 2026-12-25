@@ -14,6 +14,8 @@ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 
 Ziph — Some sounds, CC0 https://opengameart.org/content/some-sounds-0
 Textures — ambientCG, CC0 https://ambientcg.com/
+Driver hands — adapted from Godot XR Tools by Miodrag Sejic (DigitalN8m4r3), CC0 1.0.
+https://github.com/GodotVR/godot-xr-tools/tree/6fc5361db295c12b5e51ee5b9fee09751a4458e7/addons/godot-xr-tools/hands
 mp4-muxer 5.2.2 — vendor/mp4/LICENSE (MIT, Vanilagy)
 Three.js — vendor/three/THREE-LICENSE.txt
 SMAA — vendor/smaa/SMAA-LICENSE.txt
