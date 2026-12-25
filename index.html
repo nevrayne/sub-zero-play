@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
 <link rel="stylesheet" href="styles/touch.css?v=074e3c2c2eaf">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
-<link rel="stylesheet" href="styles/menus.css?v=c57027ab5803">
+<link rel="stylesheet" href="styles/menus.css?v=25558fcd8598">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=95df4a1da626">
 <link rel="stylesheet" href="styles/garage.css?v=86f2e1913161">
@@ -174,7 +174,7 @@
 <article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
 <p id="details"></p>
-<label>Разрешение рендеринга<select id="renderWidth" aria-describedby="resolutionHint">
+<label>Разрешение рендеринга<select id="renderWidth" aria-describedby="renderHint">
  <option value="0">Авто</option>
  <option value="960">960 × 540</option>
  <option value="1280">1280 × 720 · HD</option>
@@ -184,18 +184,23 @@
  <option value="3200">3200 × 1800</option>
  <option value="3840">3840 × 2160 · 4K</option>
 </select></label>
-<p id="resolutionHint"></p>
+<p id="renderHint">Чем выше разрешение, тем чётче картинка и выше нагрузка. <span id="resolutionHint"></span></p>
 <label>Стиль изображения<select id="imageMode" aria-describedby="imageHint"><option value="0">Естественный</option><option value="1">Реалистичный</option><option value="2">Экшен-камера</option></select></label>
 <p id="imageHint"></p>
-<label>Ограничение FPS<select id="limit"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
+<label>Ограничение FPS<select id="limit" aria-describedby="limitHint"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
+<p id="limitHint">Задаёт максимум кадров в секунду. Снизь лимит, чтобы сэкономить заряд.</p>
 </article><article id="cameraTab" hidden>
-<label>Угол обзора<input id="fov" type="range" min="48" max="70"><output id="fovOut" for="fov"></output></label>
+<label>Угол обзора<input id="fov" type="range" min="48" max="70" aria-describedby="fovHint"><output id="fovOut" for="fov"></output></label>
+<p id="fovHint">Чем шире обзор, тем лучше видны обочины и тем мельче объекты впереди.</p>
 <label>Покачивание камеры<input id="motion" type="range" min="0" max="100" step="5" aria-describedby="motionHint"><output id="motionOut" for="motion"></output></label>
 <p id="motionHint"></p>
 </article><article id="captureTab" hidden><div id="captureSettings">
- <label>Автозапись<select id="movieLength"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
- <label>Частота кадров<select id="movieRate"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
- <label>Качество MP4<select id="movieQuality"><option value="0">Экономное · 720p</option><option value="1">Обычное · 1080p</option><option value="2">Высокое · 1080p</option></select></label>
+ <label>Автозапись<select id="movieLength" aria-describedby="lengthHint"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
+ <p id="lengthHint">Выбери, сколько секунд заезда можно сохранить после интересного момента.</p>
+ <label>Частота кадров<select id="movieRate" aria-describedby="rateHint"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
+ <p id="rateHint">При 60 кадрах в секунду видео плавнее, но запись сильнее нагружает устройство.</p>
+ <label>Качество MP4<select id="movieQuality" aria-describedby="qualityHint movieHint"><option value="0">Экономное · 720p</option><option value="1">Обычное · 1080p</option><option value="2">Высокое · 1080p</option></select></label>
+ <p id="qualityHint">Чем выше качество, тем больше деталей в видео и тем крупнее файл.</p>
  <p id="movieHint"></p>
 </div></article>
 <article id="audioTab" hidden></article><article id="interfaceTab" hidden></article>
@@ -313,7 +318,7 @@
 <script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
 <script src="src/render/glass.js?v=364323d78d7c"></script>
 <script src="src/render/cabin-lighting.js?v=80c8b86cb2a5"></script>
-<script src="src/ui/graphics.js?v=a6a27d345210"></script>
+<script src="src/ui/graphics.js?v=62bf2ea2d406"></script>
 <script src="src/camera/view.js?v=f7e79a78fbd2"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
@@ -325,22 +330,21 @@
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=645259f6a35d"></script>
-<script src="src/ui/preferences.js?v=fe6259ca1712"></script>
+<script src="src/ui/preferences.js?v=66d754df498a"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
 <script src="src/ui/hud.js?v=4a7561678fd4"></script>
 <script src="src/game/economy.js?v=4260be4917f8"></script>
 <script src="src/game/blade-wear.js?v=8a5e279b6ab3"></script>
 <script src="src/ui/workshop.js?v=5b4ee65cf7a2"></script>
 <script src="src/game/competition.js?v=560f91a5ef23"></script>
-<script src="assets/audio/navigator.js?v=2410609a8db3"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
-<script src="src/ui/pace-notes.js?v=73db970e94ec"></script>
+<script src="src/ui/pace-notes.js?v=e1e66d3ee0d2"></script>
 <script src="src/ui/world-scores.js?v=a4d9d46590b8"></script>
 <script src="src/ui/players.js?v=ef40b3a5f35d"></script>
 <script src="src/ui/standings.js?v=68c2d5d080bf"></script>
 <script src="src/game/session.js?v=a70f04e41f46"></script>
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
-<script src="src/ui/settings.js?v=1bbbca7527cf"></script>
+<script src="src/ui/settings.js?v=692be9d4922b"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
