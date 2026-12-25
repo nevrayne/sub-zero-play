@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="ec17c9548861687d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
 <link rel="stylesheet" href="styles/garage.css?v=d2a837adaa21">
+<link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
 <link rel="stylesheet" href="styles/motion.css?v=186cd3cf4859">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -30,6 +31,12 @@
 </dialog>
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
+<button id="showUpdates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Обновления</button>
+<div id="updateAvailable" role="status" hidden>
+ <span>Вышло обновление</span>
+ <button id="reloadGame" class="primary">Обновить страницу</button>
+ <span id="afterDrive">Обнови страницу после заезда</span>
+</div>
 <button id="showProfile" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span id="playerName">Мой профиль</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
@@ -54,6 +61,15 @@
 <button id="openVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
+<dialog id="updates" aria-labelledby="updatesTitle">
+ <small class="tag">Sub Zero</small>
+ <h2 id="updatesTitle"></h2>
+ <div id="releaseList" tabindex="0" role="region" aria-labelledby="updatesTitle"></div>
+ <div class="buttons">
+  <button id="allUpdates">Вся история</button>
+  <button id="closeUpdates" class="primary" autofocus>Понятно</button>
+ </div>
+</dialog>
 <div id="distanceHUD"><b></b><small></small></div>
 <dialog id="endTrip"><h2>Завершить заезд?</h2><p>Дистанция пойдёт в зачёт. Машина сохранит остаток топлива, баланс и состояние щёток.</p><div class="buttons"><button data-act="cancelEnd">Отмена</button><button class="primary" data-act="finish">Завершить</button></div></dialog>
 <button id="serviceButton" hidden></button>
@@ -334,7 +350,7 @@
 <script src="src/game/fuel.js?v=ab6b1656f3c1"></script>
 <script src="src/ui/preferences.js?v=66d754df498a"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
-<script src="src/ui/hud.js?v=9590ba36b196"></script>
+<script src="src/ui/hud.js?v=3b9bf17c8ebb"></script>
 <script src="src/game/economy.js?v=96eb0b56312c"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
 <script src="src/ui/workshop.js?v=0384974f411d"></script>
@@ -349,7 +365,8 @@
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=19df2efa24d3"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=68983250deca"></script>
+<script src="src/ui/changelog.js?v=e82bca800dad"></script>
+<script src="src/ui/updates.js?v=161a870c4cea"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -358,9 +375,9 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=c254289581bc"></script>
-<script src="src/game/input.js?v=8b0cdbee36e8"></script>
-<script src="src/game/gamepad.js?v=b7da7bcc94af"></script>
+<script src="src/game/input.js?v=dcdec7eb9884"></script>
+<script src="src/game/gamepad.js?v=d9f506370db4"></script>
 <script src="src/game/touch.js?v=4a0e214d089e"></script>
-<script src="src/game/loop.js?v=1c587d5da41e"></script>
+<script src="src/game/loop.js?v=dec176d98944"></script>
 </body>
 </html>
