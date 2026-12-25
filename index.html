@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles/menus.css?v=3073a73b8f7c">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=95df4a1da626">
+<link rel="stylesheet" href="styles/garage.css?v=346dbe448564">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -19,10 +20,14 @@
 <div id="impactTitle" role="status" hidden><span></span></div>
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
-<div class="record"><small>Личный рекорд</small><span id="personalBest"></span></div></header>
+<div class="record"><span id="wallet"></span><small>Личный рекорд</small><span id="personalBest"></span></div></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
-<p>Проедь как можно дальше. Следи за запасом топлива.</p>
+<select id="driveType" aria-label="Режим поездки">
+ <option value="own">Личная поездка</option>
+ <option value="ranked">Рейтинговый заезд</option>
+</select>
+<p id="tripHint"></p>
 <button class="primary" data-act="go">В путь <kbd id="gas">W</kbd></button>
 <div class="playerActions"><button id="showProfile" aria-haspopup="dialog">
  <span id="playerName"></span><span>Мой профиль</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
@@ -42,6 +47,14 @@
 <button id="showLeaders" aria-haspopup="dialog">Лидеры</button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
+<button id="serviceButton" hidden></button>
+<dialog id="workshop" aria-labelledby="shopTitle">
+ <small class="tag" id="shopBrand"></small>
+ <h2 id="shopTitle">Замена щёток</h2>
+ <p id="shopState"></p><div id="kits"></div>
+ <p>Установка и обслуживание привода входят в цену. Работа занимает 10 секунд.</p>
+ <button id="shopClose">Назад <kbd>Esc</kbd></button>
+</dialog>
 <dialog id="mediaPanel" aria-labelledby="mediaTitle">
  <div class="mediaHead"><h2 id="mediaTitle">Моя музыка</h2><button id="closeMedia">Закрыть <kbd>Esc</kbd></button></div>
  <div id="musicPage">
@@ -108,11 +121,11 @@
  <div class="touchQuick">
   <button data-touch="KeyE" aria-label="Дворники — авто или выключить">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7Q12 1 22 7L18 17Q12 14 6 17Z M12 20L17 9 M15 8L19 10"/></svg>
-   <span>AUTO</span>
+   <span>АВТО</span>
   </button>
   <button data-touch="KeyF" aria-label="Переключить ближний и дальний свет">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5Q8 12 11 19C26 19 26 5 11 5Z"/><path class="rays" d="M2 7H7 M2 12H6 M2 17H7"/></svg>
-   <span>AUTO</span>
+   <span>АВТО</span>
   </button>
  </div>
  <div id="touchTools" hidden>
@@ -217,6 +230,7 @@
    </svg>
    <h2 id="driverName" dir="auto"></h2><div id="driverCountry"></div>
   </div>
+  <dl id="garageStats" class="driverStats"></dl>
   <dl class="driverStats">
    <div><dt>Личный рекорд</dt><dd id="driverBest"></dd></div>
    <div><dt>Общий пробег</dt><dd id="driverMileage"></dd></div>
@@ -237,7 +251,7 @@
 <script src="src/world/road.js?v=e6d8ed1e8593"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/signs.js?v=cb847ee56f37"></script>
-<script src="src/world/station.js?v=3345872c20a4"></script>
+<script src="src/world/station.js?v=31afc00c3e83"></script>
 <script src="src/world/snowpack.js?v=ebadc3a8b20f"></script>
 <script src="src/world/wind.js?v=6e1993d9b60d"></script>
 <script src="src/world/trees.js?v=ceb9cb745877"></script>
@@ -261,16 +275,16 @@
 <script src="assets/audio/details.js?v=240d97612436"></script>
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
 <script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
-<script src="src/audio/foley.js?v=46f0d2dd8591"></script>
+<script src="src/audio/foley.js?v=1f04b4683e34"></script>
 <script src="src/audio/transmission.js?v=2256c7bc4898"></script>
 <script src="src/audio/motor.js?v=6aaa5b7c6b9f"></script>
 <script src="src/audio/surroundings.js?v=9037b3bfc75e"></script>
 <script src="src/audio/tyres.js?v=a0f521bcd7af"></script>
 <script src="src/audio/engine.js?v=f712f1c3b40d"></script>
-<script src="src/physics/vehicle.js?v=b19eec74e479"></script>
-<script src="src/cockpit/wipers.js?v=b8104fd18092"></script>
-<script src="src/world/weather.js?v=e3469e7445b7"></script>
-<script src="src/world/windscreen-snow.js?v=eb0acdecb29e"></script>
+<script src="src/physics/vehicle.js?v=5b207c64e1eb"></script>
+<script src="src/cockpit/wipers.js?v=89b8793c6079"></script>
+<script src="src/world/weather.js?v=a5880f7da24a"></script>
+<script src="src/world/windscreen-snow.js?v=c71a6e70d67e"></script>
 <script src="src/render/postprocess.js?v=853369ede34f"></script>
 <script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
 <script src="src/render/glass.js?v=c0aca77b8cfa"></script>
@@ -286,19 +300,22 @@
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=3c60af8a60f2"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
-<script src="src/game/fuel.js?v=40f2e10496d2"></script>
-<script src="src/ui/preferences.js?v=60ea8ccfce44"></script>
+<script src="src/game/fuel.js?v=f72c37652997"></script>
+<script src="src/ui/preferences.js?v=b35fa9aed16a"></script>
 <script src="src/audio/interface.js?v=bb9a56b21e55"></script>
-<script src="src/ui/hud.js?v=552bc3b4d219"></script>
-<script src="src/game/competition.js?v=0c721f02824e"></script>
+<script src="src/ui/hud.js?v=b9cd1c032e32"></script>
+<script src="src/game/economy.js?v=1c1d9cb21857"></script>
+<script src="src/game/blade-wear.js?v=8a5e279b6ab3"></script>
+<script src="src/ui/workshop.js?v=77895e030c68"></script>
+<script src="src/game/competition.js?v=76b87ee713d9"></script>
 <script src="assets/audio/navigator.js?v=2410609a8db3"></script>
 <script src="src/ui/pace-notes.js?v=88f92615c609"></script>
 <script src="src/ui/world-scores.js?v=2fd46c340366"></script>
 <script src="src/ui/players.js?v=53a413601078"></script>
-<script src="src/ui/standings.js?v=ff8740d54b0e"></script>
-<script src="src/game/session.js?v=718fef908c31"></script>
-<script src="src/ui/controls.js?v=08088d8b9973"></script>
-<script src="src/ui/settings.js?v=cdefa00e9157"></script>
+<script src="src/ui/standings.js?v=9fd9191eeceb"></script>
+<script src="src/game/session.js?v=9d451c34bd04"></script>
+<script src="src/ui/controls.js?v=1a9495648258"></script>
+<script src="src/ui/settings.js?v=88cf4c7dc639"></script>
 <script src="src/ui/actions.js?v=37ca08510d7d"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -307,9 +324,9 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=92b808cf5e13"></script>
-<script src="src/game/input.js?v=6c6fb053373f"></script>
-<script src="src/game/gamepad.js?v=38e726c4beca"></script>
-<script src="src/game/touch.js?v=2d9ced87c5b7"></script>
-<script src="src/game/loop.js?v=d52f9c3342e5"></script>
+<script src="src/game/input.js?v=a6c87547eaa8"></script>
+<script src="src/game/gamepad.js?v=f65443dc7445"></script>
+<script src="src/game/touch.js?v=9306d7468031"></script>
+<script src="src/game/loop.js?v=b1d300e30b0d"></script>
 </body>
 </html>
