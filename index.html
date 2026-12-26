@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="c9fd7abf01e9176d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="e629bd7719fdcc85"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
 <link rel="stylesheet" href="styles/players.css?v=6f67b48c487f">
 <link rel="stylesheet" href="styles/touch.css?v=c9d72fe81e38">
-<link rel="stylesheet" href="styles/media.css?v=3a72e70a85ba">
+<link rel="stylesheet" href="styles/media.css?v=6413ac65a475">
 <link rel="stylesheet" href="styles/menus.css?v=46801ce157dc">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
@@ -203,6 +203,7 @@
   <div class="buttons">
    <button id="editMovie" disabled aria-expanded="false">Обрезать</button>
    <label id="trackChoice"><input type="checkbox" id="includeMusic" checked> Музыка</label>
+   <button id="shareMovie" disabled>Отправить</button>
    <button id="exportMovie" class="primary" disabled>Скачать MP4</button>
   </div>
   <div class="recordOptions"><span id="recordFormat"></span><button id="recordSettings">Настройки записи →</button></div>
@@ -335,6 +336,14 @@
 <label>Покачивание камеры<input id="motion" type="range" min="0" max="100" step="5" aria-describedby="motionHint"><output id="motionOut" for="motion"></output></label>
 <p id="motionHint"></p>
 </article><article id="captureTab" hidden><div id="captureSettings">
+ <label>Формат кадра<select id="movieFrame"><option value="wide">Горизонтальный · 16:9</option><option value="vertical">Вертикальный · 9:16</option></select></label>
+ <p>Выбери до записи. Вертикальный кадр сохраняет центр дороги и приборы.</p>
+ <label>Логотип Sub Zero<input id="movieLogo" type="checkbox" checked></label>
+ <p>Маленький знак в верхнем левом углу видео.</p>
+ <label>Лучшие моменты<input id="movieHighlights" type="checkbox" checked></label>
+ <p>Во время записи сохраняем по одному лучшему заносу, прыжку и вылету. Открой «Записи» после заезда.</p>
+ <label>Кинематографический режим<input id="movieClean" type="checkbox"></label>
+ <p>Скрывает подсказки в поездке. H возвращает их. В видео интерфейса нет всегда.</p>
  <label>Автозапись<select id="movieLength" aria-describedby="lengthHint"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
  <p id="lengthHint">Выбери, сколько секунд заезда можно сохранить после интересного момента.</p>
  <label>Частота кадров<select id="movieRate" aria-describedby="rateHint"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
@@ -522,7 +531,7 @@
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=700e29928ded"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=bf0264b13ed3"></script>
+<script src="src/ui/hud.js?v=7bd00fb5e43d"></script>
 <script src="src/game/economy.js?v=9a52ae1d1a77"></script>
 <script src="src/ui/home.js?v=85c61dc6e942"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
@@ -539,12 +548,13 @@
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=fe4227496c6f"></script>
 <script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=6c19d1f5c6fd"></script>
+<script src="src/ui/changelog.js?v=d904b6eb99c4"></script>
 <script src="src/ui/updates.js?v=8f82a285bd39"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
-<script src="src/game/recorder.js?v=b6169ed73fd7"></script>
+<script src="src/game/highlights.js?v=04ab007859f0"></script>
+<script src="src/game/recorder.js?v=74a07c4037a9"></script>
 <script src="src/ui/media.js?v=7943c90de2ec"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
