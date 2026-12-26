@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="9dce944099a332eb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="c417febfd142bb4c"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
 <link rel="stylesheet" href="styles/players.css?v=6f67b48c487f">
-<link rel="stylesheet" href="styles/touch.css?v=c696fe9463b2">
+<link rel="stylesheet" href="styles/touch.css?v=c9d72fe81e38">
 <link rel="stylesheet" href="styles/media.css?v=3a72e70a85ba">
 <link rel="stylesheet" href="styles/menus.css?v=46801ce157dc">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
@@ -93,6 +93,7 @@
   <button id="acceptUpdates" class="primary">Понятно</button>
  </div>
 </dialog>
+<output id="gearReadout" hidden></output>
 <div id="distanceHUD"><b></b><small></small></div>
 <dialog id="dayBoard" class="panel" aria-labelledby="dayTitle">
  <div class="panelHead"><h2 id="dayTitle">Дорога дня</h2><button class="panelClose" id="dayClose" aria-label="Закрыть">×</button></div>
@@ -239,6 +240,11 @@
   <button data-touch="KeyH">Интерфейс</button><button data-touch="help">Помощь</button>
  </div>
  <button data-touch="turn" aria-label="Руль"><span>‹</span><i></i><span>›</span></button>
+ <div id="shiftKeys" hidden>
+  <button data-touch="KeyQ" aria-label="Передача ниже">−</button>
+  <button data-touch="KeyC" aria-label="Сцепление">C</button>
+  <button data-touch="KeyX" aria-label="Передача выше">+</button>
+ </div>
  <div class="touchPedals">
   <button data-touch="Space">Ручник</button>
   <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
@@ -469,7 +475,7 @@
 <script src="assets/textures/driver-skin.js?v=6f6ef61cbe04"></script>
 <script src="assets/models/driver-hand.js?v=6becc09bcc02"></script>
 <script src="src/cockpit/driver-hand.js?v=7ba3b0afccdc"></script>
-<script src="src/cockpit/hands.js?v=7d4f26fe11b1"></script>
+<script src="src/cockpit/hands.js?v=3232a6a75b0b"></script>
 <script src="src/cockpit/cluster.js?v=c835698e77f7"></script>
 <script src="src/cockpit/steering.js?v=00e447290ba9"></script>
 <script src="src/cockpit/dashboard.js?v=64ec58750c70"></script>
@@ -494,7 +500,7 @@
 <script src="src/audio/tyres.js?v=e6e676cc0fe8"></script>
 <script src="src/audio/engine.js?v=407345c66b84"></script>
 <script src="src/physics/turbo.js?v=3a190c2c3395"></script>
-<script src="src/physics/vehicle.js?v=5cf4f28ce989"></script>
+<script src="src/physics/vehicle.js?v=78838b01f58e"></script>
 <script src="src/cockpit/wipers.js?v=1e2e6383153b"></script>
 <script src="src/world/weather.js?v=cf5be0055bbe"></script>
 <script src="src/world/windscreen-snow.js?v=153b985e139e"></script>
@@ -503,7 +509,7 @@
 <script src="src/render/glass.js?v=364323d78d7c"></script>
 <script src="src/render/cabin-lighting.js?v=6f3cac52fd0f"></script>
 <script src="src/ui/graphics.js?v=62bf2ea2d406"></script>
-<script src="src/camera/view.js?v=0b9acade65de"></script>
+<script src="src/camera/view.js?v=d47eeba7e412"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
 <script src="src/exterior/tail.js?v=4c296387d169"></script>
@@ -514,9 +520,9 @@
 <script src="src/game/impact.js?v=159ce40dda70"></script>
 <script src="src/game/state.js?v=0a79713572c2"></script>
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
-<script src="src/ui/preferences.js?v=acd4b93b48e8"></script>
+<script src="src/ui/preferences.js?v=bddac5bc4600"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=a9ce032f2536"></script>
+<script src="src/ui/hud.js?v=bf0264b13ed3"></script>
 <script src="src/game/economy.js?v=8ff45bff3b62"></script>
 <script src="src/ui/home.js?v=85c61dc6e942"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
@@ -530,10 +536,10 @@
 <script src="src/ui/standings.js?v=0323faf98503"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/game/session.js?v=0b49e18b34c4"></script>
-<script src="src/ui/controls.js?v=99253c8c88e6"></script>
-<script src="src/ui/settings.js?v=e14eb27c6d4d"></script>
+<script src="src/ui/controls.js?v=ccac6fa0332f"></script>
+<script src="src/ui/settings.js?v=5ccef7b46b33"></script>
 <script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=6f3cce78ddc2"></script>
+<script src="src/ui/changelog.js?v=9abc4c11387d"></script>
 <script src="src/ui/updates.js?v=8f82a285bd39"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -543,13 +549,13 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=8001691ce428"></script>
 <script src="src/audio/music.js?v=15ee5772783d"></script>
-<script src="src/game/input.js?v=673c74ae0ab7"></script>
-<script src="src/game/gamepad.js?v=1be39960a945"></script>
+<script src="src/game/input.js?v=0e214d2cb04c"></script>
+<script src="src/game/gamepad.js?v=f15707a995c3"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
-<script src="src/game/wheel.js?v=df27cd1373ed"></script>
-<script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
+<script src="src/game/wheel.js?v=52ee48755b76"></script>
+<script src="src/ui/wheel.js?v=6a1b77ac651d"></script>
 <script src="src/game/touch.js?v=166f2967243d"></script>
-<script src="src/vr/controls.js?v=77aa617c9045"></script>
+<script src="src/vr/controls.js?v=2753117ee220"></script>
 <script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
 <script src="src/vr/stereo.js?v=f6a0f32fcbe3"></script>
 <script src="src/vr/session.js?v=b8f50540098f"></script>
