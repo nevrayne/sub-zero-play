@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="9da27853f9b11f5d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="22407f44a93f73db"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
 <link rel="stylesheet" href="styles/home.css?v=6538f6951b56">
 <link rel="stylesheet" href="styles/motion.css?v=b9993015dabb">
+<link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -52,6 +53,9 @@
   <svg class="startFlag" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25V5c7-4 13 4 20 0v13c-7 4-13-4-20 0"/><path fill="currentColor" stroke="none" d="M4 5q2.5-1.5 5-1v4.3q-2.5-.5-5 1zm10 0q2.5.8 5 1v4.3q-2.5-.2-5-1zM9 8.3l5 1v4.4l-5-1zm10 2q2.5.5 5-1v4.4q-2.5 1.5-5 1zM4 13.7q2.5-1.5 5-1V17q-2.5-.5-5 1zm10 0 5 1V19l-5-1z"/></svg>
   <kbd id="gas">W</kbd><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
  </button>
+ <button id="enterVR" hidden aria-label="Начать заезд в VR" title="Сядь прямо и смотри вперёд. Home — центр, P — пауза, End — выход">
+  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 6Q3 3 6 3H26Q29 3 29 6L30 17Q30 20 27 20H21L18 16Q16 13 14 16L11 20H5Q2 20 2 17Z"/><circle cx="9.5" cy="11" r="3"/><circle cx="22.5" cy="11" r="3"/></svg>VR
+ </button>
  <button id="showLeaders" aria-haspopup="dialog">
   <span class="rankTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</span>
   <span class="records"><span><small>Личный рекорд</small><span id="personalBest"></span></span><span><small>Место в мире</small><span id="menuRank">—</span></span></span>
@@ -62,6 +66,7 @@
 <section id="dialog" hidden>
 <small class="tag" id="caption"></small><h2 id="reason"></h2>
 <div id="result"></div><div id="action"></div>
+<button id="resumeVR" hidden>Продолжить в VR</button>
 <div id="resultMovie" hidden>
  <button id="reviewRide">▶ Посмотреть запись <span id="clipLength"></span></button>
  <button id="saveRide">↓ Скачать MP4 <span id="clipSize"></span></button>
@@ -340,7 +345,7 @@
 <script src="src/world/alignment.js?v=f4009bf33fa4"></script>
 <script src="src/world/forest.js?v=6f75cc4c6f70"></script>
 <script src="src/world/headlights.js?v=4f313e1f3e3b"></script>
-<script src="src/world/road.js?v=379c5cb39329"></script>
+<script src="src/world/road.js?v=8acb1542b1b0"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/signs.js?v=29b6d8622827"></script>
 <script src="src/world/station.js?v=55ab5e38f5d3"></script>
@@ -368,14 +373,14 @@
 <script src="src/exterior/paint.js?v=14fe0cea3f9d"></script>
 <script src="src/cockpit/bonnet.js?v=60c2fe3dbb4b"></script>
 <script src="src/world/glass-snow.js?v=73f37beb7aff"></script>
-<script src="src/cockpit/mirrors.js?v=f064d9ea5f38"></script>
+<script src="src/cockpit/mirrors.js?v=380ec8997d42"></script>
 <script src="src/cockpit/interior.js?v=9db7da6c85fa"></script>
 <script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
 <script src="assets/audio/foley.js?v=bb2f1d6945ca"></script>
 <script src="assets/audio/details.js?v=240d97612436"></script>
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
-<script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
+<script src="src/audio/acoustics.js?v=b8b96f818e1f"></script>
 <script src="src/audio/foley.js?v=29fc39db1220"></script>
 <script src="src/audio/transmission.js?v=2256c7bc4898"></script>
 <script src="src/audio/motor.js?v=26c43b859536"></script>
@@ -390,7 +395,7 @@
 <script src="src/render/postprocess.js?v=7b7ea0e396ad"></script>
 <script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
 <script src="src/render/glass.js?v=364323d78d7c"></script>
-<script src="src/render/cabin-lighting.js?v=e49934be325f"></script>
+<script src="src/render/cabin-lighting.js?v=6f3cac52fd0f"></script>
 <script src="src/ui/graphics.js?v=62bf2ea2d406"></script>
 <script src="src/camera/view.js?v=cbdcf413f877"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
@@ -401,7 +406,7 @@
 <script src="src/exterior/evo.js?v=68cf29ee4844"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=159ce40dda70"></script>
-<script src="src/game/state.js?v=ca1f5fdb3563"></script>
+<script src="src/game/state.js?v=0a79713572c2"></script>
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=acd4b93b48e8"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
@@ -420,8 +425,8 @@
 <script src="src/game/session.js?v=a9c8fe6840f0"></script>
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=778ac62c8c6e"></script>
-<script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=4af33fccfe9f"></script>
+<script src="src/ui/screen.js?v=b6a75e86a798"></script>
+<script src="src/ui/changelog.js?v=c213934becfc"></script>
 <script src="src/ui/updates.js?v=3d4522ccfb4a"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -432,11 +437,15 @@
 <script src="src/audio/stereo.js?v=4919a2b43601"></script>
 <script src="src/audio/music.js?v=77d884b7de88"></script>
 <script src="src/game/input.js?v=b6ce63be8465"></script>
-<script src="src/game/gamepad.js?v=4b63f88e98b2"></script>
+<script src="src/game/gamepad.js?v=ff2953db54b8"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
-<script src="src/game/wheel.js?v=b64cbbcbbf91"></script>
+<script src="src/game/wheel.js?v=df27cd1373ed"></script>
 <script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
 <script src="src/game/touch.js?v=4a0e214d089e"></script>
-<script src="src/game/loop.js?v=c268c82647c9"></script>
+<script src="src/vr/controls.js?v=77aa617c9045"></script>
+<script src="src/vr/cabin.js?v=cd40f77564b3"></script>
+<script src="src/vr/stereo.js?v=62332fb70e14"></script>
+<script src="src/vr/session.js?v=1bf910607da6"></script>
+<script src="src/game/loop.js?v=069fa21d2aa6"></script>
 </body>
 </html>
