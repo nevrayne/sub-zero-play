@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="7004426e27d8a173"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="9dce944099a332eb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles/standings.css?v=cf814c24dff5">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
 <link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
-<link rel="stylesheet" href="styles/home.css?v=6538f6951b56">
+<link rel="stylesheet" href="styles/home.css?v=757ddd2d78ac">
 <link rel="stylesheet" href="styles/panels.css?v=9d56a0f3fc17">
 <link rel="stylesheet" href="styles/motion.css?v=64a6df8e8626">
 <link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
@@ -49,7 +49,8 @@
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
 <div class="launch">
- <div class="courseName">Заезд на дальность</div>
+ <div class="courseName"><select id="rideMode" aria-label="Режим поездки" aria-describedby="routeNote"><option value="endurance">Рейтинговый заезд</option><option value="free">Свободная езда</option><option value="daily">Дорога дня</option></select></div>
+ <div class="routeInfo"><span id="routeNote"></span></div>
  <button class="primary" data-act="go">В путь
   <svg class="startFlag" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25V5c7-4 13 4 20 0v13c-7 4-13-4-20 0"/><path fill="currentColor" stroke="none" d="M4 5q2.5-1.5 5-1v4.3q-2.5-.5-5 1zm10 0q2.5.8 5 1v4.3q-2.5-.2-5-1zM9 8.3l5 1v4.4l-5-1zm10 2q2.5.5 5-1v4.4q-2.5 1.5-5 1zM4 13.7q2.5-1.5 5-1V17q-2.5-.5-5 1zm10 0 5 1V19l-5-1z"/></svg>
   <kbd id="gas">W</kbd><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
@@ -57,9 +58,10 @@
  <button id="enterVR" hidden aria-label="Начать заезд в VR" title="Сядь прямо и смотри вперёд. Home — центр, P — пауза, End — выход">
   <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 6Q3 3 6 3H26Q29 3 29 6L30 17Q30 20 27 20H21L18 16Q16 13 14 16L11 20H5Q2 20 2 17Z"/><circle cx="9.5" cy="11" r="3"/><circle cx="22.5" cy="11" r="3"/></svg>VR
  </button>
+ <button id="newRoad" hidden>Новая дорога</button>
  <button id="showLeaders" aria-haspopup="dialog">
   <span class="rankTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</span>
-  <span class="records"><span><small>Личный рекорд</small><span id="personalBest"></span></span><span><small>Место в мире</small><span id="menuRank">—</span></span></span>
+  <span class="dayRecord"><small>Лучшее время</small> <span id="dailyBest"></span></span><span class="records"><span><small>Личный рекорд</small><span id="personalBest"></span></span><span><small>Место в мире</small><span id="menuRank">—</span></span></span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
  </button>
 </div>
@@ -92,6 +94,10 @@
  </div>
 </dialog>
 <div id="distanceHUD"><b></b><small></small></div>
+<dialog id="dayBoard" class="panel" aria-labelledby="dayTitle">
+ <div class="panelHead"><h2 id="dayTitle">Дорога дня</h2><button class="panelClose" id="dayClose" aria-label="Закрыть">×</button></div>
+ <p id="dayStatus" role="status"></p><ol id="dayList"></ol><button id="dayProfile">Мой профиль</button>
+</dialog>
 <dialog id="endTrip"><h2>Завершить заезд?</h2><p>Дистанция пойдёт в зачёт. Машина сохранит остаток топлива, баланс и состояние щёток.</p><div class="buttons"><button data-act="cancelEnd">Отмена</button><button class="primary" data-act="finish">Завершить</button></div></dialog>
 <button id="serviceButton" hidden></button>
 <dialog id="workshop" aria-labelledby="shopTitle">
@@ -510,23 +516,24 @@
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=acd4b93b48e8"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=7fc4fb454adf"></script>
-<script src="src/game/economy.js?v=0a2112780aaa"></script>
-<script src="src/ui/home.js?v=92da14ccd85c"></script>
+<script src="src/ui/hud.js?v=a9ce032f2536"></script>
+<script src="src/game/economy.js?v=8ff45bff3b62"></script>
+<script src="src/ui/home.js?v=85c61dc6e942"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
 <script src="src/ui/workshop.js?v=74e82dc4bdbd"></script>
-<script src="src/game/competition.js?v=d74fa9f4dba1"></script>
+<script src="src/game/routes.js?v=6793636189f1"></script>
+<script src="src/game/competition.js?v=1a750af59efd"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=55aac7026c6c"></script>
-<script src="src/ui/world-scores.js?v=a4d9d46590b8"></script>
+<script src="src/ui/world-scores.js?v=d5de64e2da8d"></script>
 <script src="src/ui/players.js?v=ef40b3a5f35d"></script>
 <script src="src/ui/standings.js?v=0323faf98503"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
-<script src="src/game/session.js?v=8d7279779d9f"></script>
+<script src="src/game/session.js?v=0b49e18b34c4"></script>
 <script src="src/ui/controls.js?v=99253c8c88e6"></script>
 <script src="src/ui/settings.js?v=e14eb27c6d4d"></script>
 <script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=2493ad18c4b5"></script>
+<script src="src/ui/changelog.js?v=6f3cce78ddc2"></script>
 <script src="src/ui/updates.js?v=8f82a285bd39"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -546,6 +553,6 @@
 <script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
 <script src="src/vr/stereo.js?v=f6a0f32fcbe3"></script>
 <script src="src/vr/session.js?v=b8f50540098f"></script>
-<script src="src/game/loop.js?v=069fa21d2aa6"></script>
+<script src="src/game/loop.js?v=9acbe36bf964"></script>
 </body>
 </html>
