@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="ru" data-build="d6c8463d27e5cbdf"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="a45d6d7f832b2297"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
 <link rel="license" href="credits.txt">
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
-<link rel="stylesheet" href="styles/ui.css?v=70c5e8f3a867">
+<link rel="stylesheet" href="styles/ui.css?v=f7113ce59b02">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
 <link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
 <link rel="stylesheet" href="styles/touch.css?v=c696fe9463b2">
-<link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
-<link rel="stylesheet" href="styles/menus.css?v=7d474612ac74">
+<link rel="stylesheet" href="styles/media.css?v=3a72e70a85ba">
+<link rel="stylesheet" href="styles/menus.css?v=e482374507c3">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
 <link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
 <link rel="stylesheet" href="styles/home.css?v=6538f6951b56">
+<link rel="stylesheet" href="styles/panels.css?v=9d56a0f3fc17">
 <link rel="stylesheet" href="styles/motion.css?v=b9993015dabb">
 <link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
 <body data-mode="ready">
@@ -112,43 +113,77 @@
  </div>
  <div id="jobPanel" hidden><strong id="jobLabel"></strong><progress id="jobBar" max="1" aria-label="Выполнение заказа"></progress><button id="stopJob">Остановить</button></div>
 </dialog>
-<dialog id="mediaPanel" aria-labelledby="mediaTitle">
- <div class="mediaHead"><h2 id="mediaTitle">Моя музыка</h2><button id="closeMedia">Закрыть <kbd>Esc</kbd></button></div>
- <div id="musicPage">
-  <div id="nowPlaying">
-   <div class="deckTop"><small id="discNumber">USB</small><span id="vu" aria-hidden="true"></span></div>
-   <strong id="trackName">Плейлист пуст</strong>
-   <input type="range" id="trackSeek" aria-label="Позиция" min="0" max="1000" value="0">
-   <div class="transport">
-    <button id="prevTrack" aria-label="Предыдущий трек">❮❮</button>
-    <button id="playTrack" class="primary">Играть</button>
-    <button id="nextTrack" aria-label="Следующий трек">❯❯</button>
-    <span id="trackTime">0:00 / 0:00</span>
+<dialog id="mediaPanel" class="panel" aria-labelledby="mediaTitle">
+ <div class="panelHead"><h2 id="mediaTitle">Музыка</h2><button id="closeMedia" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="musicPage" class="empty">
+  <div class="deck">
+   <div class="vinyl" aria-hidden="true"></div>
+   <div id="nowPlaying">
+    <div class="deckTop"><small id="discNumber"></small><span id="vu" aria-hidden="true"></span></div>
+    <strong id="trackName" aria-live="polite"></strong>
+    <input type="range" id="trackSeek" aria-label="Позиция" min="0" max="1000" value="0">
+    <div class="transport">
+     <button id="prevTrack" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 8 12l10 7z"/></svg></button>
+     <button id="playTrack" class="primary">Играть</button>
+     <button id="nextTrack" aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button>
+     <span id="trackTime">0:00 / 0:00</span>
+    </div>
+   </div>
+   <div class="playlistHead">
+    <h3>Плейлист</h3>
+    <p>Выбери аудиофайлы<span class="mediaKey"> или перетащи их сюда</span>. Музыка останется в этом браузере.</p>
+    <button id="addMusic" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Добавить треки</button>
    </div>
   </div>
-  <label>Музыка<input type="range" id="musicLevel" min="0" max="100"><output id="musicValue"></output></label>
+  <input id="musicFiles" type="file" accept="audio/*,.mp3,.flac,.ogg,.wav,.m4a,.opus,.aac" multiple hidden>
+  <div id="queue" role="group" aria-label="Треки"></div>
+  <p id="musicStatus" role="status"></p>
   <div class="playOptions">
    <button id="shuffle" aria-pressed="false">Вразброс</button>
    <button id="repeatSong" aria-pressed="false">Повтор трека</button>
-   <button id="eqToggle" aria-expanded="false" aria-controls="equalizer">Акустика</button>
+   <label>Громкость<input type="range" id="musicLevel" min="0" max="100"><output id="musicValue"></output></label>
+   <button id="eqToggle" aria-expanded="false" aria-controls="equalizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8m0 4v6M4 11h4v4H4zM12 3v3m0 4v11m-2-15h4v4h-4zM18 3v11m0 4v3m-2-7h4v4h-4z"/></svg>Эквалайзер</button>
   </div>
   <div id="equalizer" hidden>
    <div class="playOptions"><select id="eqPreset" aria-label="Пресет эквалайзера"></select><button id="eqBypass" aria-pressed="false">Без обработки</button></div>
    <div id="eqBars"></div>
   </div>
   <p id="musicKeys"></p>
-  <div id="queue"></div>
-  <input id="musicFiles" type="file" accept="audio/*,.mp3,.flac,.ogg,.wav,.m4a,.opus,.aac" multiple hidden>
-  <div class="buttons"><button id="addMusic">＋ Добавить треки</button></div>
-  <p id="musicStatus" role="status">Выбери или перетащи файлы. Музыка хранится в этом браузере.</p>
  </div>
- <div id="videoPage" hidden>
+ <div id="videoPage" class="empty" hidden>
   <div class="clipTop">
-   <select id="clipList" aria-label="Выбрать запись" hidden></select>
-   <button id="recordRide"></button>
+   <svg class="film" viewBox="0 0 300 210" aria-hidden="true">
+    <defs>
+     <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#213c5c"/><stop offset=".54" stop-color="#f8a17b"/><stop offset="1" stop-color="#182e45"/></linearGradient>
+     <path id="spruce" d="M0 0l-3 10h1l-4 9h2l-5 10 8-2v4h2v-4l8 2-5-10h2l-4-9h1z"/>
+     <g id="grove"><use href="#spruce" transform="translate(0 10) scale(.7)"/><use href="#spruce" x="9"/><use href="#spruce" transform="translate(17 8) scale(.8)"/><use href="#spruce" transform="translate(24 15) scale(.6)"/></g>
+    </defs>
+    <path fill="url(#dusk)" d="M0 0h300v210H0z"/>
+    <circle cx="185" cy="90" r="23" fill="#ffdfac"/>
+    <path fill="#9396a8" d="M0 87l43-23 27 9 23-22 20 9 14-7 41 36 7-5 22 9 46-40 57 9v82H0"/>
+    <path fill="#364b67" d="M0 54l30 11 11-2 53 24 11-4 75 29 60-26 60-46v98H0"/>
+    <path fill="#14293d" d="M0 84l80 20 46 8 174-24v72H0"/>
+    <path fill="#71869f" d="M0 129l170-15 130 11v85H0"/>
+    <g fill="#0b1c2f">
+     <use href="#grove" transform="translate(108 96) scale(.72)"/><use href="#grove" transform="translate(76 85) scale(1.2)"/>
+     <use href="#grove" transform="translate(18 52) scale(2.4)"/><use href="#grove" transform="translate(-28 0) scale(4.5)"/>
+     <use href="#grove" transform="translate(208 97) scale(.7)"/><use href="#grove" transform="translate(226 83) scale(1.34)"/>
+     <use href="#grove" transform="translate(298 27) scale(-3.2 3.2)"/>
+    </g>
+    <path fill="#b4c5d6" d="M0 139l145-19-145 60m300-52-136-12 136 37"/>
+    <path fill="#1e334a" d="M162 115c-80 17 89 9 138 89v6H6c182-90 26-75 156-95"/>
+    <path d="M162 115c-106 18 42 17-28 95" stroke="#fdd6b6" stroke-dasharray="4 5 7 6 8 7 10 9 22 14 28" stroke-width="2.5"/>
+    <path d="M15 37V15h22m226 0h22v22M15 173v22h22m226 0h22v-22" stroke="#fff" stroke-width="2"/>
+    <circle cx="35" cy="34" r="6" fill="#ff6943"/>
+   </svg>
+   <div class="clipIntro">
+    <h3>Видео заезда</h3>
+    <p id="movieStatus" role="status"></p>
+    <select id="clipList" aria-label="Выбрать запись" hidden></select>
+    <button id="recordRide" class="primary"></button>
+   </div>
   </div>
   <video id="moviePlayer" controls playsinline preload="metadata" hidden></video>
-  <p id="movieStatus" role="status"></p>
   <div id="cutPanel" hidden>
    <label>Начало <input id="cutStart" type="range" min="0" max="0" value="0"><output id="startLabel"></output></label>
    <label>Конец <input id="cutEnd" type="range" min="0" max="0" value="0"><output id="endLabel"></output></label>
@@ -160,6 +195,7 @@
    <label id="trackChoice"><input type="checkbox" id="includeMusic" checked> Музыка</label>
    <button id="exportMovie" class="primary" disabled>Скачать MP4</button>
   </div>
+  <div class="recordOptions"><span id="recordFormat"></span><button id="recordSettings">Настройки записи →</button></div>
   <p id="movieHelp"></p>
  </div>
 </dialog>
@@ -230,10 +266,33 @@
   </div>
  </div>
 </dialog>
-<dialog id="help"><small class="tag">Sub Zero</small><h2>Управление</h2><p id="guide">Нажми на клавишу в списке, чтобы заменить её.</p><div id="bindings"></div>
-<div class="buttons"><button id="padGuide">Xbox</button><button data-act="defaults">По умолчанию</button><button class="primary" data-act="back">Назад <kbd>Esc</kbd></button></div></dialog>
-<dialog id="graphics"><small class="tag">Sub Zero</small><h2>Настройки</h2>
-<nav aria-label="Разделы настроек"><button data-tab="generalTab">Основные</button><button data-tab="controlTab">Управление</button><button data-tab="video">Графика</button><button data-tab="cameraTab">Камера</button><button data-tab="audioTab">Звук</button><button data-tab="voiceTab">Штурман</button><button data-tab="interfaceTab">Интерфейс</button><button data-tab="captureTab">Запись</button></nav>
+<dialog id="help" class="panel" aria-labelledby="helpTitle">
+<div class="panelHead"><h2 id="helpTitle">Управление</h2>
+ <div class="devices" role="group" aria-label="Устройство"><button id="keyboardGuide">Клавиатура</button><button id="padGuide">Xbox</button></div>
+ <button data-act="back" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div>
+<nav aria-label="Действия">
+ <button data-group="drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 11q9-4 18 0M4 13q6 0 7 8m2 0q1-8 7-8M12 12v1"/></svg>Вождение</button>
+ <button data-group="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5Q2 6 2 12t11 7q3-7 0-14M17 7l5-1m-4 6h4m-5 5 5 1"/></svg>Свет и обзор</button>
+ <button data-group="fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12m-10 0V4h8v17M5 10h8m0 3h2q2 0 2 2v2a2 2 0 0 0 4 0V9l-4-4m1 1v3h3"/></svg>На АЗС</button>
+ <button data-group="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m11-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Музыка</button>
+ <button data-group="other"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v14H3zM16 10l5-3v10l-5-3"/></svg>Запись и меню</button>
+</nav>
+<div id="bindings" tabindex="0"></div>
+<div class="panelFoot"><p id="guide" aria-live="polite"></p><button data-act="defaults">Сбросить клавиши</button></div>
+</dialog>
+<dialog id="graphics" class="panel" aria-labelledby="settingsTitle">
+<div class="panelHead"><button id="allSettings" aria-label="Все разделы" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h2 id="settingsTitle">Настройки</h2><button id="done" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<nav aria-label="Разделы настроек">
+ <button data-tab="generalTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Основные</button>
+ <button data-tab="controlTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 11q9-4 18 0M4 13q6 0 7 8m2 0q1-8 7-8M12 12v1"/></svg>Управление</button>
+ <button data-tab="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM12 17v3m-4 0h8M5 13l4-4 4 4 3-3 3 3"/></svg>Графика</button>
+ <button data-tab="cameraTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Камера</button>
+ <button data-tab="audioTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></svg>Звук</button>
+ <button data-tab="voiceTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v3"/></svg>Штурман</button>
+ <button data-tab="interfaceTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18m-12 0v11"/></svg>Интерфейс</button>
+ <button data-tab="captureTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v14H3zM16 10l5-3v10l-5-3"/></svg>Запись</button>
+</nav>
 <article id="generalTab"></article>
 <article id="controlTab" hidden><button id="wheelSetup">Руль и педали →</button><button id="controlGuide">Управление и клавиши →</button></article>
 <article id="voiceTab" hidden></article>
@@ -270,7 +329,7 @@
  <p id="movieHint"></p>
 </div></article>
 <article id="audioTab" hidden></article><article id="interfaceTab" hidden></article>
-<div class="buttons"><button id="allSettings">Все разделы</button><button id="restore">Сбросить раздел</button><button class="primary" id="done">Готово <kbd>Esc</kbd></button></div>
+<div class="panelFoot"><p>Изменения применяются сразу</p><button id="restore">Сбросить раздел</button></div>
 </dialog>
 <dialog id="playerSetup" aria-label="Новый игрок">
 <button id="skipSetup">Назад</button>
@@ -423,25 +482,25 @@
 <script src="src/ui/standings.js?v=68c2d5d080bf"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/game/session.js?v=8d7279779d9f"></script>
-<script src="src/ui/controls.js?v=b9ab608e53b8"></script>
-<script src="src/ui/settings.js?v=778ac62c8c6e"></script>
+<script src="src/ui/controls.js?v=99253c8c88e6"></script>
+<script src="src/ui/settings.js?v=e14eb27c6d4d"></script>
 <script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=392cde48750a"></script>
+<script src="src/ui/changelog.js?v=3252c371194a"></script>
 <script src="src/ui/updates.js?v=3d4522ccfb4a"></script>
-<script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
+<script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
-<script src="src/game/recorder.js?v=0a76c1d8e485"></script>
-<script src="src/ui/media.js?v=0507b9bf9e53"></script>
+<script src="src/game/recorder.js?v=b6169ed73fd7"></script>
+<script src="src/ui/media.js?v=7943c90de2ec"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=8001691ce428"></script>
-<script src="src/audio/music.js?v=77d884b7de88"></script>
-<script src="src/game/input.js?v=b6ce63be8465"></script>
-<script src="src/game/gamepad.js?v=ff2953db54b8"></script>
+<script src="src/audio/music.js?v=15ee5772783d"></script>
+<script src="src/game/input.js?v=673c74ae0ab7"></script>
+<script src="src/game/gamepad.js?v=b9fb694a14e4"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
 <script src="src/game/wheel.js?v=df27cd1373ed"></script>
 <script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
-<script src="src/game/touch.js?v=4a0e214d089e"></script>
+<script src="src/game/touch.js?v=166f2967243d"></script>
 <script src="src/vr/controls.js?v=77aa617c9045"></script>
 <script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
 <script src="src/vr/stereo.js?v=f6a0f32fcbe3"></script>
