@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="3e66c5a924b8894e"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="61dcf9d1b9e1efa8"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="styles/standings.css?v=cf814c24dff5">
 <link rel="stylesheet" href="styles/garage.css?v=48068347ef68">
 <link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
-<link rel="stylesheet" href="styles/home.css?v=757ddd2d78ac">
+<link rel="stylesheet" href="styles/home.css?v=bd3c9887eaea">
 <link rel="stylesheet" href="styles/panels.css?v=119472c20b45">
 <link rel="stylesheet" href="styles/trip.css?v=33188498e275">
 <link rel="stylesheet" href="styles/motion.css?v=64a6df8e8626">
@@ -52,6 +52,7 @@
 </dialog>
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
+<button id="languageButton" lang="en" aria-label="English" title="English">EN</button>
 <button id="showUpdates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Обновления</button>
 <div id="updateAvailable" role="status" hidden>
  <span>Вышло обновление</span>
@@ -556,29 +557,32 @@
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=159ce40dda70"></script>
 <script src="src/game/state.js?v=0a79713572c2"></script>
-<script src="src/game/fuel.js?v=fb675e0e325c"></script>
+<script src="src/game/fuel.js?v=09f86a42ff5e"></script>
 <script src="src/ui/preferences.js?v=700e29928ded"></script>
+<script src="src/ui/en.js?v=9904d766aca3"></script>
+<script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=7bd00fb5e43d"></script>
+<script src="src/ui/hud.js?v=712a7498f743"></script>
 <script src="src/game/economy.js?v=9a52ae1d1a77"></script>
 <script src="src/ui/home.js?v=85c61dc6e942"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
-<script src="src/ui/workshop.js?v=74e82dc4bdbd"></script>
-<script src="src/game/routes.js?v=3f91e5b783c1"></script>
+<script src="src/ui/workshop.js?v=3aab4f55f9df"></script>
+<script src="src/game/routes.js?v=1ec113c946d7"></script>
 <script src="src/game/competition.js?v=da22e668813b"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=55aac7026c6c"></script>
 <script src="src/ui/world-scores.js?v=d5de64e2da8d"></script>
-<script src="src/ui/players.js?v=ef40b3a5f35d"></script>
-<script src="src/ui/standings.js?v=0323faf98503"></script>
+<script src="src/ui/players.js?v=ff01d3440a44"></script>
+<script src="src/ui/standings.js?v=e841083fa931"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/ui/trip.js?v=ad044de24d30"></script>
-<script src="src/game/session.js?v=70befee35b16"></script>
+<script src="src/game/session.js?v=130e5be04f99"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=fe4227496c6f"></script>
 <script src="src/ui/screen.js?v=d0371ce76762"></script>
-<script src="src/ui/changelog.js?v=19a3c104babc"></script>
-<script src="src/ui/updates.js?v=8f82a285bd39"></script>
+<script src="src/ui/changelog.js?v=8eba8368ed76"></script>
+<script src="src/ui/en-releases.js?v=d7fac477a0c9"></script>
+<script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -587,13 +591,13 @@
 <script src="src/ui/media.js?v=7943c90de2ec"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
-<script src="src/audio/music.js?v=832215bc2900"></script>
+<script src="src/audio/music.js?v=d8b501484ea9"></script>
 <script src="src/game/input.js?v=65a0b42c686c"></script>
 <script src="src/game/gamepad.js?v=5929b4b48594"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
 <script src="src/game/wheel.js?v=52ee48755b76"></script>
 <script src="src/ui/wheel.js?v=6a1b77ac651d"></script>
-<script src="src/game/touch.js?v=5a37eb769d59"></script>
+<script src="src/game/touch.js?v=408859fde2de"></script>
 <script src="src/ui/touch-layout.js?v=a0afb7de43d3"></script>
 <script src="src/vr/controls.js?v=2753117ee220"></script>
 <script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
