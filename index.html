@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="ru" data-build="59a6c69bd0424165"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="d7df36e0fd58f2c8"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
 <link rel="license" href="credits.txt">
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
-<link rel="stylesheet" href="styles/ui.css?v=ede2bd07e605">
+<link rel="stylesheet" href="styles/ui.css?v=70c5e8f3a867">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
 <link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
-<link rel="stylesheet" href="styles/touch.css?v=cdbe868080b2">
+<link rel="stylesheet" href="styles/touch.css?v=c696fe9463b2">
 <link rel="stylesheet" href="styles/media.css?v=0b3d2cfc139a">
-<link rel="stylesheet" href="styles/menus.css?v=3a5c513c3741">
+<link rel="stylesheet" href="styles/menus.css?v=7d474612ac74">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
 <link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
-<link rel="stylesheet" href="styles/motion.css?v=186cd3cf4859">
+<link rel="stylesheet" href="styles/home.css?v=2d80dd403a63">
+<link rel="stylesheet" href="styles/motion.css?v=b09f2dfbd0ae">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -38,14 +39,24 @@
  <button id="reloadGame" class="primary">Обновить страницу</button>
  <span id="afterDrive">Обнови страницу после заезда</span>
 </div>
+<div class="supplies">
+ <span title="Топливо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12m-10 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16M5 10h8m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-4-4m1 1v3a2 2 0 0 0 3 1"/></svg><span id="menuFuel"></span></span>
+ <span title="Баланс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V7a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-1M4 6l12-3v3m5 5h-4a2 2 0 0 0 0 4h4z"/></svg><span id="menuCash"></span></span>
+</div>
 <button id="showProfile" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span id="playerName">Мой профиль</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
-<div class="records"><div><small>Личный рекорд</small><span id="personalBest"></span></div><div><small>Место в мире</small><span id="menuRank">—</span></div></div>
 <div class="launch">
-<button class="primary" data-act="go">В путь <kbd id="gas">W</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-<button id="showLeaders" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</button>
-<button id="settingsButton" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки <kbd>F2</kbd></button>
+ <div class="courseName">Заезд на дальность</div>
+ <button class="primary" data-act="go">В путь
+  <svg class="startFlag" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25V5c7-4 13 4 20 0v13c-7 4-13-4-20 0"/><path fill="currentColor" stroke="none" d="M4 5q2.5-1.5 5-1v4.3q-2.5-.5-5 1zm10 0q2.5.8 5 1v4.3q-2.5-.2-5-1zM9 8.3l5 1v4.4l-5-1zm10 2q2.5.5 5-1v4.4q-2.5 1.5-5 1zM4 13.7q2.5-1.5 5-1V17q-2.5-.5-5 1zm10 0 5 1V19l-5-1z"/></svg>
+  <kbd id="gas">W</kbd><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
+ </button>
+ <button id="showLeaders" aria-haspopup="dialog">
+  <span class="rankTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</span>
+  <span class="records"><span><small>Личный рекорд</small><span id="personalBest"></span></span><span><small>Место в мире</small><span id="menuRank">—</span></span></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+ </button>
 </div>
 </section>
 <section id="dialog" hidden>
@@ -57,7 +68,7 @@
 </div>
 </section>
 <footer><button data-act="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Управление <kbd>F1</kbd></button>
-<button data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки</button>
+<button id="settingsButton" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки <kbd>F2</kbd></button>
 <button id="openMusic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0m12-2a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0"/></svg>Музыка <kbd class="mediaKey">F3</kbd></button>
 <button id="openVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
@@ -394,8 +405,9 @@
 <script src="src/game/fuel.js?v=fb675e0e325c"></script>
 <script src="src/ui/preferences.js?v=66d754df498a"></script>
 <script src="src/audio/interface.js?v=3fb40a00a07d"></script>
-<script src="src/ui/hud.js?v=3b9bf17c8ebb"></script>
+<script src="src/ui/hud.js?v=02f945d712d9"></script>
 <script src="src/game/economy.js?v=0a2112780aaa"></script>
+<script src="src/ui/home.js?v=b3cd7205c7bb"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
 <script src="src/ui/workshop.js?v=74e82dc4bdbd"></script>
 <script src="src/game/competition.js?v=c53a7ab1f67f"></script>
@@ -409,7 +421,7 @@
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=19df2efa24d3"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=a88604ad0fd1"></script>
+<script src="src/ui/changelog.js?v=de3d7f0cc2d3"></script>
 <script src="src/ui/updates.js?v=161a870c4cea"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>

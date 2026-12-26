@@ -1,0 +1,1 @@
+function showSupplies(){const{litres:e,cash:t}=economy.car;$("menuFuel").textContent=e.toFixed(1).replace(".",",")+" \u043B",$("menuFuel").classList.toggle("low",e<=fuel.reserve),$("menuCash").textContent=money(t)}window.addEventListener("storage",()=>{document.body.dataset.mode==="ready"&&showSupplies()});
