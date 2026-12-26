@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="a45d6d7f832b2297"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="7004426e27d8a173"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -8,18 +8,18 @@
 <link rel="stylesheet" href="styles/ui.css?v=f7113ce59b02">
 <link rel="stylesheet" href="styles/impact.css?v=2a163e22a253">
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
-<link rel="stylesheet" href="styles/players.css?v=3adb92e40b22">
+<link rel="stylesheet" href="styles/players.css?v=6f67b48c487f">
 <link rel="stylesheet" href="styles/touch.css?v=c696fe9463b2">
 <link rel="stylesheet" href="styles/media.css?v=3a72e70a85ba">
-<link rel="stylesheet" href="styles/menus.css?v=e482374507c3">
+<link rel="stylesheet" href="styles/menus.css?v=46801ce157dc">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
 <link rel="stylesheet" href="styles/competition.css?v=2d8cdd93cde8">
-<link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
+<link rel="stylesheet" href="styles/standings.css?v=cf814c24dff5">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
-<link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
+<link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
 <link rel="stylesheet" href="styles/home.css?v=6538f6951b56">
 <link rel="stylesheet" href="styles/panels.css?v=9d56a0f3fc17">
-<link rel="stylesheet" href="styles/motion.css?v=b9993015dabb">
+<link rel="stylesheet" href="styles/motion.css?v=64a6df8e8626">
 <link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -79,13 +79,16 @@
 <button id="openVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
-<dialog id="updates" aria-labelledby="updatesTitle">
- <small class="tag">Sub Zero</small>
- <h2 id="updatesTitle"></h2>
+<dialog id="updates" class="panel" aria-labelledby="updatesTitle">
+ <div class="panelHead"><h2 id="updatesTitle"></h2><button id="closeUpdates" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="releaseTools">
+  <div class="releaseSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="releaseSearch" aria-label="Поиск по обновлениям" placeholder="Поиск по обновлениям"></div>
+  <span id="releaseCount" role="status"></span>
+ </div>
  <div id="releaseList" tabindex="0" role="region" aria-labelledby="updatesTitle"></div>
- <div class="buttons">
+ <div class="panelFoot" id="releaseActions">
   <button id="allUpdates">Вся история</button>
-  <button id="closeUpdates" class="primary" autofocus>Понятно</button>
+  <button id="acceptUpdates" class="primary">Понятно</button>
  </div>
 </dialog>
 <div id="distanceHUD"><b></b><small></small></div>
@@ -331,34 +334,69 @@
 <article id="audioTab" hidden></article><article id="interfaceTab" hidden></article>
 <div class="panelFoot"><p>Изменения применяются сразу</p><button id="restore">Сбросить раздел</button></div>
 </dialog>
-<dialog id="playerSetup" aria-label="Новый игрок">
-<button id="skipSetup">Назад</button>
+<dialog id="playerSetup" class="panel" aria-labelledby="setupTitle">
+<div class="panelHead"><h2 id="setupTitle">Новый профиль</h2><button id="skipSetup" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <div id="chooseCountry" tabindex="-1">
-<small class="tag">Новый игрок · 1 / 2</small><h2>Выбери страну</h2>
+<small>Шаг 1 из 2</small><h3>Выбери страну</h3>
 <p>Флаг появится рядом с твоим именем в рейтинге.</p>
 <input id="countrySearch" type="search" aria-label="Поиск страны" placeholder="Название или код страны" autofocus>
 <div id="countryList"></div>
 </div>
 <div id="chooseName" hidden>
-<small class="tag">Новый игрок · 2 / 2</small><h2>Введи никнейм</h2>
+<small>Шаг 2 из 2</small><h3>Введи никнейм</h3>
 <div id="chosenCountry"></div>
 <form id="playerForm">
 <input id="nickname" aria-label="Никнейм" placeholder="Никнейм" autocomplete="off" required maxlength="20" aria-describedby="nameHint">
-<p id="nameHint">3–20 символов · Буквы, цифры, дефис и подчёркивание.<br>Профиль хранится в браузере. Никнейм, страна и лучший заезд будут видны в мировом рейтинге.</p>
+<p id="nameHint">3–20 символов · Буквы, цифры, дефис и подчёркивание.<br>Профиль хранится в браузере. В рейтинге видны никнейм, страна, дистанция, время, средняя скорость и число заправок лучшего заезда.</p>
 <div class="buttons"><button type="button" id="changeCountry">Назад</button><button class="primary">Продолжить</button></div>
 </form></div>
 </dialog>
-<dialog id="leaders" aria-label="Лидеры и мой профиль">
- <nav aria-label="Результаты">
-  <button id="leadersTab" aria-controls="ranking" aria-pressed="true">
+<template id="routeArtwork">
+ <svg viewBox="0 0 400 150" aria-hidden="true">
+  <g stroke="#c3e7ff" opacity=".16" stroke-width="1">
+   <path d="M50 0v150M100 0v150M150 0v150M200 0v150M250 0v150M300 0v150M350 0v150M0 25h400M0 75h400M0 125h400"/>
+   <path d="M30 90Q105 25 128 28T216 0M48 96Q100 43 129 40T229 0M20 85Q100 17 130 16T201 0M245 150q33-44 66-40t89-50M260 150q30-34 51-30t89-44M280 150q15-24 34-20t86-35"/>
+  </g>
+  <path d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77S212 52 252 34S310 37 360-10" stroke="#a6e5ff" stroke-width="22" opacity=".12"/>
+  <path d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77S212 52 252 34S310 37 360-10" stroke="#bce9ff" stroke-width="2" stroke-dasharray="6 5"/>
+  <path class="profileRoute" pathLength="1" d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77" stroke="#ff6943" stroke-width="4"/>
+  <circle cx="253" cy="77" r="15" fill="#ff6943" opacity=".31"/><circle cx="253" cy="77" r="6" fill="#ff6943" stroke="white" stroke-width="2"/>
+ </svg>
+</template>
+<dialog id="resultDetails" class="panel" aria-labelledby="detailsTitle">
+ <div class="panelHead"><h2 id="detailsTitle">Статистика игрока</h2><button id="closeDetails" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div class="scoreScroll" tabindex="0">
+  <div class="driverCard">
+   <div><h3 id="resultName" dir="auto"></h3><div id="resultCountry" class="driverCountry"></div></div>
+   <div class="driverRecord">Место в рейтинге<strong id="resultPlace"></strong></div>
+  </div>
+  <h3 class="statsHeading">Лучший заезд</h3>
+  <p id="resultScope"></p>
+  <dl class="driverStats">
+   <div><dt>Дистанция</dt><dd id="resultDistance"></dd></div>
+   <div><dt>Время в пути</dt><dd id="resultDuration"></dd></div>
+   <div><dt>Средняя скорость</dt><dd id="resultSpeed"></dd></div>
+   <div><dt>Заправки</dt><dd id="resultStops"></dd></div>
+  </dl>
+  <div id="comparison" hidden>
+   <h3 class="statsHeading" id="compareTitle"></h3>
+   <div class="compareLine"><bdi></bdi><span></span><i></i></div>
+   <div class="compareLine"><bdi></bdi><span></span><i></i></div>
+   <p id="compareGap"></p>
+  </div>
+ </div>
+</dialog>
+<dialog id="leaders" class="panel" aria-labelledby="boardTitle">
+ <div class="panelHead"><h2 id="boardTitle">Рейтинг</h2>
+  <button id="leadersTab" aria-controls="ranking" title="Рейтинг" aria-label="Рейтинг">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Рейтинг
   </button>
-  <button id="profileTab" aria-controls="profilePage" aria-pressed="false">
+  <button id="profileTab" aria-controls="profilePage" title="Мой профиль" aria-label="Мой профиль">
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0Z"/></svg>Мой профиль
   </button>
   <button id="refreshScores" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8.3 8.3 0 1 0 0 5"/></svg></button>
-  <button id="closeLeaders" title="Закрыть (Esc)" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
- </nav>
+  <button id="closeLeaders" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </div>
  <div id="ranking">
   <div class="scoreFilters">
    <select id="boardRegion" aria-label="Участники"><option value="">Весь мир</option><option value="home">Моя страна</option></select>
@@ -369,31 +407,34 @@
    <div class="scoreLine scoreLabels"><span>№</span><span>Игрок</span><span>Время</span><span>Ср. скорость</span><span>Заправки</span><span>Дистанция ↓</span></div>
    <div id="globalRows"></div>
   </div>
+  <div class="boardFoot">
   <button id="pinnedRow" disabled><span><strong id="myRank"></strong><span id="rankHint"></span></span><b id="myDistance"></b></button>
   <button id="joinScores" hidden>Публиковать никнейм, страну и новые рекорды</button>
+  </div>
  </div>
  <div id="profilePage" class="scoreScroll" role="region" aria-label="Мой профиль" tabindex="0" hidden>
   <div class="driverCard">
-   <svg viewBox="0 0 320 120" aria-hidden="true">
-    <path d="M0 126Q25 86 83 92T172 68C202 25 162 25 235 19S282 4 315-8" stroke="#a6e5ff" stroke-width="26" opacity=".09"/>
-    <path d="M0 126Q25 86 83 92T172 68C202 25 162 25 235 19S282 4 315-8" stroke="#a6e5ff" stroke-width="2" stroke-dasharray="6 5"/>
-    <path class="profileRoute" pathLength="1" d="M0 126Q25 86 83 92T172 68" stroke="#ff6943" stroke-width="4"/>
-    <circle cx="172" cy="68" r="13" fill="#ff6943" opacity=".28"/><circle cx="172" cy="68" r="6" fill="#ff6943" stroke="white" stroke-width="2"/>
-   </svg>
-   <h2 id="driverName" dir="auto"></h2><div id="driverCountry"></div>
+   <div><h3 id="driverName" dir="auto"></h3><div id="driverCountry" class="driverCountry"></div></div>
+   <div class="driverRecord">Личный рекорд<strong id="driverBest"></strong></div>
   </div>
-  <button id="createProfile" class="primary">Создать профиль для рейтинга</button>
-  <h3>Lancer Evolution IX</h3>
-  <dl id="garageStats" class="driverStats"></dl>
   <dl class="driverStats">
-   <div><dt>Личный рекорд</dt><dd id="driverBest"></dd></div>
-   <div><dt>Общий пробег</dt><dd id="driverMileage"></dd></div>
    <div><dt>Место в мире</dt><dd id="worldPlace"></dd></div>
    <div><dt>Место в стране</dt><dd id="homePlace"></dd></div>
+   <div><dt>Общий пробег</dt><dd id="driverMileage"></dd></div>
   </dl>
-  <p id="profileStatus" role="status"></p>
-  <h3>История заездов <span id="historyCount"></span></h3>
+  <div class="profileInfo">
+   <p id="profileStatus" role="status"></p>
+   <button id="createProfile" class="primary">Создать профиль</button>
+  </div>
+  <div class="profileViews" role="group" aria-label="Статистика">
+   <button aria-pressed="true" aria-controls="scoreHistory">Заезды <span id="historyCount"></span></button>
+   <button aria-pressed="false" aria-controls="garageView">Автомобиль</button>
+  </div>
   <div id="scoreHistory"></div>
+  <div id="garageView" hidden>
+   <h3 class="statsHeading">Lancer Evolution IX</h3>
+   <dl id="garageStats" class="driverStats"></dl>
+  </div>
  </div>
 </dialog>
 <script src="vendor/three/three.min.js?v=170c6789f432"></script>
@@ -479,14 +520,14 @@
 <script src="src/ui/pace-notes.js?v=55aac7026c6c"></script>
 <script src="src/ui/world-scores.js?v=a4d9d46590b8"></script>
 <script src="src/ui/players.js?v=ef40b3a5f35d"></script>
-<script src="src/ui/standings.js?v=68c2d5d080bf"></script>
+<script src="src/ui/standings.js?v=0323faf98503"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/game/session.js?v=8d7279779d9f"></script>
 <script src="src/ui/controls.js?v=99253c8c88e6"></script>
 <script src="src/ui/settings.js?v=e14eb27c6d4d"></script>
 <script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=3252c371194a"></script>
-<script src="src/ui/updates.js?v=3d4522ccfb4a"></script>
+<script src="src/ui/changelog.js?v=2493ad18c4b5"></script>
+<script src="src/ui/updates.js?v=8f82a285bd39"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
@@ -496,7 +537,7 @@
 <script src="src/audio/stereo.js?v=8001691ce428"></script>
 <script src="src/audio/music.js?v=15ee5772783d"></script>
 <script src="src/game/input.js?v=673c74ae0ab7"></script>
-<script src="src/game/gamepad.js?v=b9fb694a14e4"></script>
+<script src="src/game/gamepad.js?v=1be39960a945"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
 <script src="src/game/wheel.js?v=df27cd1373ed"></script>
 <script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
