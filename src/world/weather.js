@@ -41,7 +41,7 @@ const glassW=1564,glassH=650,glassLeft=-524,lean=.95,cosine=1/Math.hypot(1,.95),
   float s=(1.333*c-k)/(1.333*c+k),p=(c-1.333*k)/(c+1.333*k);
   reflectivity=.5*(s*s+p*p);
   return exitRay;
- }`,outside=new T.WebGLRenderTarget(1,1,{depthBuffer:!0,samples:4}),lens=new T.ShaderMaterial({defines:touchDisplay?{MOBILE_GLASS:1}:{},uniforms:{...beamUniforms,sceneZ:{value:outside.depthTexture},viewMap:{value:outside.texture},wetness:{value:liquid},basis:{value:new T.Matrix3},origin:{value:eye.position},fov:{value:new T.Vector2},lightPos:{value:new T.Vector4}},depthWrite:!1,depthTest:!1,vertexShader:"varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}",fragmentShader:headlightsGLSL+glassOptics+`varying vec2 v;
+ }`,outside=new T.WebGLRenderTarget(1,1,{depthBuffer:!0,samples:4}),lens=new T.ShaderMaterial({defines:touchDisplay?{MOBILE_GLASS:1}:{},uniforms:{...beamUniforms,sceneZ:{value:outside.depthTexture},viewMap:{value:outside.texture},wetness:{value:liquid},basis:{value:new T.Matrix3},origin:{value:eye.position},fov:{value:new T.Vector2},lightPos:{value:new T.Vector4}},depthWrite:!1,depthTest:!1,vertexShader:"varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}",fragmentShader:headlightsGLSL+glassOptics+`varying vec2 v;
  uniform sampler2D sceneZ,viewMap,wetness,frontView,leftView,rightView,marks;uniform float tier,lampBounce;
  uniform float exhale;
  uniform sampler2D powderGrain;
