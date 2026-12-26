@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="c3a094dab214bc16"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="59a6c69bd0424165"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="styles/standings.css?v=5bb2bfc7adf1">
 <link rel="stylesheet" href="styles/garage.css?v=f545bffe3e8b">
 <link rel="stylesheet" href="styles/updates.css?v=86b133917a36">
-<link rel="stylesheet" href="styles/daylight.css?v=e6e1770c32c8">
 <link rel="stylesheet" href="styles/motion.css?v=186cd3cf4859">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -44,23 +43,6 @@
 <h1 class="logo">SUB ZERO</h1>
 <div class="records"><div><small>Личный рекорд</small><span id="personalBest"></span></div><div><small>Место в мире</small><span id="menuRank">—</span></div></div>
 <div class="launch">
- <div id="daylightPicker" role="group" aria-label="Время суток">
-  <button id="earlier" aria-label="Предыдущий вариант освещения"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-  <div class="daylightValue">
-   <label for="daylight">Время суток</label>
-   <select id="daylight" aria-describedby="daylightHour">
-    <option value="dawn">Рассвет</option>
-    <option value="cloudy">Пасмурный день</option>
-    <option value="sunny">Солнечный день</option>
-    <option value="sunset">Закат</option>
-    <option value="dusk">Сумерки</option>
-    <option value="night" selected>Ночь</option>
-    <option value="local">Местное время</option>
-   </select>
-   <span id="daylightHour" aria-live="polite"></span>
-  </div>
-  <button id="later" aria-label="Следующий вариант освещения"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
- </div>
 <button class="primary" data-act="go">В путь <kbd id="gas">W</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 <button id="showLeaders" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</button>
 <button id="settingsButton" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки <kbd>F2</kbd></button>
@@ -346,22 +328,21 @@
 <script src="src/world/geography.js?v=b3a04873ee27"></script>
 <script src="src/world/alignment.js?v=f4009bf33fa4"></script>
 <script src="src/world/forest.js?v=6f75cc4c6f70"></script>
-<script src="src/render/daylight.js?v=9b8b393614dc"></script>
-<script src="src/world/headlights.js?v=951c7da9aacf"></script>
-<script src="src/world/road.js?v=c9ff0f3d96e3"></script>
+<script src="src/world/headlights.js?v=4f313e1f3e3b"></script>
+<script src="src/world/road.js?v=631ff91022d8"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
-<script src="src/world/signs.js?v=6c4167267a8e"></script>
-<script src="src/world/station.js?v=cfbda4e2e1fa"></script>
+<script src="src/world/signs.js?v=29b6d8622827"></script>
+<script src="src/world/station.js?v=55ab5e38f5d3"></script>
 <script src="src/world/snowpack.js?v=b23f073a6f29"></script>
-<script src="src/world/pass.js?v=f836de062b19"></script>
-<script src="src/world/village.js?v=5697317ef887"></script>
+<script src="src/world/pass.js?v=ce40eb8684ba"></script>
+<script src="src/world/village.js?v=35c6293abe2c"></script>
 <script src="src/world/road-relief.js?v=668519f8f9f9"></script>
-<script src="src/world/landscape.js?v=95813cc643e6"></script>
+<script src="src/world/landscape.js?v=842263fa92bd"></script>
 <script src="src/world/wind.js?v=a4f49de3b132"></script>
-<script src="src/world/trees.js?v=dbceb5721c5a"></script>
+<script src="src/world/trees.js?v=934e17dfc49b"></script>
 <script src="src/world/spray.js?v=7afcbc01c448"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
-<script src="src/cockpit/cockpit.js?v=dde60cfd6608"></script>
+<script src="src/cockpit/cockpit.js?v=e5f67b5a9536"></script>
 <script src="src/cockpit/grip.js?v=336b73af7591"></script>
 <script src="assets/textures/driver-skin.js?v=6f6ef61cbe04"></script>
 <script src="assets/models/driver-hand.js?v=6becc09bcc02"></script>
@@ -369,12 +350,12 @@
 <script src="src/cockpit/hands.js?v=f5ceef805847"></script>
 <script src="src/cockpit/cluster.js?v=c835698e77f7"></script>
 <script src="src/cockpit/steering.js?v=00e447290ba9"></script>
-<script src="src/cockpit/dashboard.js?v=9664c30597fa"></script>
+<script src="src/cockpit/dashboard.js?v=64ec58750c70"></script>
 <script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
 <script src="src/cockpit/cabin.js?v=e0897b9da1c1"></script>
 <script src="src/cockpit/bonnet-snow.js?v=e4f3dbeb28af"></script>
 <script src="src/exterior/paint.js?v=14fe0cea3f9d"></script>
-<script src="src/cockpit/bonnet.js?v=78e5954e2d5a"></script>
+<script src="src/cockpit/bonnet.js?v=60c2fe3dbb4b"></script>
 <script src="src/world/glass-snow.js?v=73f37beb7aff"></script>
 <script src="src/cockpit/mirrors.js?v=f064d9ea5f38"></script>
 <script src="src/cockpit/interior.js?v=ea5b7b73e9bf"></script>
@@ -398,7 +379,7 @@
 <script src="src/render/postprocess.js?v=7b7ea0e396ad"></script>
 <script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
 <script src="src/render/glass.js?v=364323d78d7c"></script>
-<script src="src/render/cabin-lighting.js?v=9dd0a1cf8c3f"></script>
+<script src="src/render/cabin-lighting.js?v=e49934be325f"></script>
 <script src="src/ui/graphics.js?v=62bf2ea2d406"></script>
 <script src="src/camera/view.js?v=e07f82a30b2d"></script>
 <script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
@@ -424,11 +405,11 @@
 <script src="src/ui/players.js?v=ef40b3a5f35d"></script>
 <script src="src/ui/standings.js?v=68c2d5d080bf"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
-<script src="src/game/session.js?v=56ef4457e13f"></script>
+<script src="src/game/session.js?v=0a0868ecd8f3"></script>
 <script src="src/ui/controls.js?v=b9ab608e53b8"></script>
 <script src="src/ui/settings.js?v=19df2efa24d3"></script>
 <script src="src/ui/screen.js?v=cec174c1c27b"></script>
-<script src="src/ui/changelog.js?v=ec664c45a76d"></script>
+<script src="src/ui/changelog.js?v=a88604ad0fd1"></script>
 <script src="src/ui/updates.js?v=161a870c4cea"></script>
 <script src="src/ui/actions.js?v=a7f9c59bf95e"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -444,7 +425,6 @@
 <script src="src/game/wheel.js?v=b64cbbcbbf91"></script>
 <script src="src/ui/wheel.js?v=ea8ec47a4837"></script>
 <script src="src/game/touch.js?v=4a0e214d089e"></script>
-<script src="src/ui/daylight.js?v=5d68c6c2a300"></script>
-<script src="src/game/loop.js?v=ecfae80e820d"></script>
+<script src="src/game/loop.js?v=0d97865fbefa"></script>
 </body>
 </html>
