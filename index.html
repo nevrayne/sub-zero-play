@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="e629bd7719fdcc85"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="ce54dc2119d210c4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SUB ZERO — зимний заезд</title>
@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="styles/notifications.css?v=be32a6eb375a">
 <link rel="stylesheet" href="styles/players.css?v=6f67b48c487f">
 <link rel="stylesheet" href="styles/touch.css?v=c9d72fe81e38">
+<link rel="stylesheet" href="styles/touch-layout.css?v=6a8575276aff">
 <link rel="stylesheet" href="styles/media.css?v=6413ac65a475">
 <link rel="stylesheet" href="styles/menus.css?v=46801ce157dc">
 <link rel="stylesheet" href="styles/wheel.css?v=43517cfe4499">
@@ -32,6 +33,7 @@
 <h2 id="phoneTitle"></h2>
 <p id="phoneNote" role="status"></p>
 <button class="primary" id="enterScreen">На весь экран</button>
+<button id="playWindow" hidden>Продолжить в браузере</button>
 </dialog>
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
@@ -336,14 +338,14 @@
 <label>Покачивание камеры<input id="motion" type="range" min="0" max="100" step="5" aria-describedby="motionHint"><output id="motionOut" for="motion"></output></label>
 <p id="motionHint"></p>
 </article><article id="captureTab" hidden><div id="captureSettings">
- <label>Формат кадра<select id="movieFrame"><option value="wide">Горизонтальный · 16:9</option><option value="vertical">Вертикальный · 9:16</option></select></label>
- <p>Выбери до записи. Вертикальный кадр сохраняет центр дороги и приборы.</p>
- <label>Логотип Sub Zero<input id="movieLogo" type="checkbox" checked></label>
- <p>Маленький знак в верхнем левом углу видео.</p>
- <label>Лучшие моменты<input id="movieHighlights" type="checkbox" checked></label>
- <p>Во время записи сохраняем по одному лучшему заносу, прыжку и вылету. Открой «Записи» после заезда.</p>
- <label>Кинематографический режим<input id="movieClean" type="checkbox"></label>
- <p>Скрывает подсказки в поездке. H возвращает их. В видео интерфейса нет всегда.</p>
+ <label>Формат кадра<select id="movieFrame" aria-describedby="movieFrameHint"><option value="wide">Горизонтальный · 16:9</option><option value="vertical">Вертикальный · 9:16</option></select></label>
+ <p id="movieFrameHint">Выбери до записи. Вертикальный кадр сохраняет центр дороги и приборы.</p>
+ <label>Логотип Sub Zero<input id="movieLogo" aria-describedby="movieLogoHint" type="checkbox" checked></label>
+ <p id="movieLogoHint">Маленький знак в верхнем левом углу видео.</p>
+ <label>Лучшие моменты<input id="movieHighlights" aria-describedby="movieHighlightsHint" type="checkbox" checked></label>
+ <p id="movieHighlightsHint">Во время записи сохраняем по одному лучшему заносу, прыжку и вылету. Открой «Записи» после заезда.</p>
+ <label>Кинематографический режим<input id="movieClean" aria-describedby="movieCleanHint" type="checkbox"></label>
+ <p id="movieCleanHint">Скрывает подсказки в поездке. H возвращает их. В видео интерфейса нет всегда.</p>
  <label>Автозапись<select id="movieLength" aria-describedby="lengthHint"><option value="0">Выкл.</option><option value="30">Последние 30 с</option><option value="60">Последняя минута</option><option value="120">Последние 2 мин</option></select></label>
  <p id="lengthHint">Выбери, сколько секунд заезда можно сохранить после интересного момента.</p>
  <label>Частота кадров<select id="movieRate" aria-describedby="rateHint"><option value="30">До 30 кадров/с</option><option value="60">До 60 кадров/с</option></select></label>
@@ -547,8 +549,8 @@
 <script src="src/game/session.js?v=340580d11ab4"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=fe4227496c6f"></script>
-<script src="src/ui/screen.js?v=b6a75e86a798"></script>
-<script src="src/ui/changelog.js?v=d904b6eb99c4"></script>
+<script src="src/ui/screen.js?v=d0371ce76762"></script>
+<script src="src/ui/changelog.js?v=235e3ad27d8a"></script>
 <script src="src/ui/updates.js?v=8f82a285bd39"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -559,12 +561,13 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
 <script src="src/audio/music.js?v=832215bc2900"></script>
-<script src="src/game/input.js?v=0e214d2cb04c"></script>
+<script src="src/game/input.js?v=65a0b42c686c"></script>
 <script src="src/game/gamepad.js?v=f15707a995c3"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
 <script src="src/game/wheel.js?v=52ee48755b76"></script>
 <script src="src/ui/wheel.js?v=6a1b77ac651d"></script>
-<script src="src/game/touch.js?v=166f2967243d"></script>
+<script src="src/game/touch.js?v=5a37eb769d59"></script>
+<script src="src/ui/touch-layout.js?v=a0afb7de43d3"></script>
 <script src="src/vr/controls.js?v=2753117ee220"></script>
 <script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
 <script src="src/vr/stereo.js?v=f6a0f32fcbe3"></script>
