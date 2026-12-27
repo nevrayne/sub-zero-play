@@ -129,7 +129,6 @@ void main(){
     glint+=power*pow(max(0.,dot(N,normalize(L+V))),28.)*smoothstep(.59,.93,fine);
   }
  }
- albedo=floor(albedo*7.+.5)/7.;
  vec3 color=(light*albedo+vec3(.22,.17,.1)*glint)*vShade;
  float distanceToEye=length(pos.xz);
  float haze=smoothstep(3.,127.-34.*snowDensity,distanceToEye);

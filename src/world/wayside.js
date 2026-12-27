@@ -15,7 +15,7 @@ const wayside=(()=>{const X=new T.BoxGeometry,Y=new T.PlaneGeometry,o=new T.Vect
      vec3 V=normalize(cameraPosition-world);
      vec3 beam=headlampLight(world)*crestShadow(world);
      float grainy=texture2D(grain,(local.xz+local.y)*.083).r;
-     vec3 tint=floor(pigment.rgb*16.+.5)/16.;
+     vec3 tint=pigment.rgb;
      float kind=round(pigment.a);
      float diffuse=.18+.82*max(0.,dot(n,V));
      vec3 light=vec3(.15,.199,.295)*(.65+.4*n.y)+beam*diffuse;
