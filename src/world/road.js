@@ -1,6 +1,6 @@
 const winterSkyGLSL=`
  vec3 nightSky(vec3 panorama,float storm){
-  return mix(panorama*vec3(.64,.69,.76)+vec3(.038,.061,.1),vec3(.175,.239,.317),.84*storm);
+  return mix(panorama*vec3(.44,.48,.53)+vec3(.01,.017,.031),vec3(.102,.147,.206),.84*storm);
  }`,skySnow={value:0};function winterSky(){const t=surface(4096,1024),o=rng(287674);t.fillStyle=gradient(t,0,520,"#050a1a","#0e1726","#213550","#565f7a"),t.fillRect(0,0,4096,1024);for(let s=0;s<2400;s++){const l=20+o()*410;disk(t,o()*4096,l,.2+o()**4*.85,"rgba(225,235,245,"+(.1+.35*o())*(1-l/520)+")")}t.globalCompositeOperation="lighter",glow(t,2940,365,156,"#97acc33b"),glow(t,2940,365,34,"#d7e3ed75"),disk(t,2940,365,4.2,"#eff6ff"),t.globalCompositeOperation="source-over";for(let s=0;s<3;s++){t.fillStyle=["#243956","#172941","#0e1c31"][s];for(let l=0;l<4096;l++){const f=tau*l/4096,x=430+30*s+23*sin(7*f+s)+9*sin(22*f)+4*sin(65*f+s);t.fillRect(l,x-o()*(s===2?13:3),1,610)}}t.fillStyle=gradient(t,458,90,"#1b2b4200","#142238","#0a1120"),t.fillRect(0,458,4096,566);const r=tex(t);r.wrapS=T.RepeatWrapping;const a=new T.Mesh(new T.SphereGeometry(1,64,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:!1,depthTest:!1,uniforms:{map:{value:r},snowDensity:skySnow},vertexShader:`varying vec2 v;
   void main(){
    v=vec2(uv.x,2.*uv.y-.5);
@@ -54,7 +54,7 @@ return visibility;
 vec3 finish(vec3 color,float groove,vec3 incident){
 float d=abs(pos.z),x=abs(pos.x);
 vec3 direct=color*.735+vec3(.028,.037,.057)*groove*pow(max(.0,1.-x*.18),3.);
-color*=vec3(.152,.198,.257)*(1.-.26*forestShade);
+color*=vec3(.097,.132,.179)*(1.-.26*forestShade);
 return mix(color,nightFog,smoothstep(0.,88.-24.*snowDensity,d)*.98)+direct*incident;}`,snowX=20,flank=[...Array.from({length:30},(e,t)=>(t+1)*.18),5.55,5.75,5.95,6.15,6.35,6.6,6.85,7.1,7.4,7.7,8,8.5,10,12,16,24,29,33,44,55,68,180].map(e=>Math.round(e*snowX)/snowX),rows=674,profile=[...flank.map(e=>-e).reverse(),0,...flank],N=profile.length;let ground=new T.PlaneGeometry(1,1,N-1,rows-1),attr=ground.attributes.position;ground.setAttribute("lateral",new T.Float32BufferAttribute(Array.from({length:N*rows},(e,t)=>profile[t%N]),1));const canopyShade=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("canopyShade",canopyShade);const snowCover=new T.BufferAttribute(new Float32Array(N*rows),1);ground.setAttribute("cover",snowCover);function shadeBank(e,t,o,r=1){const a=2*o,s=1/(o*o);for(let l=0;l<N;l++){const f=profile[l]-t;if(abs(f)>=o)continue;const x=min(rows-1,Math.floor(e+a));for(let g=max(0,Math.ceil(e-a));g<=x;g++){const i=(g-e)*.5,w=max(0,1-(f*f+i*i)*s),c=g*N+l;canopyShade.array[c]=max(canopyShade.array[c],r*w*w)}}}function mesh(e,t){let o=new T.Mesh(e,t);return scene.add(o),o.frustumCulled=!1,o}const horizonBlend={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor},forecourtGLSL=`
 uniform vec4 stationOrigin;
 uniform vec2 stationAxes;
