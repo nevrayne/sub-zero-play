@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="020b1677b97f8ecb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="1f9ca7406ca73e63"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="styles/home.css?v=f120ec51c6e1">
 <link rel="stylesheet" href="styles/panels.css?v=c3eac7f3bc88">
 <link rel="stylesheet" href="styles/trip.css?v=e9f753c8bf00">
+<link rel="stylesheet" href="styles/berezovka.css?v=5bb3d3746359">
 <link rel="stylesheet" href="styles/motion.css?v=9271b5447261">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -65,7 +66,7 @@
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
 <div class="launch">
- <div class="courseName"><select id="rideMode" aria-label="Режим поездки" aria-describedby="routeNote"><option value="endurance">Рейтинговый заезд</option><option value="free">Свободная езда</option><option value="daily">Дорога дня</option></select></div>
+ <div class="courseName"><select id="rideMode" aria-label="Режим поездки" aria-describedby="routeNote"><option value="endurance">Рейтинговый заезд</option><option value="free">Свободная езда</option><option value="daily">Дорога дня</option><option value="berezovka">Березовка</option></select></div>
  <div class="routeInfo"><span id="routeNote"></span></div>
  <button class="primary" data-act="go">В путь
   <svg class="startFlag" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25V5c7-4 13 4 20 0v13c-7 4-13-4-20 0"/><path fill="currentColor" stroke="none" d="M4 5q2.5-1.5 5-1v4.3q-2.5-.5-5 1zm10 0q2.5.8 5 1v4.3q-2.5-.2-5-1zM9 8.3l5 1v4.4l-5-1zm10 2q2.5.5 5-1v4.4q-2.5 1.5-5 1zM4 13.7q2.5-1.5 5-1V17q-2.5-.5-5 1zm10 0 5 1V19l-5-1z"/></svg>
@@ -99,6 +100,20 @@
 <button id="openVideo"><svg data-icon="film" aria-hidden="true"></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
+<div id="walkUI" hidden>
+ <div id="walkLoad" role="status"><strong>Березовка</strong><span>17 декабря 1999 года</span><i></i></div>
+ <div id="walkHint" role="status" hidden></div>
+ <button id="walkPause" aria-label="Пауза"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+ <div id="walkStick" aria-label="Ходьба"><i></i></div>
+ <button id="walkRun">Бег</button>
+</div>
+<dialog id="walkMenu" aria-labelledby="walkTitle">
+ <small>17 декабря 1999 года</small>
+ <h2 id="walkTitle">Березовка</h2>
+ <p id="walkGuide"></p>
+ <button id="walkResume" class="primary" autofocus><svg data-icon="play" aria-hidden="true"></svg>Продолжить</button>
+ <button id="walkExit"><svg data-icon="home" aria-hidden="true"></svg>В главное меню</button>
+</dialog>
 <dialog id="updates" class="panel" aria-labelledby="updatesTitle">
  <div class="panelHead"><h2 id="updatesTitle"></h2><button id="closeUpdates" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg data-icon="close" aria-hidden="true"></svg></button></div>
  <div id="releaseTools">
@@ -537,7 +552,7 @@
 <script src="src/game/garage.js?v=695569c9d605"></script>
 <script src="src/game/fuel.js?v=e2d20bb23116"></script>
 <script src="src/ui/preferences.js?v=f8d68715d792"></script>
-<script src="src/ui/en.js?v=884c1e9a067a"></script>
+<script src="src/ui/en.js?v=266f49852244"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
 <script src="src/ui/hud.js?v=a98524959c83"></script>
@@ -545,10 +560,10 @@
 <script src="src/ui/home.js?v=0c88e19ea2f1"></script>
 <script src="src/game/blade-wear.js?v=ca27bf4a0c3a"></script>
 <script src="src/ui/workshop.js?v=860001b91642"></script>
-<script src="src/game/routes.js?v=47ab0e1a8779"></script>
+<script src="src/game/routes.js?v=913752d0c599"></script>
 <script src="src/game/competition.js?v=6aaee3f69706"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
-<script src="src/ui/pace-notes.js?v=81f084e84bc5"></script>
+<script src="src/ui/pace-notes.js?v=e5e1c6f3247a"></script>
 <script src="src/ui/world-scores.js?v=c6bacc6ab1f2"></script>
 <script src="src/game/activity.js?v=4de599cdaec9"></script>
 <script src="src/ui/player-stats.js?v=a20bfea958c4"></script>
@@ -556,12 +571,12 @@
 <script src="src/ui/standings.js?v=e841083fa931"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/ui/trip.js?v=ce8af229da5f"></script>
-<script src="src/game/session.js?v=0a143344e951"></script>
+<script src="src/game/session.js?v=337a0e0b8e8e"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=bfc06faf0ec3"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=c16985a13d5a"></script>
-<script src="src/ui/en-releases.js?v=c0ad33871ca5"></script>
+<script src="src/ui/changelog.js?v=4e726cd1f835"></script>
+<script src="src/ui/en-releases.js?v=b44227404565"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -572,13 +587,28 @@
 <script src="src/ui/media.js?v=7943c90de2ec"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
-<script src="src/audio/music.js?v=d8b501484ea9"></script>
-<script src="src/game/input.js?v=e7efb33037fa"></script>
-<script src="src/game/gamepad.js?v=a05b227a2d0e"></script>
-<script src="src/game/touch.js?v=408859fde2de"></script>
+<script src="src/audio/music.js?v=b47bb2678026"></script>
+<script src="src/game/input.js?v=8b090476fda7"></script>
+<script src="src/game/gamepad.js?v=fd9b1b69d55a"></script>
+<script src="src/game/touch.js?v=8329208adbce"></script>
 <script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
 <script src="src/exterior/finish.js?v=9ad06f3cdc4d"></script>
 <script src="src/game/showcase.js?v=2fc6b05a5f5b"></script>
-<script src="src/game/loop.js?v=7c36e0134aa2"></script>
+<script src="src/world/berezovka/geometry.js?v=80204cf2a354"></script>
+<script src="src/world/berezovka/buildings.js?v=96f792a4b566"></script>
+<script src="src/world/berezovka/forecourt.js?v=4f753d027ca4"></script>
+<script src="src/world/berezovka/streets.js?v=4d5a049bcf6f"></script>
+<script src="src/world/berezovka/settlement.js?v=35ce56f4fd07"></script>
+<script src="src/world/berezovka/details.js?v=5e1a61ba527a"></script>
+<script src="src/world/berezovka/yard.js?v=c08dadf6904b"></script>
+<script src="src/world/berezovka/visibility.js?v=7969efa235ca"></script>
+<script src="src/world/berezovka/forest.js?v=7cd959d6c950"></script>
+<script src="src/world/berezovka/snow.js?v=8a0df1d5eebc"></script>
+<script src="src/world/berezovka/lighting.js?v=df8a26bf8f9e"></script>
+<script src="src/world/berezovka/collision.js?v=03d9f75b89c1"></script>
+<script src="src/world/berezovka/map.js?v=4add083953bf"></script>
+<script src="src/game/walk.js?v=495f95483941"></script>
+<script src="src/game/berezovka.js?v=7c68204b28d4"></script>
+<script src="src/game/loop.js?v=5f6848463f4d"></script>
 </body>
 </html>
