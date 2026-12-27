@@ -4,6 +4,7 @@ const winterAir=(()=>{const a=filmBuffer();lens.uniforms.airMap={value:a.texture
  uniform vec2 tangent,worldOrigin,headingXZ;
  uniform vec3 gusts;
  uniform vec4 poleLight;
+ uniform vec3 fixtureAxis;
  uniform float steps;
  float field(vec2 p){return textureLod(windMap,p/512.,0.).r;}
  void main(){
@@ -42,11 +43,15 @@ const winterAir=(()=>{const a=filmBuffer();lens.uniforms.airMap={value:a.texture
    }
    vec3 beam=h<3.4?headlampLight(p)*crestShadow(p):vec3(0.);
    vec3 dl=p-poleLight.xyz;
-   vec3 lamp=vec3(1.,.61,.3)*poleLight.w*32./(12.+dot(dl,dl));
+   float shaft=max(.0,-dl.y);
+   float cone=shaft*shaft/(1.+shaft*shaft+1.6*dot(dl.xz,dl.xz));
+   vec3 lamp=streetTint(fixtureAxis)*poleLight.w*(16.+54.*cone)/(8.+dot(dl,dl));
+   float ribbon=smoothstep(.32,.85,cloud)*(.22+.78*snowDensity);
+   density+=ribbon*(.0042*cone*poleLight.w+.0025*beam.g);
    float scatter=clamp(segment*density,0.,.42);
    vec3 sky=nightFog*(.84+.32*cloud);
    sum+=transmission*scatter*(sky+beam*(.85+.36*lift)+lamp);
    transmission*=1.-scatter;
   }
   gl_FragColor=vec4(sum,1.-transmission);
- }`,{roadZ:outside.depthTexture,windMap:noise,viewAxes:new T.Matrix3,tangent:new T.Vector2,worldOrigin:new T.Vector2,headingXZ:new T.Vector2,gusts:new T.Vector3,poleLight:new T.Vector4,steps:5}),e=r.u;Object.assign(e,beamUniforms);function m(){const s=cfg.preset,n=Math.max(1,Math.min([224,416,640][s],Math.ceil(outside.width/[5,3,2][s]),Math.ceil(camera.aspect*[144,256,384][s])));a.setSize(n,Math.max(1,Math.round(n/camera.aspect))),e.steps.value=[3,6,9][s],e.viewAxes.value.setFromMatrix4(camera.matrixWorld);const l=Math.tan(camera.fov*Math.PI/360)/camera.zoom;e.tangent.value.set(camera.aspect*l,l),e.headingXZ.value.set(cos(yaw),sin(yaw));const d=vehicleOrigin();e.worldOrigin.value.set(d.x,d.z),e.gusts.value.set(snowWind,weatherTime,Math.min(1,speed/19));const c=e.poleLight.value;c.set(0,0,0,0);let f=56;for(let t=0;t<lamps.length;t++){const o=lamps[t],i=abs(o.z+10);i<f&&lampPower[t]>0&&(f=i,c.set(o.x,o.y,o.z,lampPower[t]*(1-smoothSnow((i-34)/22))))}r.draw(a)}return{draw:m,buffer:a}})();
+ }`,{roadZ:outside.depthTexture,windMap:noise,viewAxes:new T.Matrix3,tangent:new T.Vector2,worldOrigin:new T.Vector2,headingXZ:new T.Vector2,gusts:new T.Vector3,poleLight:new T.Vector4,fixtureAxis:new T.Vector3,steps:5}),e=r.u;Object.assign(e,beamUniforms);function m(){const s=cfg.preset,n=Math.max(1,Math.min([224,416,640][s],Math.ceil(outside.width/[5,3,2][s]),Math.ceil(camera.aspect*[144,256,384][s])));a.setSize(n,Math.max(1,Math.round(n/camera.aspect))),e.steps.value=[3,6,9][s],e.viewAxes.value.setFromMatrix4(camera.matrixWorld);const l=Math.tan(camera.fov*Math.PI/360)/camera.zoom;e.tangent.value.set(camera.aspect*l,l),e.headingXZ.value.set(cos(yaw),sin(yaw));const d=vehicleOrigin();e.worldOrigin.value.set(d.x,d.z),e.gusts.value.set(snowWind,weatherTime,Math.min(1,speed/19));const c=e.poleLight.value;c.set(0,0,0,0);let f=56;for(let t=0;t<lamps.length;t++){const o=lamps[t],i=abs(o.z+10);i<f&&lampPower[t]>0&&(e.fixtureAxis.value.copy(streetAxes[t]),f=i,c.set(o.x,o.y,o.z,lampPower[t]*(1-smoothSnow((i-34)/22))))}r.draw(a)}return{draw:m,buffer:a}})();

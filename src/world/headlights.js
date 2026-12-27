@@ -1,4 +1,4 @@
-const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return(e.woods<.32||e.pass>.52)&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(switches.stopLight,switches.filament,switches.reverseLight,cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,s,r){if(cfg.preset<2||e*e+a*a>81)return;const o=signalUniforms.signalBlockers.value;let t=o[0];for(const i of o){if(!i.z){t=i;break}i.x*i.x+i.y*i.y>t.x*t.x+t.y*t.y&&(t=i)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,s,r)}const beamUniforms={...signalUniforms,streetAxes:{value:Array.from({length:9},()=>new T.Vector2)},beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){const a=snowAir.rate*canopyExposure(),s=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),o=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const i=t?"y":"x",c=s*(wheels[t].snow||0),p=a*(.002+.021*s)*(1+(t?-r:r))+.076*c,n=this.powder[i],f=this.grit[i];this.powder[i]=clamp(n+e*(p*(1-n)-(o+.009*s)*n),0,1),this.grit[i]=clamp(f+e*(85e-5*s+.004*c)*(1-f),0,1),beamUniforms.lensDepth.value[i]=1.72*this.powder[i]+.82*this.grit[i]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,s=max(0,forward),r=snowAir.rate,o=18+Math.ceil((a-18)/108)*108,t=o-108,i=30+min(15,s*.35),c=winterBlock(a).station-a,p=abs(c)<i||a-t<14&&lampAt(t)||o-a<i&&lampAt(o);if(ignition.off||gear<0||forward<20/3.6||p||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const l=s*1.05;!(o-a<i+l&&lampAt(o)||c>0&&c<i+l)&&snowfallRate(a+l*cos(yaw-heading(a)),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const n=beamUniforms.mainBeam,f=+this.high;n.value+=(f-n.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(n.value-f)<.001&&(n.value=f);const h=beamUniforms.fogBeam;h.value+=(+this.fog-h.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(h.value-+this.fog)<.001&&(h.value=+this.fog);const v=beamUniforms.hid.value;if(ignition.off){const l=ignition.waiting&&!startup.active?min(v.x,windshield):0;v.set(this.manualHigh===null?l:1,0)}else if(startup.active){const l=startup.sinceFire,d=T.MathUtils.smoothstep(l,0,.052);v.set(d*(.43+.57*T.MathUtils.smoothstep(l,.06,2.24)+.42*Math.exp(-l*9)),d*(1-T.MathUtils.smoothstep(l,.06,1.9)))}else v.set(1,0);const m=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=m*(chassisPitch-this.pitch),this.roll+=m*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,s=cos(yaw-heading(distance));let r=-1;for(let o=0;o<e.length;o++){const t=8*(o+1);r=max(r,(roadHeight(distance+s*(t+1.92))-a)/t),e[o]=r}}const lowBeams=`
+const lampSpacing=108,firstLamp=18;function hasStreetLight(e){return(e.woods<.32||e.pass>.52)&&e.meadow<.15}function lampAt(e){const a=winterAt(e);return hasStreetLight(a)&&(!a.bay||(e-18)/108%2!==0)}const signalUniforms={signalFrame:{value:new T.Matrix3},signalState:{value:new T.Vector4},signalBlockers:{value:Array.from({length:4},()=>new T.Vector4)}},signalPose=new T.Matrix4;function aimSignals(){signalUniforms.signalFrame.value.setFromMatrix4(signalPose.makeRotationFromQuaternion(bodyRotation)).transpose(),signalUniforms.signalState.value.set(switches.stopLight,switches.filament,switches.reverseLight,cfg.preset);for(const e of signalUniforms.signalBlockers.value)e.set(0,0,0,0)}function signalBlocker(e,a,s,r){if(cfg.preset<2||e*e+a*a>81)return;const o=signalUniforms.signalBlockers.value;let t=o[0];for(const i of o){if(!i.z){t=i;break}i.x*i.x+i.y*i.y>t.x*t.x+t.y*t.y&&(t=i)}(!t.z||e*e+a*a<t.x*t.x+t.y*t.y)&&t.set(e,a,s,r)}const beamUniforms={...signalUniforms,streetAxes:{value:Array.from({length:9},()=>new T.Vector3)},beamMaps:{value:0},beamDepthA:{value:null},beamDepthB:{value:null},beamClipA:{value:new T.Matrix4},beamClipB:{value:new T.Matrix4},beamPixel:{value:new T.Vector2},lensDepth:{value:new T.Vector2},beamTilt:{value:new T.Vector2},mainBeam:{value:0},snowDensity:{value:0},beamHorizon:{value:new Float32Array(30)},fogBeam:{value:0},hid:{value:new T.Vector2(1,0)},aimLag:{value:new T.Vector2}},lensWeather={powder:new T.Vector2,grit:new T.Vector2,clean(){this.powder.set(0,0),this.grit.set(0,0),beamUniforms.lensDepth.value.set(0,0)},step(e){const a=snowAir.rate*canopyExposure(),s=clamp(speed/28,0,1.4),r=clamp(snowAir.across/15,-.48,.48),o=.012*beamUniforms.hid.value.x+.008*beamUniforms.mainBeam.value;for(let t=0;t<2;t++){const i=t?"y":"x",c=s*(wheels[t].snow||0),d=a*(.002+.021*s)*(1+(t?-r:r))+.076*c,n=this.powder[i],f=this.grit[i];this.powder[i]=clamp(n+e*(d*(1-n)-(o+.009*s)*n),0,1),this.grit[i]=clamp(f+e*(85e-5*s+.004*c)*(1-f),0,1),beamUniforms.lensDepth.value[i]=1.72*this.powder[i]+.82*this.grit[i]}}},autoLights={automaticHigh:!1,manualHigh:null,darkTime:0,fog:!1,flash:0,get high(){return this.flash>0||keys.has("KeyJ")||(this.manualHigh??this.automaticHigh)},switchMode(e){this.manualHigh=e?null:!(this.manualHigh??this.automaticHigh)},reset(){lensWeather.clean(),this.manualHigh=null,this.automaticHigh=this.fog=!1,this.darkTime=0,beamUniforms.mainBeam.value=beamUniforms.fogBeam.value=0,beamUniforms.hid.value.set(1,0),beamUniforms.aimLag.value.set(0,0),this.flash=0,this.pitch=this.roll=null},step(e){mode==="drive"&&!startup.active&&lensWeather.step(e);const a=distance,s=max(0,forward),r=snowAir.rate,o=18+Math.ceil((a-18)/108)*108,t=o-108,i=30+min(15,s*.35),c=winterBlock(a).station-a,d=abs(c)<i||a-t<14&&lampAt(t)||o-a<i&&lampAt(o);if(ignition.off||gear<0||forward<20/3.6||d||r>.64)this.automaticHigh=!1,this.darkTime=0;else if(!this.automaticHigh&&(this.darkTime=forward>=30/3.6&&r<.39?this.darkTime+e:0,this.darkTime>=.75)){const l=s*1.05;!(o-a<i+l&&lampAt(o)||c>0&&c<i+l)&&snowfallRate(a+l*cos(yaw-heading(a)),snowAir.time+1.05)<.64&&(this.automaticHigh=!0)}const n=beamUniforms.mainBeam,f=+this.high;n.value+=(f-n.value)*(1-Math.exp(-e/(this.high?.066:.035))),this.flash=max(0,this.flash-e),abs(n.value-f)<.001&&(n.value=f);const h=beamUniforms.fogBeam;h.value+=(+this.fog-h.value)*(1-Math.exp(-e/(this.fog?.056:.045))),abs(h.value-+this.fog)<.001&&(h.value=+this.fog);const v=beamUniforms.hid.value;if(ignition.off){const l=ignition.waiting&&!startup.active?min(v.x,windshield):0;v.set(this.manualHigh===null?l:1,0)}else if(startup.active){const l=startup.sinceFire,p=T.MathUtils.smoothstep(l,0,.052);v.set(p*(.43+.57*T.MathUtils.smoothstep(l,.06,2.24)+.42*Math.exp(-l*9)),p*(1-T.MathUtils.smoothstep(l,.06,1.9)))}else v.set(1,0);const m=1-Math.exp(-e/.092);this.pitch??=chassisPitch,this.roll??=chassisRoll,this.pitch+=m*(chassisPitch-this.pitch),this.roll+=m*(chassisRoll-this.roll),beamUniforms.aimLag.value.set(.19*(this.pitch-chassisPitch),.15*(this.roll-chassisRoll))}};function aimHeadlights(){beamUniforms.beamTilt.value.set(chassisPitch,chassisRoll),beamUniforms.snowDensity.value=snowAir.rate;const e=beamUniforms.beamHorizon.value,a=chassisHeave+.64+1.92*chassisPitch,s=cos(yaw-heading(distance));let r=-1;for(let o=0;o<e.length;o++){const t=8*(o+1);r=max(r,(roadHeight(distance+s*(t+1.92))-a)/t),e[o]=r}}const lowBeams=`
 uniform vec2 beamTilt,aimLag,hid,lensDepth;
 uniform float fogBeam;
 const vec3 nightFog=vec3(.159,.216,.297);
@@ -6,8 +6,9 @@ const vec3 dippedWhite=vec3(1.11,.987,.818);
 const vec3 mainWhite=vec3(1.16,.957,.705);
 const vec3 fogWhite=vec3(1.23,.914,.543);
 // Body-space optical centres, metres. Each emitter has its own parallax.
-const vec3 dippedSeat=vec3(.616,.648,-1.91);
-const vec3 mainSeat=vec3(.486,.627,-1.94);
+// Same reflector and housing on the Seven, two filament positions.
+const vec3 dippedSeat=vec3(.509,.615,-2.023);
+const vec3 mainSeat=dippedSeat;
 const vec3 fogSeat=vec3(.455,.282,-1.945);
 vec3 seat(vec3 centre,float side){return vec3(side*centre.x,centre.yz);}
 vec2 angles(vec3 ray){
@@ -20,20 +21,24 @@ vec3 projector(vec3 ray,float side){
  float d=-ray.z;
  if(d<=0.||d>=88.)return vec3(0.);
  vec2 a=angles(ray);
- float az=a.x-side*.012;
- float cut=-.0106+.0078*smoothstep(-.012,.037,az);
+ float az=a.x-side*.028-.007;
+ float cut=-.0126+.0096*smoothstep(-.028,.051,az)+side*.0015;
  float below=cut-a.y;
  float shoulder=smoothstep(.15,.55,abs(az));
- float blur=.0016+.014/d+.004*shoulder;
+ float blur=.0032+.018/d+.006*shoulder;
  float shade=smoothstep(-blur,blur,below);
  float edge=1.-smoothstep(.0,1.3*blur,abs(below+.32*blur));
  float fan=1.-smoothstep(.24,.69,abs(az));
  float focus=1./(1.+62.*az*az+625.*(below-.016)*(below-.016));
  float fill=1.-smoothstep(.105,.38,below);
- float field=fan*(.35*fill+.63*focus+.115*shoulder*fill);
+ // Fluted glass spreads a warm skirt across the verge. The inner
+ // reflector sends a tighter patch just below the cut-off.
+ float rib=az-.118*side;
+ float stripe=1./(1.+130.*rib*rib+410.*(below-.058)*(below-.058));
+ float field=fan*(.278*fill+.702*focus+.113*stripe+.095*shoulder*fill);
  float range=smoothstep(.2,2.,d)*(1.-smoothstep(54.,88.,d))/(1.+.00135*dot(ray,ray));
  vec3 tint=mix(dippedWhite,vec3(.93,1.,1.16),hid.y);
- vec3 mask=tint*tint*shade+vec3(.033,.019,.17)*edge;
+ vec3 mask=tint*tint*shade+vec3(.04,.029,.016)*edge;
  return mask*hid.x*field*field*range;
 }
 float highProjector(vec3 ray,float side){
@@ -165,13 +170,16 @@ vec3 panelSignals(vec3 p,vec3 normal,vec3 eye){
  return result+panel*bounce*(diffuse+.43*coat)*max(0.,-l.y)/(1.+r2);
 }
 `,streetGLSL=`
-uniform vec2 streetAxes[9];
-vec3 streetTint(vec2 axis){
- return mix(vec3(.8,.88,1.),vec3(1.,.51,.23),dot(axis,axis));
+// xy = orientation, z = fixture warmth. Apron lights are omnidirectional.
+uniform vec3 streetAxes[9];
+vec3 streetTint(vec3 axis){
+ vec3 warm=mix(vec3(1.,.72,.49),vec3(1.,.43,.148),axis.z);
+ return mix(vec3(.8,.88,1.),warm,dot(axis.xy,axis.xy));
 }
 // Broad lobes reach along the road. The housing shields the upper
 // hemisphere and the verge behind it.
-float streetFlux(vec3 delta,float power,vec2 axis){
+float streetFlux(vec3 delta,float power,vec3 fixture){
+ vec2 axis=fixture.xy;
  float d2=max(1.,dot(delta,delta));
  if(delta.y<=0.||d2>=1296.)return 0.;
  vec3 dir=delta*inversesqrt(d2);

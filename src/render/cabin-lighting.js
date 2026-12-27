@@ -1,4 +1,4 @@
-const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,c,r){return e.set(c.x,c.y-1.39,c.z).applyQuaternion(r),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,c=new T.Quaternion,r=new T.Matrix4,s=new T.Matrix4,n=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter});uniforms.iceSky.value=n.texture,lens.uniforms.hazyView={value:n.texture};const R=pass(`
+const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-160,-350),interior.add(warm,warm.target),renderer.shadowMap.enabled=!0,renderer.shadowMap.type=T.PCFSoftShadowMap,warm.castShadow=!0,warm.shadow.mapSize.set(1024,1024),warm.shadow.normalBias=1.2,warm.shadow.bias=-19e-5,warm.shadow.autoUpdate=!1,glassFrame.traverse(e=>{e.isMesh&&(e.castShadow=!0)});let lampSpill=0;function fixtureInCabin(e,c,r){return e.set(c.x,c.y-1.39,c.z).applyQuaternion(r),e.z+=.073,e}const cabinLighting=(()=>{const e=new T.Vector3,c=new T.Quaternion,r=new T.Matrix4,s=new T.Matrix4,n=new T.WebGLRenderTarget(1,1,{depthBuffer:!1,type:bufferType,generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter});uniforms.iceSky.value=n.texture,lens.uniforms.hazyView={value:n.texture};const F=pass(`
  uniform sampler2D source;
  void main(){
   vec3 c=texture2D(source,v).rgb;
@@ -13,7 +13,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    for(int j=0;j<3;j++){
     vec3 p=vec3(0.,bed[j],-vec3(7.,12.,20.)[j]);
     vec3 beam=headlampLight(p)*crestShadow(p);
-    radiance+=beam*beam*.19;
+    radiance+=beam*beam*.247;
    }
   }
   // Estimate the clear area for the analytic diffuse approximation.
@@ -146,7 +146,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   return panelLight(p,n,vec3(-.072,-.17,-.724),dial,.018)
    +panelLight(p,n,vec3(.072,-.17,-.724),dial,.018)
    +panelLight(p,n,vec3(.384,-.285,-.658),mix(vec3(.24,.102,.03),vec3(.11,.18,.24),cabNav),mix(.005,.018,cabNav));
- }`,F=`
+ }`,C=`
  uniform mat4 cabClip;
  uniform sampler2D cabRoad,cabAtlas;
  uniform float cabPaths;
@@ -163,7 +163,8 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   sky+=mix(cabSky,cabLeft.rgb,.55)*cabLeft.a*opening(vec3(-.524,.06,-.296)-p,vec3(-1.,0.,0.),n,.46);
   sky+=mix(cabSky,cabRight.rgb,.55)*cabRight.a*opening(vec3(1.04,.06,-.296)-p,vec3(1.,0.,0.),n,.46);
   sky+=cabSky*.52*opening(vec3(.258,.04,1.46)-p,vec3(0.,0.,1.),n,.47);
-  return sky*smoothstep(-.68,-.08,p.y)*.78+(cabLeft.rgb*cabLeft.a+cabRight.rgb*cabRight.a+cabFront.rgb*cabFront.a)*.023;
+  float ceiling=smoothstep(.02,.38,p.y)*max(0.,-n.y);
+  return cabFront.rgb*cabFront.a*ceiling*.14+sky*smoothstep(-.68,-.08,p.y)*.78+(cabLeft.rgb*cabLeft.a+cabRight.rgb*cabRight.a+cabFront.rgb*cabFront.a)*.023;
  }
  // Linear filtering within an XY slice, interpolate Z explicitly.
  vec3 probe(vec3 g,float face){
@@ -248,11 +249,11 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
    weight+=w;
   }
   return mix(sum/weight,fill,alpha*mix(count==0?.52:.32,.78,matte));
- }`,C=T.ShaderChunk.lights_fragment_begin.replace("getSpotLightInfo( spotLight, geometryPosition, directLight );",`getSpotLightInfo( spotLight, geometryPosition, directLight );
-   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function M(t){Object.assign(t.uniforms,i),t.fragmentShader=mobileGLSL+glassOptics+m+F+`
+ }`,M=T.ShaderChunk.lights_fragment_begin.replace("getSpotLightInfo( spotLight, geometryPosition, directLight );",`getSpotLightInfo( spotLight, geometryPosition, directLight );
+   if(directLight.visible)directLight.color*=throughGlass(cabP,normalize(cabLamp-cabP));`);function N(t){Object.assign(t.uniforms,i),t.fragmentShader=mobileGLSL+glassOptics+m+C+`
 `+t.fragmentShader.replace("#include <lights_fragment_begin>",`
     vec3 cabP=(cameraPosition-vViewPosition*mat3(viewMatrix))*.001;
-    `+C).replace("#include <lights_fragment_end>",`
+    `+M).replace("#include <lights_fragment_end>",`
     readSnow();
     vec3 cabN=inverseTransformDirection(geometryNormal,viewMatrix);
     vec3 cabV=inverseTransformDirection(geometryViewDir,viewMatrix);
@@ -269,7 +270,7 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
      // Resolve the independent normal of the smooth top layer once.
      clearcoatRadiance=cabinRay(cabP,reflect(-cabV,coatN),material.clearcoatRoughness,fill);
     #endif
-    #include <lights_fragment_end>`)}let v;function N(){let t=0,L=0;for(let a=0;a<lamps.length&&lampPower[a]>0;a++){const l=lampPower[a]/lamps[a].lengthSq();l>L&&(L=l,t=a)}const u=lamps[t],b=Math.hypot(u.x,u.z),p=lampPower[t]*(1-T.MathUtils.smoothstep(b,21,30));lampSpill=lampPower[t]*max(0,1-b/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-b/18)**2,c.copy(bodyRotation).invert(),fixtureInCabin(e,u,c),p||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const h=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/h)),warm.shadow.camera.near=max(50,h-1900),warm.shadow.camera.far=h+1900,warm.shadow.camera.updateProjectionMatrix(),i.cabPower.value=p*114;const o=i.cabTint.value;streetAxes[t].lengthSq()>.5?o.set(1,.51,.23):o.set(.8,.88,1),warm.color.setRGB(o.x,o.y,o.z),warm.intensity=i.cabPower.value*1e6,warm.shadow.needsUpdate=p>0;const{woods:g,white:k}=winterAt(distance),f=i.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*g+.22*k);f.addScaledVector(o,i.cabPower.value*(.062+.09*k)/e.lengthSq());const x=(a,l,j)=>{const _=(e.x-l)**2+(e.z-j)**2+(e.y+1.39)**2;return a.copy(o).multiplyScalar(p*max(0,41/_-.038))},[D,P,q]=d.u.banks.value;x(P,-2.6,-.6).addScaledVector(f,1.1),x(q,3.1,-.6).addScaledVector(f,1.1),x(D,.26,-7).addScaledVector(f,.56);const V=.5+.5*sin(.59*distance+.87*sin(.31*distance));P.multiplyScalar(1+g*(V-.5)*.33),q.multiplyScalar(1+g*.14*sin(.47*distance+1.6));const y=a=>roadHeight(distance+a*cos(yaw-heading(distance)))-chassisHeave;d.u.bed.value.set(y(7),y(12),y(20)),d.draw(w),i.cabNav.value=+ui.navigation,i.cabTier.value=cfg.preset;for(const[a,l]of driver.hands.entries())l.palm.localToWorld(S[a].set(0,0,24)).multiplyScalar(.001);i.cabPaths.value=cfg.tracing,cfg.tracing&&(v||(v=createCabinPaths(glassOptics+m,i)),v.draw(),i.cabAtlas.value=v.texture),z()}function z(){s.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(r.makeRotationFromQuaternion(bodyRotation));const t=(touchDisplay?[192,256,384]:[192,320,512])[cfg.preset];n.setSize(t,max(1,Math.round(t/camera.aspect))),R.draw(n)}return{update:N,captureRoad:z,shade:M,windows:m,exterior:n.texture}})();function createCabinPaths(e,c){const r=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),s=pass(e+`
+    #include <lights_fragment_end>`)}let v;function D(){let t=0,L=0;for(let a=0;a<lamps.length&&lampPower[a]>0;a++){const l=lampPower[a]/lamps[a].lengthSq();l>L&&(L=l,t=a)}const u=lamps[t],b=Math.hypot(u.x,u.z),p=lampPower[t]*(1-T.MathUtils.smoothstep(b,21,30));lampSpill=lampPower[t]*max(0,1-b/15)**2,shellPaint.envMapIntensity=.02+.23*max(0,1-b/18)**2,c.copy(bodyRotation).invert(),fixtureInCabin(e,u,c),p||e.set(0,6,-3),warm.position.copy(e).multiplyScalar(1e3);const h=warm.position.distanceTo(warm.target.position);warm.angle=Math.asin(min(.95,1820/h)),warm.shadow.camera.near=max(50,h-1900),warm.shadow.camera.far=h+1900,warm.shadow.camera.updateProjectionMatrix(),i.cabPower.value=p*114;const o=i.cabTint.value,k=streetAxes[t].z;streetAxes[t].lengthSq()>.5?o.set(1,.72-.29*k,.49-.342*k):o.set(.8,.88,1),warm.color.setRGB(o.x,o.y,o.z),warm.intensity=i.cabPower.value*1e6,warm.shadow.needsUpdate=p>0;const{woods:g,white:P}=winterAt(distance),f=i.cabSky.value.set(.087,.121,.177).multiplyScalar(1-.54*g+.22*P);f.addScaledVector(o,i.cabPower.value*(.062+.09*P)/e.lengthSq());const x=(a,l,_)=>{const B=(e.x-l)**2+(e.z-_)**2+(e.y+1.39)**2;return a.copy(o).multiplyScalar(p*max(0,49/B-.038))},[V,q,R]=d.u.banks.value;x(q,-2.6,-.6).addScaledVector(f,1.1),x(R,3.1,-.6).addScaledVector(f,1.1),x(V,.26,-7).addScaledVector(f,.56);const j=.5+.5*sin(.59*distance+.87*sin(.31*distance));q.multiplyScalar(1+g*(j-.5)*.33),R.multiplyScalar(1+g*.14*sin(.47*distance+1.6));const y=a=>roadHeight(distance+a*cos(yaw-heading(distance)))-chassisHeave;d.u.bed.value.set(y(7),y(12),y(20)),d.draw(w),i.cabNav.value=+ui.navigation,i.cabTier.value=cfg.preset;for(const[a,l]of driver.hands.entries())l.palm.localToWorld(S[a].set(0,0,24)).multiplyScalar(.001);i.cabPaths.value=cfg.tracing,cfg.tracing&&(v||(v=createCabinPaths(glassOptics+m,i)),v.draw(),i.cabAtlas.value=v.texture),z()}function z(){s.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(r.makeRotationFromQuaternion(bodyRotation));const t=(touchDisplay?[192,256,384]:[192,320,512])[cfg.preset];n.setSize(t,max(1,Math.round(t/camera.aspect))),F.draw(n)}return{update:D,captureRoad:z,shade:N,windows:m,exterior:n.texture}})();function createCabinPaths(e,c){const r=new T.WebGLRenderTarget(108,42,{depthBuffer:!1,type:bufferType}),s=pass(e+`
  uniform int sampleCount;
  vec3 cosineSample(vec3 n,float u,float v){
   float a=v*6.2831853;

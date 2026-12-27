@@ -105,7 +105,7 @@ void main(){
  if(signalState.w>.5&&local.y<3.8&&pos.z< -3.&&pos.z> -56.){
   vec3 foot=vec3(pos.x*.86,pos.y-local.y+.16,pos.z+.48);
   vec3 reflected=headlampLight(foot)*crestShadow(foot);
-  direct+=reflected*vec3(.132,.149,.17)*max(.08,.52-.48*N.y)/(1.+.27*local.y*local.y);
+  direct+=reflected*vec3(.214,.246,.276)*max(.12,.52-.48*N.y)/(1.+.27*local.y*local.y);
  }
  direct=sqrt(direct*direct+signals(pos,N,V,0.,1.));
  float glint=0.;
@@ -118,7 +118,7 @@ void main(){
   if(power>0.){
    vec3 L=delta*inversesqrt(max(.001,q));
    float diffuse=max(0.,.24+.76*dot(N,L));
-   light=sqrt(light*light+streetTint(streetAxes[i])*power*(.04+.61*diffuse));
+   light=sqrt(light*light+streetTint(streetAxes[i])*power*(.051+.61*diffuse+.077*max(0.,-N.y)/(1.+.21*local.y*local.y)));
    if(vPart>.5&&vPart<1.5)
     glint+=power*pow(max(0.,dot(N,normalize(L+V))),28.)*smoothstep(.59,.93,fine);
   }
