@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="e5a73941fcb9c140"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="42eb7146f81d9ad9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="styles/menus.css?v=10861b04740a">
 <link rel="stylesheet" href="styles/wheel.css?v=dba8bf8b3e88">
 <link rel="stylesheet" href="styles/competition.css?v=d60c285bbaa1">
-<link rel="stylesheet" href="styles/standings.css?v=cf814c24dff5">
+<link rel="stylesheet" href="styles/standings.css?v=7c460ed75d00">
 <link rel="stylesheet" href="styles/garage.css?v=8baf4c9564d9">
 <link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
 <link rel="stylesheet" href="styles/home.css?v=ef3fee482be9">
@@ -119,11 +119,34 @@
 </dialog>
 <output id="gearReadout" hidden></output>
 <div id="distanceHUD"><b></b><small></small></div>
+<dialog id="playerStats" class="panel" aria-labelledby="statsTitle">
+ <div class="panelHead"><h2 id="statsTitle">Игроки</h2>
+  <button id="refreshPlayers" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8.3 8.3 0 1 0 0 5"/></svg></button>
+  <button id="closePlayers" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div class="scoreScroll" tabindex="0">
+  <div class="playersFilter"><span>Весь мир · UTC</span>
+   <select id="playersRange" aria-label="Период по UTC" autofocus><option value="1">Сегодня</option><option value="7">За 7 дней</option><option value="30">За 30 дней</option><option value="0" selected>Всё время</option></select>
+  </div>
+  <div class="playersResult">
+  <p id="playersStatus" role="status"></p>
+  <div id="playersChart" aria-live="polite">
+   <div class="playerTotal"><div>Уникальные игроки<span>Включая гостей</span></div><strong id="playersTotal"></strong></div>
+   <dl>
+    <div data-mode="free"><dt>Свободная езда</dt><dd></dd></div>
+    <div data-mode="endurance"><dt>Рейтинговый заезд</dt><dd></dd></div>
+    <div data-mode="daily"><dt>Дорога дня</dt><dd></dd></div>
+   </dl>
+  </div>
+  </div>
+  <p class="playersNote">Считаем с 27 декабря 2026 года после запуска двигателя. Один браузер учитывается один раз в каждом выбранном режиме и один раз в общем итоге.</p>
+ </div>
+</dialog>
 <dialog id="dayBoard" class="panel" aria-labelledby="dayTitle">
  <div class="panelHead"><h2 id="dayTitle">Дорога дня</h2><button class="panelClose" id="dayClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <p id="dayStatus" role="status"></p>
  <ol id="dayList" tabindex="0"></ol>
- <div class="panelFoot"><button id="dayProfile">Мой профиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+ <div class="panelFoot"><button class="showPlayers" aria-haspopup="dialog">Игроки</button><button id="dayProfile">Мой профиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
 </dialog>
 <dialog id="endTrip" class="panel" aria-labelledby="endTitle">
  <div class="panelHead"><h2 id="endTitle">Завершить заезд?</h2></div>
@@ -465,6 +488,7 @@
 </dialog>
 <dialog id="leaders" class="panel" aria-labelledby="boardTitle">
  <div class="panelHead"><h2 id="boardTitle">Рейтинг</h2>
+  <button class="showPlayers" aria-haspopup="dialog" title="Игроки" aria-label="Игроки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h3v8zM10.5 20V4h3v16zM17 20V8h3v12z"/></svg>Игроки</button>
   <button id="leadersTab" aria-controls="ranking" title="Рейтинг" aria-label="Рейтинг">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Рейтинг
   </button>
@@ -588,7 +612,7 @@
 <script src="src/game/state.js?v=0a79713572c2"></script>
 <script src="src/game/fuel.js?v=09f86a42ff5e"></script>
 <script src="src/ui/preferences.js?v=700e29928ded"></script>
-<script src="src/ui/en.js?v=f6aa0b8f398a"></script>
+<script src="src/ui/en.js?v=d4db264362a3"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
 <script src="src/ui/hud.js?v=c913ce1dc0c2"></script>
@@ -597,10 +621,12 @@
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
 <script src="src/ui/workshop.js?v=860001b91642"></script>
 <script src="src/game/routes.js?v=20e6ba90d28a"></script>
-<script src="src/game/competition.js?v=d29782e270cb"></script>
+<script src="src/game/competition.js?v=6aaee3f69706"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=81f084e84bc5"></script>
-<script src="src/ui/world-scores.js?v=d5de64e2da8d"></script>
+<script src="src/ui/world-scores.js?v=c6bacc6ab1f2"></script>
+<script src="src/game/activity.js?v=4de599cdaec9"></script>
+<script src="src/ui/player-stats.js?v=a20bfea958c4"></script>
 <script src="src/ui/players.js?v=ff01d3440a44"></script>
 <script src="src/ui/standings.js?v=e841083fa931"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
@@ -609,8 +635,8 @@
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=8d136d49d7c1"></script>
 <script src="src/ui/screen.js?v=d0371ce76762"></script>
-<script src="src/ui/changelog.js?v=131eb0d7f963"></script>
-<script src="src/ui/en-releases.js?v=55a41838a79d"></script>
+<script src="src/ui/changelog.js?v=e0ad8212b3ae"></script>
+<script src="src/ui/en-releases.js?v=e88712ba1ac2"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -622,7 +648,7 @@
 <script src="src/audio/stereo.js?v=716354798705"></script>
 <script src="src/audio/music.js?v=d8b501484ea9"></script>
 <script src="src/game/input.js?v=65a0b42c686c"></script>
-<script src="src/game/gamepad.js?v=7f4fd515eaeb"></script>
+<script src="src/game/gamepad.js?v=6991982fe867"></script>
 <script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
 <script src="src/game/wheel.js?v=52ee48755b76"></script>
 <script src="src/ui/wheel.js?v=e3cdd1e57069"></script>
