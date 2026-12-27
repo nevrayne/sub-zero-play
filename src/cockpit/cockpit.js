@@ -1,4 +1,4 @@
-const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=>gradient(c,t,o,"#4c5769","#f4f6fb","#808b95","#2a303d","#c7d1dc");function rect(t,o,a,i,e,s=0){c.beginPath(),c.roundRect(t,o,a,i,s),c.fillStyle=e,c.fill()}function line(t,o,a=1){c.strokeStyle=o,c.lineWidth=a,c.stroke(new Path2D(t))}function fill(t,o){c.fillStyle=o,c.fill(new Path2D(t))}function label(t,o,a,i,e="#f5fbff",s=""){c.fillStyle=e,c.font=s+" "+i+"px Frost",c.textAlign="center",pixelLabel(c,t,o,a)}function ring(t,o,a,i,e,s=0,l=tau){c.beginPath(),c.arc(t,o,a,s,l),c.lineWidth=e,c.strokeStyle=i,c.stroke()}function light(t,o){c.shadowColor=t,c.shadowBlur=o*scale}const glassFlowGLSL=`
+const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=>gradient(c,t,o,"#4c5769","#f4f6fb","#808b95","#2a303d","#c7d1dc");function rect(t,o,a,i,e,r=0){c.beginPath(),c.roundRect(t,o,a,i,r),c.fillStyle=e,c.fill()}function line(t,o,a=1){c.strokeStyle=o,c.lineWidth=a,c.stroke(new Path2D(t))}function fill(t,o){c.fillStyle=o,c.fill(new Path2D(t))}function label(t,o,a,i,e="#f5fbff",r=""){c.fillStyle=e,c.font=r+" "+i+"px sans-serif",c.textAlign="center",c.fillText(t,o,a)}function ring(t,o,a,i,e,r=0,s=tau){c.beginPath(),c.arc(t,o,a,r,s),c.lineWidth=e,c.strokeStyle=i,c.stroke()}function light(t,o){c.shadowColor=t,c.shadowBlur=o*scale}const glassFlowGLSL=`
  float divertFlake(inout vec3 p,vec3 flow,float inertia,out vec2 drift){
   float x=p.x-.258;
   float t=clamp((p.z+3.1)/2.65,0.,1.);
@@ -16,7 +16,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   float rear=p.z-1.56+1.85*(p.y-1.12);
   float outside=max(max(front,rear),max(abs(p.x-.258)-.782,p.y-1.78));
   return smoothstep(0.,.16,outside);
- }`,snowfall=(()=>{const t=[18800,28800,42e3],o=rng(84317),a=new T.BufferGeometry,i=new Float32Array(t[2]*3);for(let r=0;r<i.length;r++)i[r]=o();a.setAttribute("position",new T.BufferAttribute(i,3));const e={...beamUniforms,lights:{value:lamps},lampPower:uniforms.lampPower,travelSnow:{value:new T.Vector3},clockSnow:{value:0},carYaw:{value:0},pixels:{value:1},airFlow:{value:new T.Vector3},shutterTime:{value:.006}};e.inertiaSnow={value:new T.Vector4},e.flakeCount={value:0},e.stationOrigin=uniforms.stationOrigin,e.stationAxes=uniforms.stationAxes,e.roofHalf={value:new T.Vector2},e.clusters={value:snowClusters};const s=new T.ShaderMaterial({uniforms:e,transparent:!0,depthWrite:!1,vertexShader:headlightsGLSL+glassFlowGLSL+`
+ }`,snowfall=(()=>{const t=[18800,28800,42e3],o=rng(84317),a=new T.BufferGeometry,i=new Float32Array(t[2]*3);for(let l=0;l<i.length;l++)i[l]=o();a.setAttribute("position",new T.BufferAttribute(i,3));const e={...beamUniforms,lights:{value:lamps},lampPower:uniforms.lampPower,travelSnow:{value:new T.Vector3},clockSnow:{value:0},carYaw:{value:0},pixels:{value:1},airFlow:{value:new T.Vector3},shutterTime:{value:.006}};e.aperture={value:0},e.inertiaSnow={value:new T.Vector4},e.flakeCount={value:0},e.stationOrigin=uniforms.stationOrigin,e.stationAxes=uniforms.stationAxes,e.roofHalf={value:new T.Vector2},e.clusters={value:snowClusters};const r=new T.ShaderMaterial({uniforms:e,transparent:!0,depthWrite:!1,vertexShader:headlightsGLSL+glassFlowGLSL+`
  uniform vec3 lights[9],travelSnow;
  uniform float lampPower[9];
  uniform vec3 airFlow;
@@ -24,8 +24,8 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
  uniform vec2 stationAxes,roofHalf;
  uniform float flakeCount;
  varying float tileSnow,clusterSize;
- uniform float clockSnow,carYaw,pixels,shutterTime;
- varying vec3 tint;varying vec4 shape;varying float phaseSnow;
+ uniform float clockSnow,carYaw,pixels,shutterTime,aperture;
+ varying vec3 tint;varying vec4 shape;varying float phaseSnow,bokeh;
  void main(){
  float f=fract(dot(position,vec3(73.21,17.3,36.57))),t=clockSnow;
  float big=f*f,grain=fract(dot(position,vec3(19.31,87.6,13.07)));
@@ -83,6 +83,13 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
  float projected=pixels*(.009+.037*big)/depth;
  float diam=clamp(projected,1.75,19.);
  fade*=mix(.62,1.,smoothstep(.15,1.75,projected));
+ // A near flake spreads its energy across a defocused aperture, while
+ // its projected velocity still determines the direction of the trail.
+ bokeh=aperture*(1.-smoothstep(1.3,5.6,dist));
+ float radius=min(28.,pixels*.046*bokeh/depth);
+ float original=diam;
+ diam=sqrt(diam*diam+radius*radius);
+ fade*=original*original/(diam*diam);
  // Differentiate the trajectory, including the slow rocking and drag,
  // before projecting it onto the camera for shutter blur.
  vec3 flutter=frequency*vec3(amplitude*cos(a),-.041*sin(a),-.82*amplitude*sin(a*.82));
@@ -99,7 +106,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
  }`,fragmentShader:`
  uniform sampler2D clusters;
  varying float tileSnow,clusterSize;
- varying vec3 tint;varying vec4 shape;varying float phaseSnow;
+ varying vec3 tint;varying vec4 shape;varying float phaseSnow,bokeh;
  void main(){
  vec2 uv=gl_PointCoord*2.-1.;uv.y=-uv.y;
  vec2 p=vec2(dot(uv,shape.xy),dot(uv,vec2(-shape.y,shape.x))*shape.z);
@@ -113,5 +120,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   vec4 fleck=texture2D(clusters,(tile+.5+grain*.47)*.25);
   mask=mix(mask,fleck.a*(.74+.26*fleck.r),.63*smoothstep(4.,12.,clusterSize));
  }
+ float disc=(1.-smoothstep(.68,1.,r))*(.49+.32*smoothstep(.32,.76,r));
+ mask=mix(mask,disc,bokeh);
  gl_FragColor=vec4(tint,min(.96,1.35*mask*shape.w/sqrt(shape.z)));
- }`}),l=new T.Points(a,s);return l.frustumCulled=!1,l.renderOrder=5,scene.add(l),touchDisplay&&mirrorParticles.push({mesh:l,visible:!1}),l.onBeforeRender=snowProjection,()=>{const r=snowAir.rate,f=stationRoofs[winterBlock(distance).chain];e.roofHalf.value.set(.5*f.width,.5*f.length),e.inertiaSnow.value.set(snowAir.lagX,-snowAir.lagS,snowAir.heavyX-snowAir.x,snowAir.s-snowAir.heavyS),blowingSnow(),e.clockSnow.value=snowAir.time;const p=vehicleOrigin();e.travelSnow.value.set(p.x-snowAir.dx,1.4+chassisHeave,snowAir.ds-p.z);const n=mode==="drive",h=n?forward:mode==="ready"?introSpeed:0;e.airFlow.value.set(snowAir.across-(n?slip:0),n?-heaveRate:0,h-snowAir.along),e.shutterTime.value=realisticLens.exposure,e.carYaw.value=yaw,e.flakeCount.value=(touchDisplay?mobileProfile().flakes:t[cfg.preset])*(.255+.745*r),a.setDrawRange(0,Math.ceil(e.flakeCount.value))}})();function drawCab(t){paintGlass(t)}
+ }`}),s=new T.Points(a,r);return s.frustumCulled=!1,s.renderOrder=5,scene.add(s),touchDisplay&&mirrorParticles.push({mesh:s,visible:!1}),s.onBeforeRender=snowProjection,()=>{const l=snowAir.rate,f=stationRoofs[winterBlock(distance).chain];e.roofHalf.value.set(.5*f.width,.5*f.length),e.inertiaSnow.value.set(snowAir.lagX,-snowAir.lagS,snowAir.heavyX-snowAir.x,snowAir.s-snowAir.heavyS),blowingSnow(),e.clockSnow.value=snowAir.time;const p=vehicleOrigin();e.travelSnow.value.set(p.x-snowAir.dx,1.4+chassisHeave,snowAir.ds-p.z);const n=mode==="drive",h=n?forward:mode==="ready"?introSpeed:0;e.airFlow.value.set(snowAir.across-(n?slip:0),n?-heaveRate:0,h-snowAir.along),e.shutterTime.value=currentLens().exposure,e.aperture.value=currentLens().aperture,e.carYaw.value=yaw,e.flakeCount.value=(touchDisplay?mobileProfile().flakes:t[cfg.preset])*(.255+.745*l),a.setDrawRange(0,Math.ceil(e.flakeCount.value))}})();function drawCab(t){paintGlass(t)}

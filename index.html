@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="0ae6462ce0026a60"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="274c5648905dd4cb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -34,8 +34,8 @@
 <link rel="stylesheet" href="styles/home.css?v=710537c0141e">
 <link rel="stylesheet" href="styles/panels.css?v=2baafc4d5f79">
 <link rel="stylesheet" href="styles/trip.css?v=75859c0b382d">
-<link rel="stylesheet" href="styles/motion.css?v=efb0b249b8df">
-<link rel="stylesheet" href="styles/arcade.css?v=79d583b64134">
+<link rel="stylesheet" href="styles/motion.css?v=1318ea50e09a">
+<link rel="stylesheet" href="styles/arcade.css?v=f1ba9f9bb211">
 <link rel="stylesheet" href="styles/frost.css?v=d8acf9dc4ff8">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -335,8 +335,10 @@
 <article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
 <p id="details"></p>
-<label>Разрешение сцены<select id="pixelWidth" aria-describedby="pixelHint"><option value="640">640 × 360</option><option value="800">800 × 450</option><option value="960">960 × 540</option></select></label>
-<p id="pixelHint">Чем меньше разрешение, тем крупнее пиксели. В меню и за рулём переключай варианты клавишами [ и ].</p>
+<label>Стиль изображения<select id="imageMode" aria-describedby="imageHint"><option value="0">Естественный</option><option value="1">Фотореалистичный</option><option value="2">Bodycam</option></select></label>
+<p id="imageHint">Естественный вид без шума, мягкая оптика или широкоугольная камера с заметным зерном.</p>
+<label>Разрешение сцены<select id="pixelWidth" aria-describedby="pixelHint"><option value="0">Авто</option><option value="640">640 px</option><option value="800">800 px</option><option value="960">960 px</option><option value="1280">1280 px</option><option value="1600">1600 px</option><option value="1920">1920 px</option><option value="2560">2560 px</option><option value="3840">3840 px · 4K</option></select></label>
+<p id="pixelHint">«Авто» подбирает разрешение под экран и частоту кадров. Клавиши [ и ] меняют размер в меню и за рулём.</p>
 <label>Ограничение FPS<select id="limit" aria-describedby="limitHint"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
 <p id="limitHint">Задаёт максимум кадров в секунду. Снизь лимит, чтобы сэкономить заряд.</p>
 </article><article id="cameraTab" hidden>
@@ -465,38 +467,38 @@
 <script src="src/world/alignment.js?v=f4009bf33fa4"></script>
 <script src="src/world/forest.js?v=c888e6a9aac4"></script>
 <script src="src/world/headlights.js?v=962f4ea0d662"></script>
-<script src="src/world/road.js?v=8f3d5355c72f"></script>
+<script src="src/world/road.js?v=bbd595309b19"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/snow-fences.js?v=6c974837328f"></script>
-<script src="src/world/signs.js?v=0f8b72be566b"></script>
-<script src="src/world/station.js?v=d529041513de"></script>
-<script src="src/world/cafe.js?v=37c29cf3a10c"></script>
-<script src="src/world/wayside.js?v=500cb09af8e7"></script>
+<script src="src/world/signs.js?v=4ae511d92f4a"></script>
+<script src="src/world/station.js?v=2b917d528b78"></script>
+<script src="src/world/cafe.js?v=ac2ae73ef4dc"></script>
+<script src="src/world/wayside.js?v=e1dc276fc251"></script>
 <script src="src/world/snowpack.js?v=b5e3b165e018"></script>
 <script src="src/world/pass.js?v=ce40eb8684ba"></script>
-<script src="src/world/village.js?v=ccc28f8298f7"></script>
+<script src="src/world/village.js?v=d746b9f96c97"></script>
 <script src="src/world/road-relief.js?v=668519f8f9f9"></script>
-<script src="src/world/landscape.js?v=f17b28c6226e"></script>
+<script src="src/world/landscape.js?v=ee9667c717ff"></script>
 <script src="src/world/wind.js?v=a4f49de3b132"></script>
-<script src="src/world/trees.js?v=13998ae0f31f"></script>
-<script src="src/world/spray.js?v=f661d6e0288e"></script>
+<script src="src/world/trees.js?v=8218f210a2c5"></script>
+<script src="src/world/spray.js?v=e803cd0220f8"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
-<script src="src/cockpit/cockpit.js?v=3a2c1b142894"></script>
+<script src="src/cockpit/cockpit.js?v=0ddeeb3d2536"></script>
 <script src="src/cockpit/grip.js?v=59f78c103750"></script>
 <script src="assets/textures/driver-skin.js?v=6f6ef61cbe04"></script>
 <script src="assets/models/driver-hand.js?v=6becc09bcc02"></script>
-<script src="src/cockpit/driver-hand.js?v=79d55e42a5b5"></script>
-<script src="src/cockpit/hands.js?v=97fe275df951"></script>
+<script src="src/cockpit/driver-hand.js?v=d6db4eaac00f"></script>
+<script src="src/cockpit/hands.js?v=fa32b560d26d"></script>
 <script src="src/cockpit/cluster.js?v=77397dac0f76"></script>
-<script src="src/cockpit/cabin.js?v=2d27913b15ff"></script>
+<script src="src/cockpit/cabin.js?v=6d886c4e14ae"></script>
 <script src="src/cockpit/bonnet-snow.js?v=913227178456"></script>
 <script src="src/exterior/paint.js?v=a81af1b0afe2"></script>
 <script src="src/cockpit/bonnet.js?v=f6d2bd14de17"></script>
 <script src="src/world/glass-snow.js?v=ce44bf2ac185"></script>
 <script src="src/cockpit/mirrors.js?v=b5615a464b3e"></script>
-<script src="assets/models/seven.js?v=9012407fe4d8"></script>
-<script src="src/cockpit/seven.js?v=1e2d42d0e533"></script>
-<script src="src/cockpit/interior.js?v=87d1ad5c910d"></script>
+<script src="assets/models/seven.js?v=053036acd01e"></script>
+<script src="src/cockpit/seven.js?v=bc47b2cc1884"></script>
+<script src="src/cockpit/interior.js?v=0c4661353cbf"></script>
 <script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
 <script src="assets/audio/foley.js?v=74c53d0382e2"></script>
@@ -511,19 +513,20 @@
 <script src="src/audio/engine.js?v=d7d41cbe3d84"></script>
 <script src="src/physics/vehicle.js?v=1dbf66258a06"></script>
 <script src="src/cockpit/wipers.js?v=b81b0ac9796a"></script>
-<script src="src/world/weather.js?v=491b3e47a0e6"></script>
+<script src="src/world/weather.js?v=1d0304f645a5"></script>
 <script src="src/world/windscreen-snow.js?v=0d78de1a02f5"></script>
-<script src="src/render/postprocess.js?v=00a07d819692"></script>
-<script src="src/render/glass.js?v=428cb82cb6fb"></script>
-<script src="src/render/cabin-lighting.js?v=a75cddfcea6e"></script>
-<script src="src/ui/graphics.js?v=144fcea8dff8"></script>
-<script src="src/camera/view.js?v=4f14a780ac33"></script>
+<script src="src/render/postprocess.js?v=8b4d7a3cb0eb"></script>
+<script src="src/render/atmosphere.js?v=4c010e0423d5"></script>
+<script src="src/render/glass.js?v=b2cd49972a4b"></script>
+<script src="src/render/cabin-lighting.js?v=1db0321a6e0f"></script>
+<script src="src/ui/graphics.js?v=100ffef9a6c3"></script>
+<script src="src/camera/view.js?v=cc665e9cb961"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
-<script src="src/game/impact.js?v=06ad0aa21c76"></script>
+<script src="src/game/impact.js?v=54bf697b92b0"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=7d39f176673c"></script>
-<script src="src/ui/preferences.js?v=ceeae9851ad8"></script>
-<script src="src/ui/en.js?v=eb4f18430f75"></script>
+<script src="src/ui/preferences.js?v=f8d68715d792"></script>
+<script src="src/ui/en.js?v=676f414a8d45"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
 <script src="src/ui/hud.js?v=a98524959c83"></script>
@@ -544,10 +547,10 @@
 <script src="src/ui/trip.js?v=ebf62d10670e"></script>
 <script src="src/game/session.js?v=0a143344e951"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
-<script src="src/ui/settings.js?v=cbf50d9c4f07"></script>
+<script src="src/ui/settings.js?v=bfc06faf0ec3"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=c4423928a35e"></script>
-<script src="src/ui/en-releases.js?v=a38ee49d59a0"></script>
+<script src="src/ui/changelog.js?v=f5bb0608ac7e"></script>
+<script src="src/ui/en-releases.js?v=66c7e104d1c3"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -564,7 +567,7 @@
 <script src="src/game/touch.js?v=408859fde2de"></script>
 <script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
 <script src="src/exterior/finish.js?v=9ad06f3cdc4d"></script>
-<script src="src/game/showcase.js?v=633d0f691803"></script>
-<script src="src/game/loop.js?v=329e02cded93"></script>
+<script src="src/game/showcase.js?v=ec21dc168949"></script>
+<script src="src/game/loop.js?v=7c36e0134aa2"></script>
 </body>
 </html>

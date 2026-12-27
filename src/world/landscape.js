@@ -11,7 +11,7 @@ const landscapeProjection=`
  uniform float snowDensity,reach;
  uniform vec3 moonDirection;
  float haze(float d){
-  return exp(-d*(.0028+.007*snowDensity*snowDensity))*(1.-smoothstep(reach-730.,reach,d));
+  return exp(-d*(.0015+.007*snowDensity*snowDensity))*(1.-smoothstep(reach-730.,reach,d));
  }
  vec3 airlight(vec3 p){
   float halo=pow(max(0.,dot(normalize(p),moonDirection)),12.);
@@ -43,7 +43,7 @@ const landscapeProjection=`
    float drift=texture2D(grain,uvLand/1638.4).r;
    float detail=texture2D(grain,uvLand/256.).r;
    float cover=smoothstep(.18,.8,vLand.x+.53*(drift-.5));
-   float snow=floor(5.*smoothstep(.44,.91,N.y+.27*(drift-.5))+.5)*.2;
+   float snow=smoothstep(.46,.93,N.y+.27*(drift-.5));
    vec3 col=mix(vec3(.046,.065,.09),vec3(.168,.218,.298),snow);
    col*=.52+.71*light+.23*detail+.18*drift;
    col=mix(col,vec3(.057,.085,.11)*(.54+drift+light),cover*.89);
