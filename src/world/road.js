@@ -36,7 +36,7 @@ const winterSkyGLSL=`
   float level=log2(max(1.,652.*rough*rough));
   vec3 c=nightSky(textureLod(skyMap,uv,level).rgb,storm);
   return c*c;
- }`,noise=(()=>{const r=new Uint8Array(1048576);for(let s=511;s>=0;s--)for(let l=0;l<512;l++){const f=s*2048+l*4;r[f]=Math.round(random()*255),r[f+3]=255}for(let s=0;s<512;s++)for(let l=0;l<512;l++){const f=s*2048+l*4,x=r[s*2048+(l+1&511)*4]-r[s*2048+(l-1&511)*4],g=r[(s+1&511)*2048+l*4]-r[(s-1&511)*2048+l*4];r[f+1]=256+x>>1,r[f+2]=256+g>>1}const a=new T.DataTexture(r,512,512);return a.wrapS=a.wrapT=T.RepeatWrapping,a.anisotropy=4,a.generateMipmaps=!0,a.magFilter=T.LinearFilter,a.minFilter=T.LinearMipmapLinearFilter,a.needsUpdate=!0,a})(),lamps=Array.from({length:9},()=>new T.Vector3(999,0,999)),uniforms={...beamUniforms,bankNormal:{value:scan("Snow014","NormalGL")},trackNormal:{value:scan("Snow006","NormalGL")},trackAO:{value:scan("Snow006","AmbientOcclusion")},bankAO:{value:scan("Snow014","AmbientOcclusion")},lights:{value:lamps},grain:{value:noise},surfaceMap:{value:surfaceTexture},travel:{value:0},driver:{value:0}};function lampVisibility(e){return 1-(e<0?smoothSnow((-e-66)/21):smoothSnow((e-130)/108))}const lampPower=new Float32Array(lamps.length),streetAxes=beamUniforms.streetAxes.value;uniforms.lampPower={value:lampPower},uniforms.skyMap=skyDome.material.uniforms.map,uniforms.windowOffset={value:0};const lunarAzimuth=(.75-2940/4096)*tau,lunarAltitude=(.5-365/1024)*Math.PI/2;uniforms.moonDirection={value:new T.Vector3},uniforms.forestShade={value:0},uniforms.carShadow={value:new T.Vector4},uniforms.driftLip={value:new T.Vector4};const lastIceView=new T.Matrix4,iceTurn=new T.Matrix4;let iceYaw=0;uniforms.iceSky={value:null},uniforms.iceView={value:new T.Matrix4},uniforms.iceStrength={value:0};const lighting=headlightsGLSL+`uniform vec3 lights[9];uniform float lampPower[9],forestShade;varying vec3 pos;
+ }`,noise=(()=>{const r=new Uint8Array(1048576);for(let s=511;s>=0;s--)for(let l=0;l<512;l++){const f=s*2048+l*4;r[f]=Math.round(random()*255),r[f+3]=255}for(let s=0;s<512;s++)for(let l=0;l<512;l++){const f=s*2048+l*4,x=r[s*2048+(l+1&511)*4]-r[s*2048+(l-1&511)*4],g=r[(s+1&511)*2048+l*4]-r[(s-1&511)*2048+l*4];r[f+1]=256+x>>1,r[f+2]=256+g>>1}const a=new T.DataTexture(r,512,512);return a.wrapS=a.wrapT=T.RepeatWrapping,a.anisotropy=4,a.generateMipmaps=!0,a.magFilter=T.LinearFilter,a.minFilter=T.LinearMipmapLinearFilter,a.needsUpdate=!0,a})(),lamps=Array.from({length:9},()=>new T.Vector3(999,0,999)),uniforms={...beamUniforms,bankNormal:{value:scan("Snow014","NormalGL")},trackNormal:{value:scan("Snow006","NormalGL")},trackAO:{value:scan("Snow006","AmbientOcclusion")},bankAO:{value:scan("Snow014","AmbientOcclusion")},lights:{value:lamps},grain:{value:noise},surfaceMap:{value:surfaceTexture},travel:{value:0},driver:{value:0}};function lampVisibility(e){return 1-(e<0?smoothSnow((-e-66)/21):smoothSnow((e-130)/108))}const lampPower=new Float32Array(lamps.length),streetAxes=beamUniforms.streetAxes.value;uniforms.lampPower={value:lampPower},uniforms.skyMap=skyDome.material.uniforms.map,uniforms.windowOffset={value:0};const lunarAzimuth=(.75-2940/4096)*tau,lunarAltitude=(.5-365/1024)*Math.PI/2;uniforms.moonDirection={value:new T.Vector3},uniforms.forestShade={value:0},uniforms.carShadow={value:new T.Vector4},uniforms.cafeEntry={value:new T.Vector4},uniforms.driftLip={value:new T.Vector4};const lastIceView=new T.Matrix4,iceTurn=new T.Matrix4;let iceYaw=0;uniforms.iceSky={value:null},uniforms.iceView={value:new T.Matrix4},uniforms.iceStrength={value:0};const lighting=headlightsGLSL+`uniform vec3 lights[9];uniform float lampPower[9],forestShade;varying vec3 pos;
 uniform vec4 driftLip;
 float groundBeamShadow(){
 float visibility=crestShadow(pos);
@@ -139,6 +139,7 @@ vec3 forecourt(vec3 col,vec3 p,vec3 normal,vec3 viewDir,vec3 beam,float lat,floa
  }
 `,groundMat=new T.ShaderMaterial({...horizonBlend,uniforms,side:T.DoubleSide,vertexShader:sectionGLSL+`attribute float lateral,canopyShade,cover;attribute vec4 snowMark;
 attribute float settled,tyrePolish;
+uniform vec4 carShadow;
 centroid varying float burnish;
 centroid varying vec3 roadFrame;
 // A thin bank triangle may cover only one MSAA sample. Interpolating at
@@ -160,6 +161,10 @@ void main(){
  float windrow=ploughedLip(lat,travel-position.z,cover);
  depthSnow+=windrow;
  pos=(modelMatrix*vec4(bendRoad(frame,position+vec3(0.,mark.x+settled+windrow,0.)),1.)).xyz;
+ if(carShadow.w>0.){
+  vec2 wheel=vec2(abs(pos.x)-.674,pos.z-(pos.z<0.?-1.46:.964));
+  pos.y-=.036*(1.-smoothstep(.03,.245,abs(wheel.x)))*(1.-smoothstep(.08,.51,abs(wheel.y)));
+ }
  gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
 }`,fragmentShader:exteriorOptics+`
 #define SIGNAL_GROUND
@@ -167,7 +172,7 @@ void main(){
 centroid varying float treeShade,depthSnow,freshLayer,burnish;
 uniform vec3 moonDirection;
 uniform float windowOffset;
-uniform vec4 carShadow;
+uniform vec4 carShadow,cafeEntry;
 centroid varying vec3 snowGradient;
 centroid varying vec4 mark;
 centroid varying vec3 roadFrame;
@@ -426,6 +431,21 @@ if(abs(pos.z)<15.&&abs(pos.x)<13.){
  flux+=foregroundFlux(pos,micro,viewDir,wet,rough,diffuse);
  col=sqrt(col*col+flux);
 }
+// Alternating boot soles lead to the bottom step in building coordinates.
+if(dot(cafeEntry.zw,cafeEntry.zw)>.5&&lat>4.5){
+ vec2 door=mat2(cafeEntry.z,-cafeEntry.w,cafeEntry.w,cafeEntry.z)*(pos.xz-cafeEntry.xy);
+ float walk=10.72-door.x;
+ if(walk>0.&&walk<6.2){
+  float stepNo=floor(walk/.54);
+  float heel=fract(walk/.54)*.54-.25+.034*sin(4.7*stepNo);
+  float foot=door.y-.16*sign(mod(stepNo,2.)-.5)-.066*walk*walk+.053*cos(stepNo*2.11);
+  vec2 sole=vec2(heel,foot-.4*heel);
+  float stamp=length(sole*vec2(6.8,14.2))+.28*(b-.5);
+  float crisp=1.-smoothstep(8.,26.,length(pos));
+  col*=1.-crisp*(1.-smoothstep(.73,1.16,stamp))*(.34+.084*cos(heel*127.))*(1.-cut);
+  col+=crisp*.053*(1.-smoothstep(.0,.32,abs(stamp-1.12)));
+ }
+}
 // Contact patch on the actual road surface, including its displacement.
 if(carShadow.w>0. && abs(pos.z)<5. && abs(pos.x)<4.){
  vec2 q=pos.xz;
@@ -435,6 +455,8 @@ if(carShadow.w>0. && abs(pos.z)<5. && abs(pos.x)<4.){
  vec2 tyre=abs(vec2(abs(pos.x)-(pos.z<0.?.6825:.6605),pos.z-(pos.z<0.?-1.46:.964)));
  tyre=max(tyre-vec2(.079,.038),vec2(0.));
  float contact=1.-smoothstep(.045,.29,length(tyre));
+ float rim=abs(tyre.x-.046+.037*(b-.5));
+ col*=1.+.21*(1.-smoothstep(.018,.083,rim))*(1.-smoothstep(.13,.41,tyre.y))*(.54+a);
  vec2 projected=q-carShadow.xy;
  float castDistance=length(max(abs(projected)-vec2(.78,2.),vec2(0.)));
  float shade=max(contact*.98,occlusion*.68);
