@@ -88,9 +88,9 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
  // margins follow the header, A/B pillars and belt line of buildCabin.
  // Rear glazing is an approximation beyond the modelled front seats.
  float paneExit(vec3 p,vec3 d,out vec3 n){
-  float t=(.9565+p.z-.95*p.y)/max(.00001,.95*d.y-d.z);
+  float t=(1.0665+p.z-.95*p.y)/max(.00001,.95*d.y-d.z);
   n=frontNormal;
-  float side=(d.x<0.?p.x+.524:1.04-p.x)/max(.00001,abs(d.x));
+  float side=(d.x<0.?p.x+.372:1.048-p.x)/max(.00001,abs(d.x));
   if(side<t){t=side;n=vec3(sign(d.x),0.,0.);}
   float rear=(1.61-p.z-1.42*p.y)/max(.00001,d.z+1.42*d.y);
   if(rear<t){t=rear;n=normalize(vec3(0.,1.42,1.));}
@@ -101,11 +101,11 @@ const warm=new T.SpotLight(16759681,0,0,.4,.04,2);warm.target.position.set(258,-
   float edge=min(q.y+.126,.265-q.y);
   vec2 px;
   if(front||back){
-   edge=min(edge,(back?.61:.732)-abs(q.x-.258)-.17*max(q.y,0.));
+   edge=min(edge,(back?.61:.732)-abs(q.x-.338)-.17*max(q.y,0.));
    px=vec2(q.x+.524,.65-(q.y+.13)*1.37931);
   }else{
-   back=q.z>.337;
-   if(back)edge=min(edge,min(q.z-.410,1.035-q.z));
+   back=q.z>-.186;
+   if(back)edge=min(edge,min(q.z+.142,.641-q.z));
    else{
     edge=.001*sideBorder(q*1000.);
     px=.001*sideFilm(q*1000.)+vec2(n.x>0.?.8:0.,.658);

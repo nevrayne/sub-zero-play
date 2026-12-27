@@ -1,4 +1,4 @@
-const evoBodyColor=12567236,evoPaint=(()=>{const e=new T.Color(12567236),t=e.clone().convertLinearToSRGB();function a(o){e.setHex(o?12567236:14293798),t.copy(e).convertLinearToSRGB()}return{linear:e,reflected:t,select:a}})(),silverPaintGLSL=`
+const personalBodyColor=1064502,bodyPaint=(()=>{const e=new T.Color(1064502),t=e.clone().convertLinearToSRGB();function a(o){e.setHex(o?1064502:14293798),t.copy(e).convertLinearToSRGB()}return{linear:e,reflected:t,select:a}})(),bodyPaintGLSL=`
  const float coatIOR=1.51;
  const float alloyRough=.365;
  const float flakeFraction=.56;

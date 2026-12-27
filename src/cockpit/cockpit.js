@@ -12,7 +12,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   drift=lift*flow.z*6.*(t*(1.-t)*wake/2.65-tail*(1.-tail)*rise/1.45);
   // Hand off to glass deposits at the pane. World particles must not
   // cross the eye or be visible inside the car when looking sideways.
-  float front=.95*(p.y-1.39)-.9565-p.z;
+  float front=.95*(p.y-1.39)-1.0665-p.z;
   float rear=p.z-1.56+1.85*(p.y-1.12);
   float outside=max(max(front,rear),max(abs(p.x-.258)-.782,p.y-1.78));
   return smoothstep(0.,.16,outside);

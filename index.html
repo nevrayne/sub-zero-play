@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="ru" data-build="a82cd13ebf2332f4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="0ae6462ce0026a60"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
 <link rel="license" href="credits.txt">
-<meta name="description" content="За руль Evolution IX на заснеженной трассе. Пройди дорогу дня, поделись маршрутом или сохрани лучший занос на видео.">
+<meta name="description" content="За руль ВАЗ-2107 на заснеженной трассе. Пройди дорогу дня, поделись маршрутом или сохрани лучший занос на видео.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sub Zero">
 <meta property="og:title" content="Sub Zero">
-<meta property="og:description" content="Зимняя дорога, свет фар и Evolution IX. Садись за руль прямо в браузере.">
+<meta property="og:description" content="Зимняя дорога, свет фар и ВАЗ-2107. Садись за руль прямо в браузере.">
 <meta property="og:image" content="https://nevrayne.github.io/sub-zero-play/assets/sub-zero-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Вид из салона Evolution IX на заснеженную дорогу и тёплые окна кафе">
+<meta property="og:image:alt" content="ВАЗ-2107 у придорожного кафе зимней ночью">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sub Zero">
-<meta name="twitter:description" content="Drive an Evolution IX on snow-covered roads. Play in your browser.">
+<meta name="twitter:description" content="Drive a VAZ-2107 on snow-covered roads. Play in your browser.">
 <meta name="twitter:image" content="https://nevrayne.github.io/sub-zero-play/assets/sub-zero-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
 <link rel="stylesheet" href="styles/ui.css?v=b2f878cee20a">
@@ -165,7 +165,7 @@
     <div><strong id="octane"></strong><span id="fuelQuality"></span></div>
    </div>
    <div class="serviceLine">В баке <b id="levelLabel"></b></div>
-   <div class="tankTrack"><progress id="tankBar" max="55" aria-label="Заполнение бака"></progress><i aria-hidden="true"></i></div>
+   <div class="tankTrack"><progress id="tankBar" max="39" aria-label="Заполнение бака"></progress><i aria-hidden="true"></i></div>
    <div id="fuelDiscount"></div>
   </div>
   <div class="serviceOptions">
@@ -335,6 +335,8 @@
 <article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
 <p id="details"></p>
+<label>Разрешение сцены<select id="pixelWidth" aria-describedby="pixelHint"><option value="640">640 × 360</option><option value="800">800 × 450</option><option value="960">960 × 540</option></select></label>
+<p id="pixelHint">Чем меньше разрешение, тем крупнее пиксели. В меню и за рулём переключай варианты клавишами [ и ].</p>
 <label>Ограничение FPS<select id="limit" aria-describedby="limitHint"><option value="0">Без ограничений</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option></select></label>
 <p id="limitHint">Задаёт максимум кадров в секунду. Снизь лимит, чтобы сэкономить заряд.</p>
 </article><article id="cameraTab" hidden>
@@ -448,7 +450,7 @@
   </div>
   <div id="scoreHistory"></div>
   <div id="garageView" hidden>
-   <h3 class="statsHeading">Lancer Evolution IX</h3>
+   <h3 class="statsHeading">ВАЗ-2107</h3>
    <dl id="garageStats" class="driverStats"></dl>
   </div>
  </div>
@@ -463,7 +465,7 @@
 <script src="src/world/alignment.js?v=f4009bf33fa4"></script>
 <script src="src/world/forest.js?v=c888e6a9aac4"></script>
 <script src="src/world/headlights.js?v=962f4ea0d662"></script>
-<script src="src/world/road.js?v=78affde3549d"></script>
+<script src="src/world/road.js?v=8f3d5355c72f"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
 <script src="src/world/snow-fences.js?v=6c974837328f"></script>
 <script src="src/world/signs.js?v=0f8b72be566b"></script>
@@ -477,67 +479,59 @@
 <script src="src/world/landscape.js?v=f17b28c6226e"></script>
 <script src="src/world/wind.js?v=a4f49de3b132"></script>
 <script src="src/world/trees.js?v=13998ae0f31f"></script>
-<script src="src/world/spray.js?v=5e6064b371f1"></script>
+<script src="src/world/spray.js?v=f661d6e0288e"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
-<script src="src/cockpit/cockpit.js?v=c211c0c6ec6e"></script>
-<script src="src/cockpit/grip.js?v=aea7a880d388"></script>
+<script src="src/cockpit/cockpit.js?v=3a2c1b142894"></script>
+<script src="src/cockpit/grip.js?v=59f78c103750"></script>
 <script src="assets/textures/driver-skin.js?v=6f6ef61cbe04"></script>
 <script src="assets/models/driver-hand.js?v=6becc09bcc02"></script>
-<script src="src/cockpit/driver-hand.js?v=e0659abc1d5b"></script>
-<script src="src/cockpit/hands.js?v=e0142b86d4da"></script>
-<script src="src/cockpit/cluster.js?v=42d0b9866188"></script>
-<script src="src/cockpit/steering.js?v=93ce9d01043f"></script>
-<script src="src/cockpit/dashboard.js?v=2507bc920de1"></script>
-<script src="src/cockpit/doors.js?v=65f1d76e1781"></script>
-<script src="src/cockpit/cabin.js?v=59b493526896"></script>
-<script src="src/cockpit/bonnet-snow.js?v=e4f3dbeb28af"></script>
-<script src="src/exterior/paint.js?v=8022857354b1"></script>
-<script src="src/cockpit/bonnet.js?v=3379c3d89869"></script>
-<script src="src/world/glass-snow.js?v=73f37beb7aff"></script>
-<script src="src/cockpit/mirrors.js?v=0032b4503d04"></script>
-<script src="src/cockpit/interior.js?v=df905ca12302"></script>
+<script src="src/cockpit/driver-hand.js?v=79d55e42a5b5"></script>
+<script src="src/cockpit/hands.js?v=97fe275df951"></script>
+<script src="src/cockpit/cluster.js?v=77397dac0f76"></script>
+<script src="src/cockpit/cabin.js?v=2d27913b15ff"></script>
+<script src="src/cockpit/bonnet-snow.js?v=913227178456"></script>
+<script src="src/exterior/paint.js?v=a81af1b0afe2"></script>
+<script src="src/cockpit/bonnet.js?v=f6d2bd14de17"></script>
+<script src="src/world/glass-snow.js?v=ce44bf2ac185"></script>
+<script src="src/cockpit/mirrors.js?v=b5615a464b3e"></script>
+<script src="assets/models/seven.js?v=9012407fe4d8"></script>
+<script src="src/cockpit/seven.js?v=1e2d42d0e533"></script>
+<script src="src/cockpit/interior.js?v=87d1ad5c910d"></script>
 <script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
-<script src="assets/audio/foley.js?v=bb2f1d6945ca"></script>
-<script src="assets/audio/details.js?v=240d97612436"></script>
+<script src="assets/audio/foley.js?v=74c53d0382e2"></script>
+<script src="assets/audio/details.js?v=0d3d331c1e03"></script>
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
 <script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
-<script src="src/audio/foley.js?v=29fc39db1220"></script>
+<script src="src/audio/foley.js?v=ab5d3d256487"></script>
 <script src="src/audio/transmission.js?v=2256c7bc4898"></script>
-<script src="src/audio/motor.js?v=26c43b859536"></script>
+<script src="src/audio/motor.js?v=c9c66325024a"></script>
 <script src="src/audio/surroundings.js?v=96d176e0edad"></script>
 <script src="src/audio/tyres.js?v=e6e676cc0fe8"></script>
-<script src="src/audio/engine.js?v=407345c66b84"></script>
-<script src="src/physics/turbo.js?v=3a190c2c3395"></script>
-<script src="src/physics/vehicle.js?v=d67ea4387c45"></script>
-<script src="src/cockpit/wipers.js?v=1e2e6383153b"></script>
-<script src="src/world/weather.js?v=79b31468ef07"></script>
-<script src="src/world/windscreen-snow.js?v=153b985e139e"></script>
+<script src="src/audio/engine.js?v=d7d41cbe3d84"></script>
+<script src="src/physics/vehicle.js?v=1dbf66258a06"></script>
+<script src="src/cockpit/wipers.js?v=b81b0ac9796a"></script>
+<script src="src/world/weather.js?v=491b3e47a0e6"></script>
+<script src="src/world/windscreen-snow.js?v=0d78de1a02f5"></script>
 <script src="src/render/postprocess.js?v=00a07d819692"></script>
-<script src="src/render/glass.js?v=9b101df10731"></script>
-<script src="src/render/cabin-lighting.js?v=6f3cac52fd0f"></script>
-<script src="src/ui/graphics.js?v=fd0e59328f0b"></script>
-<script src="src/camera/view.js?v=53a4580e4d50"></script>
-<script src="src/exterior/wheels.js?v=58a123c4f1da"></script>
-<script src="src/exterior/nose.js?v=e99da583ed76"></script>
-<script src="src/exterior/tail.js?v=24560fd21cf9"></script>
-<script src="src/exterior/reflections.js?v=eb53f10951a9"></script>
-<script src="src/exterior/finish.js?v=e4520689dcb8"></script>
-<script src="src/exterior/evo.js?v=023de05f85fe"></script>
+<script src="src/render/glass.js?v=428cb82cb6fb"></script>
+<script src="src/render/cabin-lighting.js?v=a75cddfcea6e"></script>
+<script src="src/ui/graphics.js?v=144fcea8dff8"></script>
+<script src="src/camera/view.js?v=4f14a780ac33"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=06ad0aa21c76"></script>
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
-<script src="src/game/fuel.js?v=09f86a42ff5e"></script>
+<script src="src/game/fuel.js?v=7d39f176673c"></script>
 <script src="src/ui/preferences.js?v=ceeae9851ad8"></script>
-<script src="src/ui/en.js?v=a7554223bc90"></script>
+<script src="src/ui/en.js?v=eb4f18430f75"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
 <script src="src/ui/hud.js?v=a98524959c83"></script>
-<script src="src/game/economy.js?v=acc7aa48b465"></script>
+<script src="src/game/economy.js?v=c63ceb8fc64d"></script>
 <script src="src/ui/home.js?v=0c88e19ea2f1"></script>
-<script src="src/game/blade-wear.js?v=787e323413ef"></script>
+<script src="src/game/blade-wear.js?v=1651132c27c8"></script>
 <script src="src/ui/workshop.js?v=860001b91642"></script>
-<script src="src/game/routes.js?v=20e6ba90d28a"></script>
+<script src="src/game/routes.js?v=47ab0e1a8779"></script>
 <script src="src/game/competition.js?v=6aaee3f69706"></script>
 <template id="studioVoice"><script src="assets/audio/navigator-studio.js?v=9ef891e26b1f"></script></template>
 <script src="src/ui/pace-notes.js?v=23a0b5ab4d92"></script>
@@ -550,10 +544,10 @@
 <script src="src/ui/trip.js?v=ebf62d10670e"></script>
 <script src="src/game/session.js?v=0a143344e951"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
-<script src="src/ui/settings.js?v=469117221449"></script>
+<script src="src/ui/settings.js?v=cbf50d9c4f07"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=f92129feedec"></script>
-<script src="src/ui/en-releases.js?v=06e18d61b8e3"></script>
+<script src="src/ui/changelog.js?v=c4423928a35e"></script>
+<script src="src/ui/en-releases.js?v=a38ee49d59a0"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -565,11 +559,12 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
 <script src="src/audio/music.js?v=d8b501484ea9"></script>
-<script src="src/game/input.js?v=a8cf707f74bd"></script>
-<script src="src/game/gamepad.js?v=6e325661fae7"></script>
+<script src="src/game/input.js?v=e7efb33037fa"></script>
+<script src="src/game/gamepad.js?v=a05b227a2d0e"></script>
 <script src="src/game/touch.js?v=408859fde2de"></script>
 <script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
-<script src="src/game/showcase.js?v=30c523a2ecca"></script>
-<script src="src/game/loop.js?v=030be4c948f1"></script>
+<script src="src/exterior/finish.js?v=9ad06f3cdc4d"></script>
+<script src="src/game/showcase.js?v=633d0f691803"></script>
+<script src="src/game/loop.js?v=329e02cded93"></script>
 </body>
 </html>
