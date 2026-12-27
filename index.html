@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="6e5201006b1c1b5e"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="821ada77d45c7a00"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -27,18 +27,16 @@
 <link rel="stylesheet" href="styles/touch-layout.css?v=58dd7b85234a">
 <link rel="stylesheet" href="styles/media.css?v=86179ac232f0">
 <link rel="stylesheet" href="styles/menus.css?v=10861b04740a">
-<link rel="stylesheet" href="styles/wheel.css?v=3474ead83b26">
 <link rel="stylesheet" href="styles/competition.css?v=107e55f14043">
 <link rel="stylesheet" href="styles/standings.css?v=19c64127b702">
 <link rel="stylesheet" href="styles/garage.css?v=1b2b601de8d6">
 <link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
 <link rel="stylesheet" href="styles/home.css?v=30ad4eb17431">
-<link rel="stylesheet" href="styles/panels.css?v=5f715b327103">
+<link rel="stylesheet" href="styles/panels.css?v=de19c880ee16">
 <link rel="stylesheet" href="styles/trip.css?v=4fd974c110e2">
 <link rel="stylesheet" href="styles/motion.css?v=64a6df8e8626">
-<link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
-<link rel="stylesheet" href="styles/arcade.css?v=aa12d26400f1">
-<link rel="stylesheet" href="styles/frost.css?v=dc1b8496fda8">
+<link rel="stylesheet" href="styles/arcade.css?v=fb7e90c57112">
+<link rel="stylesheet" href="styles/frost.css?v=3a647283bb51">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -75,9 +73,6 @@
   <svg class="startFlag" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 25V5c7-4 13 4 20 0v13c-7 4-13-4-20 0"/><path fill="currentColor" stroke="none" d="M4 5q2.5-1.5 5-1v4.3q-2.5-.5-5 1zm10 0q2.5.8 5 1v4.3q-2.5-.2-5-1zM9 8.3l5 1v4.4l-5-1zm10 2q2.5.5 5-1v4.4q-2.5 1.5-5 1zM4 13.7q2.5-1.5 5-1V17q-2.5-.5-5 1zm10 0 5 1V19l-5-1z"/></svg>
   <kbd id="gas">W</kbd><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
  </button>
- <button id="enterVR" hidden aria-label="Начать заезд в VR" title="Сядь прямо и смотри вперёд. Home — центр, P — пауза, End — выход">
-  <svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 2h10v1H1zM0 3h2v1H0zM10 3h2v1H10zM0 4h1v1H0zM11 4h1v1H11zM0 5h1v1H0zM3 5h2v1H3zM7 5h2v1H7zM11 5h1v1H11zM0 6h1v1H0zM3 6h2v1H3zM7 6h2v1H7zM11 6h1v1H11zM0 7h1v1H0zM5 7h2v1H5zM11 7h1v1H11zM0 8h1v1H0zM4 8h4v1H4zM11 8h1v1H11zM1 9h4v1H1zM8 9h3v1H8z"/></svg>VR
- </button>
  <button id="newRoad" hidden>Новая дорога</button>
  <button id="showLeaders" aria-haspopup="dialog">
   <span class="rankTitle"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h10v1H1zM0 2h2v1H0zM3 2h3v1H3zM8 2h1v1H8zM10 2h2v1H10zM0 3h1v1H0zM3 3h1v1H3zM8 3h1v1H8zM11 3h1v1H11zM1 4h1v1H1zM3 4h1v1H3zM8 4h1v1H8zM10 4h1v1H10zM2 5h2v1H2zM8 5h2v1H8zM3 6h2v1H3zM7 6h2v1H7zM4 7h4v1H4zM5 8h2v1H5zM5 9h2v1H5zM2 10h8v1H2z"/></svg>Рейтинг</span>
@@ -94,7 +89,6 @@
  <div id="result" tabindex="0" role="region" aria-label="Данные заезда"></div>
  <div class="tripActions">
   <div id="action"></div>
-  <button id="resumeVR" hidden>Продолжить в VR</button>
   <div id="resultMovie" hidden>
    <button id="reviewRide" aria-label="Посмотреть запись"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM1 2h4v1H1zM1 3h5v1H1zM1 4h7v1H1zM1 5h9v1H1zM1 6h9v1H1zM1 7h7v1H1zM1 8h5v1H1zM1 9h4v1H1zM1 10h2v1H1z"/></svg><span>Посмотреть запись</span><b id="clipLength"></b></button>
    <button id="saveRide" aria-label="Скачать MP4"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M5 0h2v1H5zM5 1h2v1H5zM5 2h2v1H5zM5 3h2v1H5zM1 4h2v1H1zM5 4h2v1H5zM9 4h2v1H9zM2 5h8v1H2zM3 6h6v1H3zM4 7h4v1H4zM5 8h2v1H5zM0 9h1v1H0zM11 9h1v1H11zM0 10h1v1H0zM11 10h1v1H11zM0 11h12v1H0z"/></svg><span>Скачать MP4</span><b id="clipSize"></b></button>
@@ -309,37 +303,6 @@
   <button data-touch="lt">Тормоз</button><button data-touch="rt">Газ</button>
  </div>
 </div>
-<dialog id="wheelPanel" class="panel" aria-labelledby="wheelTitle">
- <div class="panelHead"><h2 id="wheelTitle">Руль и педали</h2><button class="panelClose" id="wheelDone">Готово <kbd>Esc</kbd></button></div>
- <div class="wheelBody">
-  <label>Руль<select id="wheelDevice"></select></label>
-  <label id="pedalRow">Педали<select id="wheelPedals"></select></label>
-  <div class="wheelGuide"><svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2zM5 2v1H3v2H2v2h12V5h-1V3h-2V2zM2 9v2h1v2h2v1h2v-4H5V9zM14 9h-3v1H9v4h2v-1h2v-2h1z"/><path class="lightPixel" stroke="none" d="M6 6h4v4H6z"/></svg><div><p id="wheelHint" role="status"></p><progress id="wheelStep" max="5" aria-label="Калибровка" hidden></progress></div></div>
-  <div id="wheelLive" hidden>
-   <div><span>Поворот</span><meter id="wheelTurn" aria-label="Поворот" min="-1" max="1"></meter><output></output></div>
-   <div><span>Газ</span><meter id="wheelGas" aria-label="Газ"></meter><output></output></div>
-   <div><span>Тормоз</span><meter id="wheelBrake" aria-label="Тормоз"></meter><output></output></div>
-  </div>
-  <div class="buttons"><button id="wheelCal" class="primary">Калибровать</button><button id="wheelSkip" hidden>Без педалей</button><button id="wheelCancel" hidden>Отмена</button></div>
-  <div id="wheelControls" hidden>
-   <label>Управление рулём<input id="wheelEnabled" type="checkbox"></label>
-   <label>Мёртвая зона руля<input type="range" min="0" max="15" id="wheelDead"><output></output></label>
-   <details id="wheelKeys"><summary>Кнопки руля</summary>
-    <p>Выбери действие и нажми кнопку на руле. Повторное назначение той же кнопки снимет привязку.</p>
-    <div id="wheelActions"></div>
-   </details>
-   <details id="wheelPower"><summary>Силовая отдача · Logitech</summary>
-    <p>Экспериментальная отдача WebHID для G923 в режиме ПК, G29 и G920. Без TRUEFORCE. Отключи пружину центрирования в драйвере. Держи руль обеими руками.</p>
-    <label>Сила<input type="range" min="0" max="70" step="5" id="wheelGain"><output></output></label>
-    <label>Демпфирование<input type="range" min="0" max="100" step="5" id="wheelDamp"><output></output></label>
-    <label>Неровности дороги<input type="range" min="0" max="100" step="5" id="wheelRoad"><output></output></label>
-    <label>Инверсия усилия<input type="checkbox" id="wheelInvert"></label>
-    <p id="wheelStatus" role="status"></p>
-    <div class="buttons"><button id="wheelConnect">Подключить WebHID</button><button id="wheelTest" hidden>Проверить вправо</button><button class="primary" id="wheelArm" hidden>Тянет вправо · Включить</button></div>
-   </details>
-  </div>
- </div>
-</dialog>
 <dialog id="help" class="panel" aria-labelledby="helpTitle">
 <div class="panelHead"><h2 id="helpTitle">Управление</h2>
  <div class="devices" role="group" aria-label="Устройство"><button id="keyboardGuide">Клавиатура</button><button id="padGuide">Xbox</button></div>
@@ -368,7 +331,7 @@
  <button data-tab="captureTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM2 1h2v1H2zM8 1h2v1H8zM1 2h1v1H1zM10 2h1v1H10zM0 3h1v1H0zM4 3h4v1H4zM11 3h1v1H11zM0 4h1v1H0zM3 4h6v1H3zM11 4h1v1H11zM0 5h1v1H0zM3 5h6v1H3zM11 5h1v1H11zM0 6h1v1H0zM3 6h6v1H3zM11 6h1v1H11zM0 7h1v1H0zM3 7h6v1H3zM11 7h1v1H11zM0 8h1v1H0zM4 8h4v1H4zM11 8h1v1H11zM1 9h1v1H1zM10 9h1v1H10zM2 10h2v1H2zM8 10h2v1H8zM4 11h4v1H4z"/></svg>Запись</button>
 </nav>
 <article id="generalTab"></article>
-<article id="controlTab" hidden><button id="wheelSetup">Руль и педали →</button><button id="controlGuide">Управление и клавиши →</button></article>
+<article id="controlTab" hidden><button id="controlGuide">Управление и клавиши →</button></article>
 <article id="voiceTab" hidden></article>
 <article id="video" hidden>
 <label>Качество графики<select id="preset" aria-describedby="details"><option value="-1">Авто</option><option value="0">Производительность</option><option value="1">Высокое</option><option value="2">Кинематографическое</option></select></label>
@@ -513,7 +476,7 @@
 <script src="src/world/road-relief.js?v=668519f8f9f9"></script>
 <script src="src/world/landscape.js?v=f17b28c6226e"></script>
 <script src="src/world/wind.js?v=a4f49de3b132"></script>
-<script src="src/world/trees.js?v=467e4e1714e6"></script>
+<script src="src/world/trees.js?v=13998ae0f31f"></script>
 <script src="src/world/spray.js?v=5e6064b371f1"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
 <script src="src/cockpit/cockpit.js?v=c211c0c6ec6e"></script>
@@ -531,14 +494,14 @@
 <script src="src/exterior/paint.js?v=8022857354b1"></script>
 <script src="src/cockpit/bonnet.js?v=3379c3d89869"></script>
 <script src="src/world/glass-snow.js?v=73f37beb7aff"></script>
-<script src="src/cockpit/mirrors.js?v=dd5730438622"></script>
+<script src="src/cockpit/mirrors.js?v=0032b4503d04"></script>
 <script src="src/cockpit/interior.js?v=df905ca12302"></script>
 <script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
 <script src="assets/audio/foley.js?v=bb2f1d6945ca"></script>
 <script src="assets/audio/details.js?v=240d97612436"></script>
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
-<script src="src/audio/acoustics.js?v=b8b96f818e1f"></script>
+<script src="src/audio/acoustics.js?v=0dfb923676b9"></script>
 <script src="src/audio/foley.js?v=29fc39db1220"></script>
 <script src="src/audio/transmission.js?v=2256c7bc4898"></script>
 <script src="src/audio/motor.js?v=26c43b859536"></script>
@@ -546,7 +509,7 @@
 <script src="src/audio/tyres.js?v=e6e676cc0fe8"></script>
 <script src="src/audio/engine.js?v=407345c66b84"></script>
 <script src="src/physics/turbo.js?v=3a190c2c3395"></script>
-<script src="src/physics/vehicle.js?v=d72553c58bcc"></script>
+<script src="src/physics/vehicle.js?v=d67ea4387c45"></script>
 <script src="src/cockpit/wipers.js?v=1e2e6383153b"></script>
 <script src="src/world/weather.js?v=79b31468ef07"></script>
 <script src="src/world/windscreen-snow.js?v=153b985e139e"></script>
@@ -563,15 +526,15 @@
 <script src="src/exterior/evo.js?v=023de05f85fe"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=06ad0aa21c76"></script>
-<script src="src/game/state.js?v=0a79713572c2"></script>
+<script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/fuel.js?v=09f86a42ff5e"></script>
 <script src="src/ui/preferences.js?v=ceeae9851ad8"></script>
-<script src="src/ui/en.js?v=3f3042f1f87f"></script>
+<script src="src/ui/en.js?v=a7554223bc90"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
 <script src="src/ui/hud.js?v=a98524959c83"></script>
 <script src="src/game/economy.js?v=acc7aa48b465"></script>
-<script src="src/ui/home.js?v=41f4c6f31231"></script>
+<script src="src/ui/home.js?v=0c88e19ea2f1"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
 <script src="src/ui/workshop.js?v=860001b91642"></script>
 <script src="src/game/routes.js?v=20e6ba90d28a"></script>
@@ -585,12 +548,12 @@
 <script src="src/ui/standings.js?v=e841083fa931"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
 <script src="src/ui/trip.js?v=090a3f30e7a6"></script>
-<script src="src/game/session.js?v=03dd9297003d"></script>
+<script src="src/game/session.js?v=0a143344e951"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
-<script src="src/ui/settings.js?v=a88747d8ea25"></script>
-<script src="src/ui/screen.js?v=d0371ce76762"></script>
-<script src="src/ui/changelog.js?v=fb76abf85541"></script>
-<script src="src/ui/en-releases.js?v=577246362791"></script>
+<script src="src/ui/settings.js?v=469117221449"></script>
+<script src="src/ui/screen.js?v=9c333adc567d"></script>
+<script src="src/ui/changelog.js?v=327f1df20a16"></script>
+<script src="src/ui/en-releases.js?v=93a68a4aafe5"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -602,18 +565,11 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=716354798705"></script>
 <script src="src/audio/music.js?v=d8b501484ea9"></script>
-<script src="src/game/input.js?v=65a0b42c686c"></script>
-<script src="src/game/gamepad.js?v=6991982fe867"></script>
-<script src="src/game/wheel-hid.js?v=60a8a7d76bce"></script>
-<script src="src/game/wheel.js?v=52ee48755b76"></script>
-<script src="src/ui/wheel.js?v=e3cdd1e57069"></script>
+<script src="src/game/input.js?v=a8cf707f74bd"></script>
+<script src="src/game/gamepad.js?v=6e325661fae7"></script>
 <script src="src/game/touch.js?v=408859fde2de"></script>
-<script src="src/ui/touch-layout.js?v=1aace8212fc6"></script>
-<script src="src/vr/controls.js?v=2753117ee220"></script>
-<script src="src/vr/cabin.js?v=8417026bfb46"></script>
-<script src="src/vr/stereo.js?v=91178a669b94"></script>
-<script src="src/vr/session.js?v=b8f50540098f"></script>
+<script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
 <script src="src/game/showcase.js?v=30c523a2ecca"></script>
-<script src="src/game/loop.js?v=15a1faae8c42"></script>
+<script src="src/game/loop.js?v=030be4c948f1"></script>
 </body>
 </html>
