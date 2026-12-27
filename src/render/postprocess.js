@@ -95,12 +95,22 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  }`,{frame:target.texture,px:stepPixel}),diffuse=pass(`
  uniform sampler2D src;uniform vec2 px;
  void main(){
- vec4 c=texture2D(src,v)*.16;
+ // Use a wider kernel for local metering than for the glowing core.
+ // Sparse spikes such as flakes should never dim an entire patch of road.
+ vec4 centre=texture2D(src,v);
+ vec3 spread=centre.rgb*.126;
+ float field=centre.a*.12;
+ float total=.12;
  for(int i=0;i<14;i++){
- float a=float(i)*2.39996;
- c+=texture2D(src,v+px*vec2(cos(a),sin(a))*(1.5+float(i)*1.48))*.06;
+  float a=float(i)*2.39996;
+  float radius=i<10?1.5+float(i)*1.45:21.+(float(i)-10.)*5.2;
+  vec4 tap=texture2D(src,v+px*vec2(cos(a),sin(a))*radius);
+  spread+=tap.rgb*(i<6?.094:i<10?.054:.0235);
+  float weight=.078/(1.+3.*abs(tap.a-centre.a));
+  field+=tap.a*weight;
+  total+=weight;
  }
- gl_FragColor=c;
+ gl_FragColor=vec4(spread,field/total);
  }`,{src:bright.texture,px:stepPixel}),temporal=pass(`
  uniform sampler2D frame,prevFrame,roadDepth,cabDepth;
  uniform vec2 px,shift;uniform mat4 roadMotion,cabMotion;
@@ -128,20 +138,22 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  vec3 e=texture2D(frame,v+vec2(px.x,0.)).rgb,w=texture2D(frame,v-vec2(px.x,0.)).rgb;
  vec3 lo=min(c,min(min(n,s),min(e,w))),hi=max(c,max(max(n,s),max(e,w)));
  vec3 avg=(n+s+e+w)*.25;
- float edge=smoothstep(.04,.31,luma(hi-lo));
+ float edge=smoothstep(.026,.245,luma(hi-lo));
  vec3 past=clamp(h.rgb,lo-.004,hi+.004);
  float delta=abs(luma(c-past));
  weight*=mix(.84,.52,smoothstep(.6,8.,length(velocity/px)));
- weight*=1.-.78*smoothstep(.055,.34,delta);
+ // Retain the history of subpixel twigs and mouldings. Rapid brightness
+ // changes or disocclusions still reject it, preserving moving needles.
+ weight*=1.-.78*smoothstep(.055+.044*edge,.34,delta);
  weight*=1.-.75*deposit;
  if(cab)weight*=stable;
  // When history is rejected, filter along the local edge, including moving blades.
- if(edge>.06&&weight<.64){
+ if(edge>.06&&weight<.72){
  vec2 grad=vec2(luma(e-w),luma(n-s));
  vec2 axis=vec2(-grad.y,grad.x)/max(.001,length(grad));
- vec2 span=axis*px*1.35;
+ vec2 span=axis*px*(.85+.52*edge);
  vec3 along=.5*(texture2D(frame,v+span).rgb+texture2D(frame,v-span).rgb);
- c=mix(c,clamp(along,lo,hi),edge*(.45-.48*weight));
+ c=mix(c,clamp(along,lo,hi),edge*(.55-.56*weight));
  }
  c=mix(c,avg,edge*(.20-.16*weight));
  c=mix(c,past,weight);
@@ -197,20 +209,18 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
   avg=mix(avg,c,defocus);
  }
  vec3 sharp=c+(c-avg)*(.34/(1.+8.*length(c-avg)));
- // Reuse the sharpness taps for diagonal edges. Preserve horizontal
- // markings and narrow strokes on gauges, without a separate AA pass.
- if(edgeAA>.5){
-  const vec3 luma=vec3(.2126,.7152,.0722);
-  vec2 slope=abs(vec2(dot(n-s,luma),dot(e-w,luma)));
-  float corner=smoothstep(.035,.18,min(slope.x,slope.y));
-  sharp=mix(sharp,avg,.54*corner);
- }
+ // Delay the diagonal resolve until after sharpening, so small moving
+ // silhouettes do not acquire a second contour on cinematic quality.
+ const vec3 luma=vec3(.2126,.7152,.0722);
+ vec2 slope=abs(vec2(dot(n-s,luma),dot(e-w,luma)));
+ float corner=smoothstep(.029,.178,min(slope.x,slope.y));
  if(cas>.5){
  vec3 low=min(c,min(min(n,s),min(e,w))),high=max(c,max(max(n,s),max(e,w)));
  vec3 strength=sqrt(clamp(min(low,1.-high)/max(high,vec3(.001)),0.,1.));
  float k=-.158*min(strength.r,min(strength.g,strength.b));
  sharp=(c+4.*k*avg)/(1.+4.*k);
  }
+ sharp=mix(sharp,avg,mix(.225,.52,edgeAA)*corner);
  c=mix(sharp,avg,clamp(focus*(.24+.52*L)+r*r*4.2*L,0.,.78));
 #ifdef SZ_MOBILE
  // Approximate subpixel lens separation with the four existing edge samples.
@@ -247,7 +257,14 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
   halo+=L*L*(ghost*vec3(.095,.16,.13)+inner*vec3(.085,.055,.04));
  }
  float exposure=mix(1.22,reading.r*2.28,.72+.28*L);
- exposure*=1.08-.18*smoothstep(.04,.65,surround);
+ // Use both the glare pyramid and the local scene luminance. Suppress
+ // exposure halos at depth boundaries and retain white snow in the beam.
+ float sceneY=dot(c,luma);
+ float agreement=1.-smoothstep(.06,.32,abs(surround-sceneY));
+ float adaptation=mix(.28,surround,agreement);
+ exposure*=1.115-.248*smoothstep(.045,.76,adaptation);
+ float hot=smoothstep(.74,1.58,sceneY);
+ exposure*=1.-.105*hot;
  float wb=(reading.g-.5)*(.21+.21*L);
  vec3 rgb=max(c,0.);
  rgb=rgb*rgb+halo*vec3(.18,.13,.106)*(.91+L*(dirt-.5)*.47);
@@ -257,7 +274,9 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  }
  // Keep the coloured halo near the lens without lifting dark scenery.
  float warmGlow=max(0.,halo.r-1.6*halo.b);
- rgb+=halo*.09*smoothstep(.035,.55,warmGlow);
+ float scatter=smoothstep(.018,.39,max(halo.r,halo.b));
+ rgb+=halo*(.114*smoothstep(.035,.55,warmGlow)+.036*scatter);
+ rgb+=L*vec3(.013,.017,.024)*scatter*(1.-smoothstep(.28,.8,sceneY));
  rgb*=vec3(1.-wb,1.,1.+wb)*exposure*(1.-r*(.09+1.14*L));
  rgb+=halo*L*(.08+.19*dirt);
  vec3 mapped=AgXToneMapping(rgb);
@@ -271,12 +290,14 @@ const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has("EXT_color_buf
  outRGB*=mix(vec3(.91,.97,1.06),vec3(1.035,1.,.98),smoothstep(.08,.72,y));
  float grain=noiseAt(gl_FragCoord.xy)+noiseAt(gl_FragCoord.yx+19.2)-1.;
  grain=.78*grain+.22*(dirt-.5);
- float iso=smoothstep(.35,.85,reading.r);
+ float iso=smoothstep(.325,.643,reading.r);
+ float shot=sqrt(max(.0,y*(1.-y)))*(.32+.68*iso);
+ float floorNoise=(1.-smoothstep(.018,.325,adaptation))*(.36+.64*iso);
  vec2 chroma=vec2(noiseAt(gl_FragCoord.xy+76.3),noiseAt(gl_FragCoord.yx+53.1))-.5;
  // Fade sensor grain to black below the exposure of the instrument faces.
  float signal=smoothstep(.002,.065,y);
- outRGB+=signal*L*(.006+dark*(.012+.036*iso))*grain;
- outRGB+=signal*vec3(chroma.x,-.3*(chroma.x+chroma.y),chroma.y)*L*L*dark*(.006+.022*iso);
+ outRGB+=signal*L*(.003+.013*shot+dark*(.009+.028*floorNoise))*grain;
+ outRGB+=signal*vec3(chroma.x,-.3*(chroma.x+chroma.y),chroma.y)*L*L*dark*(.004+.019*floorNoise);
  vec3 tint=mix(vec3(.99,1.,1.02),vec3(.69,.9,1.12),impactGrade.y);
  vec3 cold=mix(y*tint,outRGB,.065)*(1.-.6*smoothstep(.04,.44,r));
  outRGB=mix(outRGB,cold,impactGrade.x);
