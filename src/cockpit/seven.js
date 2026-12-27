@@ -1,4 +1,4 @@
-function interiorFinish(t){const e=t.userData.weave&&t.shininess<10,n=t.userData.weave||t.map?.wrapS===T.RepeatWrapping,o=paint(t.color.getHex(),t.shininess);if(o.flatShading=!1,o.side=T.DoubleSide,o.map=t.map,n){const m=e?"Fabric083":"Leather039";o.normalMap=scan(m,"NormalGL"),o.roughnessMap=scan(m,"Roughness"),o.normalScale.setScalar(e?.39:.32),o.roughness=e?.97:.82,o.sheen=e?.37:.12,o.sheenColor.setHex(e?6512219:4407364)}else!t.map&&t.shininess>=15&&t.shininess<30&&(o.normalMap=scan("Leather037","NormalGL"),o.normalScale.setScalar(.24),o.roughness=.63,o.clearcoat=.08,o.clearcoatRoughness=.46);const c=t.userData.weave&&t.shininess===32;return c&&(o.defines.SEVEN_RIM=1),(c||!t.map&&t.shininess>=12&&t.shininess<30)&&sevenTrim(o,c),o}function sevenTrim(t,e){const n=t.onBeforeCompile;t.customProgramCacheKey=()=>e?"seven-grip":"seven-vinyl",t.onBeforeCompile=o=>{n(o),o.uniforms.pores={value:noise},o.vertexShader=`varying vec3 trimLocal;
+function interiorFinish(t){const e=t.userData.weave&&t.shininess<10,n=t.userData.weave||t.map?.wrapS===T.RepeatWrapping,o=paint(t.color.getHex(),t.shininess);if(o.flatShading=!1,o.side=T.DoubleSide,o.map=t.map,n){const u=e?"Fabric083":"Leather039";o.normalMap=scan(u,"NormalGL"),o.roughnessMap=scan(u,"Roughness"),o.normalScale.setScalar(e?.39:.32),o.roughness=e?.97:.82,o.sheen=e?.37:.12,o.sheenColor.setHex(e?6512219:4407364)}else!t.map&&t.shininess>=15&&t.shininess<30&&(o.normalMap=scan("Leather037","NormalGL"),o.normalScale.setScalar(.24),o.roughness=.63,o.clearcoat=.08,o.clearcoatRoughness=.46);const c=t.userData.weave&&t.shininess===32;return c&&(o.defines.SEVEN_RIM=1),(c||!t.map&&t.shininess>=12&&t.shininess<30)&&sevenTrim(o,c),o}function sevenTrim(t,e){const n=t.onBeforeCompile;t.customProgramCacheKey=()=>e?"seven-grip":"seven-vinyl",t.onBeforeCompile=o=>{n(o),o.uniforms.pores={value:noise},o.vertexShader=`varying vec3 trimLocal;
 `+o.vertexShader.replace("#include <project_vertex>",`trimLocal=position;
 #include <project_vertex>`),o.fragmentShader=`uniform sampler2D pores; varying vec3 trimLocal;
 `+o.fragmentShader.replace("#include <roughnessmap_fragment>",`
@@ -41,20 +41,24 @@ function interiorFinish(t){const e=t.userData.weave&&t.shininess<10,n=t.userData
     float band=disc.y-.37*disc.x+.24+2.6*ray.y-.92*ray.x;
     float window=smoothstep(-.18,.39,band)*(1.-smoothstep(.52,.92,band));
     diffuseColor.rgb+=vec3(.003,.005,.009)*window*(.39+.61*rim)
-      +vec3(.043,.024,.009)*passLight*exp(-16.*band*band);`).replace("#include <colorspace_fragment>","gl_FragColor.rgb=sqrt(max(gl_FragColor.rgb,vec3(0.)));")}}function buildSeven(t){const e={hands:[],bulbs:[]},n=createSeven(e),o=n.car,c=e.outer,m=new T.Vector3(338,-1095,-247),g=o.getObjectByName("steering_wheel");g.removeFromParent(),g.position.multiplyScalar(1e3).add(m);for(const i of g.children)i.scale.multiplyScalar(1e3);o.position.copy(m),o.scale.setScalar(1e3),interior.add(o,g),block(338,-193,-1170,1406,54,94,black),block(338,-169,-1182,1406,32,55,graphite);const d=new Map;function y(i){if(!i.isMesh)return;const a=i.material;if(a===n.glass){i.visible=!1;return}if(a.isMeshBasicMaterial){n.dialLights.includes(a)||a===e.clockFace?dialOptics(a,a.userData.gaugeIndex):a.onBeforeCompile=displayBasic;return}a.transparent||(d.has(a)||d.set(a,interiorFinish(a)),i.material=d.get(a))}o.traverse(y),g.traverse(y);const x=[...n.dialLights,e.clockFace],r=new T.Group;r.position.set(575,-362,-882),r.rotation.set(-.26,-.46,0),interior.add(r),plate(0,0,-12,187,94,10,7,black,r),part(new T.PlaneGeometry(175,85),new T.MeshBasicMaterial({map:t}),0,0,1,r),block(0,-54,-20,17,42,18,black,r);function u(i,a,f,p,b,s){const h=new T.Group;return h.position.set(a,f,p),h.rotation.set(b,s,0),i.add(h),h}const z=u(e.shift,-.055,.201,.091,-1.06,-.48),R=u(e.brake,0,.074,-.25,-Math.PI/2,-.55);function C(){const{from:i,to:a,phase:f}=driver.shift,p=l=>l?l<0?1:Math.floor((l-1)/2)-1:0,b=l=>l?l>0&&l%2?-1:1:0,s=T.MathUtils.smoothstep,h=T.MathUtils.lerp(p(i),p(a),s(f,.32,.68)),v=b(i)*(1-s(f,0,.34))+b(a)*s(f,.66,1);e.shift.rotation.set(.21*v+cabinMotion.shakeZ,0,-.2*h-cabinMotion.shakeX),e.brake.rotation.x=driver.pull*.32,e.pedal0.rotation.x=clutchTravel()*.475,e.pedal1.rotation.x=foot*.211,e.pedal2.rotation.x=acceleratorTravel*.245}const E=e.hazardButton.position.clone(),F=new T.Vector3(0,0,-.004).applyQuaternion(e.hazardButton.quaternion);let M=-1,P=-1,k=-1,_;function w(i,a){const{pivot:f,a:p}=e.hands[i],b=i<2?1.486*Math.PI:1.7;f.rotation.z=p-(clamp(a,0,1)-.5)*b-(i===2||i===4?Math.PI:0)}function G(){const i=startup.powered,a=ignition.running;w(0,instruments.rpm/8e3),w(1,instruments.speed/180),w(2,instruments.vacuum),w(3,i?.49*heater:0),w(4,1-instruments.litres/fuel.capacity),w(5,instruments.volts*.75);const f=Math.floor(Date.now()/1e3);if(f!==k){k=f;const l=new Date(f*1e3),S=l.getSeconds(),L=l.getMinutes()+S/60;[(l.getHours()+L/60)/12,L/60,S/60].forEach((V,Z)=>{const D=e.hands[Z+6];D.pivot.rotation.z=D.a-tau*V})}for(const l of x){const S=e.hands[l.userData.gaugeIndex],L=S.a-S.pivot.rotation.z;l.userData.pointer.x=sin(L),l.userData.pointer.y=cos(L),l.userData.spill&&(l.userData.spill.value=lampSpill)}const p=Math.floor(odometer/100)%1e4,b=Math.floor(vehicleMileage()/1e3)%1e5;(p!==M||b!==P)&&(M=p,P=b,e.mileage(String(p).padStart(4,"0"),String(b).padStart(5,"0")));const s=instruments.light*(startup.cranking?.48:.93+.07*instruments.volts);for(const l of n.dialLights)l.color.setRGB(.021+.449*s,.029+.395*s,.044+.292*s);n.needle.color.setRGB(.024+.578*s,.03+.48*s,.042+.291*s),e.clockFace.color.setRGB(.021+.361*s,.029+.309*s,.044+.219*s),e.clockHands.color.setRGB(.029+.49*s,.034+.404*s,.045+.243*s),e.seconds.color.setRGB(.018+.38*s,.006+.055*s,.005+.019*s);const h=i&&startup.lampTime<.68;function v(l,S){e.bulbs[l].color.setScalar(S?1:.013)}v(0,i&&(h||!a)),v(1,i&&(h||rpm<520)),v(2,switches.blink),v(3,a),v(4,a&&autoLights.high),v(5,i&&(h||lever>.12)),v(6,i&&(h||!a)),v(7,autoLights.fog),v(8,i&&(h||fuel.level<=fuel.reserve)),e.hazard.color.setScalar(switches.blink?1:i?.32:.12),e.hazardButton.position.copy(E).addScaledVector(F,driver.contact("hazard"))}function B(){r.visible=ui.navigation&&radioFocus<.1;const i=startup.powered?carMusic.display()||"FM  103.7":"";if(i===_)return;_=i;const a=e.radio,f=a.image,p=f.getContext("2d");p.fillStyle="#140d0b",p.fillRect(0,0,f.width,f.height),p.font="25px monospace",p.fillStyle="#ffae52",p.textAlign="center",p.fillText(i,128,34,242),a.needsUpdate=!0}return{parked:c,model:n,origin:m,pedals:[e.pedal0,e.pedal1,e.pedal2],bulbs:e.bulbs,rim:g,gripRadius:185,wiperPivot:e.wipe,beamPivot:e.beam,updateTunnel:C,brakeGrip:R,gearGrip:z,updateCluster:G,updateDashboard:B}}function parkedSeven(){const t=seven.parked,e=new T.HemisphereLight(12376319,4216185,1.15),n=new T.DirectionalLight(16758901,2.1);n.position.set(-4,5,1);const o=new T.DirectionalLight(11324927,.97);o.position.set(2,4,-3),t.add(e,n,o);const c=new T.WebGLCubeRenderTarget(touchDisplay?128:256,{generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),m=new T.CubeCamera(.15,420,c);m.position.set(0,1.08,0);const g=new Map;t.traverse(x=>{if(x.layers.set(4),!x.isMesh)return;const r=x.material;if(!g.has(r)){const u=r.clone();u.envMap&&(u.envMap=c.texture),r===seven.model.green&&(u.shininess=125,u.specular.setHex(6843250)),r===seven.model.glass&&(u.opacity=.42,u.reflectivity=.66),r.isMeshPhongMaterial?parkedFinish(u,r===seven.model.green):u.onBeforeCompile=displayBasic,g.set(r,u)}x.material=g.get(r)});const d=g.get(seven.model.green);let y=!1;return{root:t,prepare(){if(!y){const x=[];scene.traverseVisible(r=>{r.isPoints&&(r.visible=!1,x.push(r))});try{m.update(renderer,scene),y=!0}finally{for(const r of x)r.visible=!0}}t.quaternion.copy(bodyRotation),t.position.y=-.033,d.color.copy(bodyPaint.linear),uniforms.carShadow.value.set(.18,.16,.68,1)}}}function displayBasic(t){t.fragmentShader=t.fragmentShader.replace("#include <colorspace_fragment>","gl_FragColor.rgb=sqrt(max(gl_FragColor.rgb,vec3(0.)));")}function parkedFinish(t,e,n){const{mirror:o,tyre:c,optics:m}=t.userData;n&&(t.defines={...t.defines,SZ_YARD:1});const g=e?"ENAMEL":o?"MIRROR":c?"TYRE":m?"LENS":t.transparent?"GLASS":"TRIM";t.defines={...t.defines,["SZ_"+g]:1},t.customProgramCacheKey=()=>(n?"yard-":"parked-")+g,t.onBeforeCompile=d=>{d.uniforms.patina={value:noise},n&&(d.uniforms.panelFromWorld={value:n.local},d.uniforms.probeOrigin={value:n.origin});const y=`varying vec3 panelPoint,worldPoint;
+      +vec3(.043,.024,.009)*passLight*exp(-16.*band*band);`).replace("#include <colorspace_fragment>","gl_FragColor.rgb=sqrt(max(gl_FragColor.rgb,vec3(0.)));")}}function buildSeven(t){const e={hands:[],bulbs:[]},n=createSeven(e),o=n.car,c=e.outer,u=new T.Vector3(338,-1095,-247),d=o.getObjectByName("steering_wheel");d.removeFromParent(),d.position.multiplyScalar(1e3).add(u);for(const i of d.children)i.scale.multiplyScalar(1e3);o.position.copy(u),o.scale.setScalar(1e3),interior.add(o,d),block(338,-193,-1170,1406,54,94,black),block(338,-169,-1182,1406,32,55,graphite);const y=new Map;function f(i){if(!i.isMesh)return;const a=i.material;if(a===n.glass){i.visible=!1;return}if(a.isMeshBasicMaterial){n.dialLights.includes(a)||a===e.clockFace?dialOptics(a,a.userData.gaugeIndex):a.onBeforeCompile=displayBasic;return}a.transparent||(y.has(a)||y.set(a,interiorFinish(a)),i.material=y.get(a))}o.traverse(f),d.traverse(f);const h=[...n.dialLights,e.clockFace],r=new T.Group;r.position.set(575,-362,-882),r.rotation.set(-.26,-.46,0),interior.add(r),plate(0,0,-12,187,94,10,7,black,r),part(new T.PlaneGeometry(175,85),new T.MeshBasicMaterial({map:t}),0,0,1,r),block(0,-54,-20,17,42,18,black,r);function m(i,a,g,p,x,s){const v=new T.Group;return v.position.set(a,g,p),v.rotation.set(x,s,0),i.add(v),v}const D=m(e.shift,-.055,.201,.091,-1.06,-.48),C=m(e.brake,0,.074,-.25,-Math.PI/2,-.55);function E(){const{from:i,to:a,phase:g}=driver.shift,p=l=>l?l<0?1:Math.floor((l-1)/2)-1:0,x=l=>l?l>0&&l%2?-1:1:0,s=T.MathUtils.smoothstep,v=T.MathUtils.lerp(p(i),p(a),s(g,.32,.68)),b=x(i)*(1-s(g,0,.34))+x(a)*s(g,.66,1);e.shift.rotation.set(.21*b+cabinMotion.shakeZ,0,-.2*v-cabinMotion.shakeX),e.brake.rotation.x=driver.pull*.32,e.pedal0.rotation.x=clutchTravel()*.475,e.pedal1.rotation.x=foot*.211,e.pedal2.rotation.x=acceleratorTravel*.245}const R=e.hazardButton.position.clone(),F=new T.Vector3(0,0,-.004).applyQuaternion(e.hazardButton.quaternion);let k=-1,M=-1,P=-1,z;function w(i,a){const{pivot:g,a:p}=e.hands[i],x=i<2?1.486*Math.PI:1.7;g.rotation.z=p-(clamp(a,0,1)-.5)*x-(i===2||i===4?Math.PI:0)}function G(){const i=startup.powered,a=ignition.running;w(0,instruments.rpm/8e3),w(1,instruments.speed/180),w(2,instruments.vacuum),w(3,i?.49*heater:0),w(4,1-instruments.litres/fuel.capacity),w(5,instruments.volts*.75);const g=Math.floor(Date.now()/1e3);if(g!==P){P=g;const l=new Date(g*1e3),L=l.getSeconds(),S=l.getMinutes()+L/60;[(l.getHours()+S/60)/12,S/60,L/60].forEach((B,V)=>{const _=e.hands[V+6];_.pivot.rotation.z=_.a-tau*B})}for(const l of h){const L=e.hands[l.userData.gaugeIndex],S=L.a-L.pivot.rotation.z;l.userData.pointer.x=sin(S),l.userData.pointer.y=cos(S),l.userData.spill&&(l.userData.spill.value=lampSpill)}const p=Math.floor(odometer/100)%1e4,x=Math.floor(vehicleMileage()/1e3)%1e5;(p!==k||x!==M)&&(k=p,M=x,e.mileage(String(p).padStart(4,"0"),String(x).padStart(5,"0")));const s=instruments.light*(startup.cranking?.48:.93+.07*instruments.volts);for(const l of n.dialLights)l.color.setRGB(.021+.449*s,.029+.395*s,.044+.292*s);n.needle.color.setRGB(.024+.578*s,.03+.48*s,.042+.291*s),e.clockFace.color.setRGB(.021+.361*s,.029+.309*s,.044+.219*s),e.clockHands.color.setRGB(.029+.49*s,.034+.404*s,.045+.243*s),e.seconds.color.setRGB(.018+.38*s,.006+.055*s,.005+.019*s);const v=i&&startup.lampTime<.68;function b(l,L){e.bulbs[l].color.setScalar(L?1:.013)}b(0,i&&(v||!a)),b(1,i&&(v||rpm<520)),b(2,switches.blink),b(3,a),b(4,a&&autoLights.high),b(5,i&&(v||lever>.12)),b(6,i&&(v||!a)),b(7,autoLights.fog),b(8,i&&(v||fuel.level<=fuel.reserve)),e.hazard.color.setScalar(switches.blink?1:i?.32:.12),e.hazardButton.position.copy(R).addScaledVector(F,driver.contact("hazard"))}function Z(){r.visible=ui.navigation&&radioFocus<.1;const i=startup.powered?carMusic.display()||"FM  103.7":"";if(i===z)return;z=i;const a=e.radio,g=a.image,p=g.getContext("2d");p.fillStyle="#140d0b",p.fillRect(0,0,g.width,g.height),p.font="25px monospace",p.fillStyle="#ffae52",p.textAlign="center",p.fillText(i,128,34,242),a.needsUpdate=!0}return{parked:c,model:n,origin:u,pedals:[e.pedal0,e.pedal1,e.pedal2],bulbs:e.bulbs,rim:d,gripRadius:185,wiperPivot:e.wipe,beamPivot:e.beam,updateTunnel:E,brakeGrip:C,gearGrip:D,updateCluster:G,updateDashboard:Z}}function parkedSeven(){const t=seven.parked,e=new T.HemisphereLight(12376319,4216185,1.15),n=new T.DirectionalLight(16758901,2.1);n.position.set(-4,5,1);const o=new T.DirectionalLight(11324927,.97);o.position.set(2,4,-3),t.add(e,n,o);const c=new T.WebGLCubeRenderTarget(touchDisplay?128:256,{generateMipmaps:!0,minFilter:T.LinearMipmapLinearFilter}),u=new T.CubeCamera(.15,420,c);u.position.set(0,1.08,0);const d=new Map;t.traverse(h=>{if(h.layers.set(4),!h.isMesh)return;const r=h.material;if(!d.has(r)){const m=r.clone();m.envMap&&(m.envMap=c.texture),r===seven.model.green&&(m.shininess=125,m.specular.setHex(6843250)),r===seven.model.glass&&(m.opacity=.42,m.reflectivity=.66),r.isMeshPhongMaterial?parkedFinish(m,r===seven.model.green):m.onBeforeCompile=displayBasic,d.set(r,m)}h.material=d.get(r)});const y=d.get(seven.model.green);let f=!1;return{root:t,prepare(){if(!f){const h=[];scene.traverseVisible(r=>{r.isPoints&&(r.visible=!1,h.push(r))});try{u.update(renderer,scene),f=!0}finally{for(const r of h)r.visible=!0}}t.quaternion.copy(bodyRotation),t.position.y=-.033,y.color.copy(bodyPaint.linear),uniforms.carShadow.value.set(.18,.16,.68,1)}}}function displayBasic(t){t.fragmentShader=t.fragmentShader.replace("#include <colorspace_fragment>","gl_FragColor.rgb=sqrt(max(gl_FragColor.rgb,vec3(0.)));")}function parkedFinish(t,e,n){const{mirror:o,tyre:c,wheel:u,optics:d}=t.userData;n&&(t.defines={...t.defines,SZ_YARD:1});const y=e?"ENAMEL":o?"MIRROR":c?"TYRE":u?"WHEEL":d?"LENS":t.transparent?"GLASS":"TRIM";t.defines={...t.defines,["SZ_"+y]:1},t.customProgramCacheKey=()=>(n?"yard-":"parked-")+y,t.onBeforeCompile=f=>{f.uniforms.patina={value:noise},n&&(f.uniforms.panelFromWorld={value:n.local},f.uniforms.probeOrigin={value:n.origin});const h=`varying vec3 panelPoint,worldPoint;
 #ifdef SZ_GLASS
 varying vec3 paneLocal;
 #endif
-`;d.vertexShader=(n?`uniform mat4 panelFromWorld;
-`:"")+y+d.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+`+(u?`varying vec3 wheelLocal; varying vec2 steelFinish;
+`:"");f.vertexShader=(n?`uniform mat4 panelFromWorld;
+`:"")+h+f.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
     worldPoint=(modelMatrix*vec4(position,1.)).xyz;
     panelPoint=${n?"(panelFromWorld*vec4(worldPoint,1.)).xyz":"worldPoint"};
     #ifdef SZ_GLASS
      paneLocal=position;
-    #endif`),d.fragmentShader=(n?`uniform vec3 probeOrigin;
+    #elif defined(SZ_WHEEL)
+     wheelLocal=position;
+     steelFinish=uv;
+    #endif`),f.fragmentShader=(n?`uniform vec3 probeOrigin;
 `:`const vec3 probeOrigin=vec3(0.,1.08,0.);
-`)+y+`uniform sampler2D patina;
-`+d.fragmentShader.replace("#include <map_fragment>",`
+`)+h+`uniform sampler2D patina;
+`+f.fragmentShader.replace("#include <map_fragment>",`
     #ifdef SZ_TYRE
      vec3 mould=texture2D(map,vMapUv).rgb;
      diffuseColor.rgb*=mould.g*vec3(.94,.97,1.);
@@ -67,6 +71,8 @@ varying vec3 paneLocal;
     vec2 uv=panelPoint.xz+panelPoint.y*vec2(.72,-.65);
     #ifdef SZ_TYRE
      uv=panelPoint.zy*1.6+panelPoint.x*vec2(.56,1.35);
+    #elif defined(SZ_WHEEL)
+     uv=wheelLocal.yz*3.48+panelPoint.xz*.19;
     #endif
     vec3 grain=texture2D(patina,uv*.39).rgb;
     float dust=texture2D(patina,uv*.083).r;
@@ -77,7 +83,9 @@ varying vec3 paneLocal;
      // the probe above the roof axis. Distant skylight is directional.
      float reach=mix(13.,3.7,smoothstep(.03,.52,-axis.y));
      vec3 reflected=normalize(axis+(worldPoint-probeOrigin)/reach);
-     vec3 reflection=textureLod(envMap,reflected,1.35).rgb;
+     #ifndef SZ_WHEEL
+      vec3 reflection=textureLod(envMap,reflected,1.35).rgb;
+     #endif
      #ifdef SZ_ENAMEL
       // Separate sharp varnish and broad pigment lobes. Orange peel
       // perturbs only the outer varnish, not the underlying panel.
@@ -88,6 +96,12 @@ varying vec3 paneLocal;
      #elif defined(SZ_MIRROR)
       vec3 silver=textureLod(envMap,reflected,.28).rgb;
       outgoingLight=silver*silver*vec3(.75,.82,.9)+vec3(.012,.017,.024);
+     #elif defined(SZ_WHEEL)
+      float gloss=steelFinish.x;
+      float exposed=smoothstep(.018,.39,diffuseColor.g);
+      float blur=mix(4.7,1.67,smoothstep(.15,.55,gloss))+.36*grain.g;
+      vec3 zinc=textureLod(envMap,normalize(reflected+.036*(grain-.5)),blur).rgb;
+      outgoingLight=mix(outgoingLight,zinc*zinc,exposed*(.038+.84*gloss+.34*grazing));
      #else
       outgoingLight=mix(outgoingLight,reflection*reflection,mix(reflectivity*.48,.86,grazing));
      #endif
@@ -123,6 +137,28 @@ varying vec3 paneLocal;
      outgoingLight+=diffuseColor.rgb*(.065+.055*ribs.y+.095*max(0.,dot(n,normalize(vec3(-4.,5.,1.)))));
      outgoingLight+=vec3(.16,.095,.041)*pow(max(0.,dot(n,normalize(eyeRay+vec3(-.4,.7,.5)))),48.);
      #endif
+    #elif defined(SZ_WHEEL)
+     // Oxide at broken paint, socket contact and the exposed half-shaft.
+     // Keep salt in the bead well and recesses, away from polished edges.
+     float r=length(wheelLocal.yz);
+     float well=1.-smoothstep(.001,.018,abs(r-.159));
+     vec3 fleck=texture2D(patina,uv*2.41+wheelLocal.x*vec2(4.,3.)).rgb;
+     float stain=.27*grain.r+.31*salt+.24*dust+.18*fleck.g;
+     float oxide=steelFinish.y*smoothstep(.43,.75,.66*stain+.34*fleck.r);
+     float powder=(.064+.18*well+.085*steelFinish.y)*smoothstep(.51,.89,stain);
+     float sky=smoothstep(-.5,1.,n.y);
+     outgoingLight+=diffuseColor.rgb*vec3(.78,.89,1.)*(.018+.12*sky*sky);
+     outgoingLight*=.55+.33*fleck.r+.12*dust+.12*grain.r;
+     outgoingLight=mix(outgoingLight,vec3(.076,.036,.018)*(.27+fleck.g),oxide*.85);
+     outgoingLight=mix(outgoingLight,vec3(.23,.22,.21),powder*smoothstep(.025,.34,diffuseColor.g));
+     // Contact shade below the cone seats, around the centre bore and
+     // on the inner lip. Fade it out over the exposed faces of the heads.
+     vec2 q=abs(wheelLocal.yz);
+     float lug=length(vec2(max(q.x,q.y)-.049,min(q.x,q.y)));
+     float contact=.56*(1.-smoothstep(.010,.017,lug))+.46*(1.-smoothstep(.029,.039,r));
+     outgoingLight*=1.-contact*(1.-smoothstep(.038,.048,wheelLocal.x));
+     outgoingLight*=1.-.24*well*(.6+.4*dust);
+     outgoingLight*=.75+.25*smoothstep(.08,.27,panelPoint.y);
     #elif defined(SZ_TYRE)
      // Work snow into the sipes and salt into the texture of the rubber.
      // Embossed lettering catches the yard light through the bump map.
@@ -139,14 +175,10 @@ varying vec3 paneLocal;
      float mudguard=(1.-smoothstep(.043,.185,abs(radial-.328)))*side;
      float skirt=1.-smoothstep(.22,.62,panelPoint.y+.117*(dust-.5));
      float run=texture2D(patina,vec2(panelPoint.z*.49+panelPoint.y*.13,panelPoint.y*.037)).r;
-     float hubFace=side*(1.-smoothstep(.176,.185,radial));
-     float grime=clamp(.65*skirt+.37*mudguard,0.,1.)*(1.-hubFace*.58);
+     float grime=clamp(.65*skirt+.37*mudguard,0.,1.);
      float chalk=smoothstep(.42,.81,.45*salt+.29*run+.26*grain.r);
      vec3 brine=mix(vec3(.041,.032,.029),vec3(.243,.231,.201),chalk);
      outgoingLight=mix(outgoingLight,brine,grime*(.18+.45*chalk)*(.43+.57*dust));
-     // Indirect light fades in the bolt circle and below the rim lip.
-     float recess=1.-smoothstep(.005,.021,abs(radial-.147));
-     outgoingLight*=1.-hubFace*(.27*recess+.22*(1.-smoothstep(.04,.087,radial)));
      outgoingLight*=.36+.64*smoothstep(.01,.26,panelPoint.y);
     #endif
-   `),n||displayBasic(d)}}
+   `),n||displayBasic(f)}}
