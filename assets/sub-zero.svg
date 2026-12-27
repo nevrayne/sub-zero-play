@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" shape-rendering="crispEdges">
-  <g fill="#ff6943">
-    <path id="turn" d="M7 0H24v1h-1v1h-1v1h-1v1H9v1H8v2H7v1h4V7h4v1h-1v1h-3v1H8v1H4v1H1v-3h1V6h1V3h1V2h1V1h2z"/>
-    <use href="#turn" transform="rotate(180 12 10)" fill="#f5f8ff"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+ <rect width="48" height="48" rx="11" fill="#081727"/>
+ <path fill="#f3f8ff" d="M37 9H19Q9 9 9 19Q9 26 17 26H21L28 19H18Q16 19 17 17H30Z"/>
+ <path fill="#ff804a" d="M11 39H29Q39 39 39 29Q39 22 31 22H27L20 29H30Q32 29 31 31H18Z"/>
 </svg>
