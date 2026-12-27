@@ -11,11 +11,11 @@ const landscapeProjection=`
  uniform float snowDensity,reach;
  uniform vec3 moonDirection;
  float haze(float d){
-  return exp(-d*(.00038+.007*snowDensity*snowDensity))*(1.-smoothstep(reach-730.,reach,d));
+  return exp(-d*(.0028+.007*snowDensity*snowDensity))*(1.-smoothstep(reach-730.,reach,d));
  }
  vec3 airlight(vec3 p){
   float halo=pow(max(0.,dot(normalize(p),moonDirection)),12.);
-  return vec3(.064,.075,.096)+vec3(.029,.032,.037)*(halo+snowDensity*.65);
+  return vec3(.133,.192,.28)+vec3(.029,.032,.037)*(halo+snowDensity*.65);
  }`,reliefMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:landscapeUniforms,...horizonBlend,vertexShader:landscapeProjection+`
   attribute vec4 land;
   attribute vec2 corridor;
@@ -43,10 +43,10 @@ const landscapeProjection=`
    float drift=texture2D(grain,uvLand/1638.4).r;
    float detail=texture2D(grain,uvLand/256.).r;
    float cover=smoothstep(.18,.8,vLand.x+.53*(drift-.5));
-   float snow=smoothstep(.46,.93,N.y+.27*(drift-.5));
-   vec3 col=mix(vec3(.026,.029,.035),vec3(.089,.108,.142),snow);
+   float snow=floor(5.*smoothstep(.44,.91,N.y+.27*(drift-.5))+.5)*.2;
+   vec3 col=mix(vec3(.046,.065,.09),vec3(.168,.218,.298),snow);
    col*=.52+.71*light+.23*detail+.18*drift;
-   col=mix(col,vec3(.017,.027,.039)*(.54+drift+light),cover*.89);
+   col=mix(col,vec3(.057,.085,.11)*(.54+drift+light),cover*.89);
    if(vLand.w>0.){
     // Positions along and across the lane, in plot coordinates. Only
     // evaluate the nearest pole on this short local distribution line.
@@ -82,8 +82,8 @@ const landscapeProjection=`
     float t=vLand.y,u=abs(vLand.x)/max(.001,1.-t);
     float bough=fract(10.*t+u*.36+.19*sin(31.*t));
     if(u>.74-.38*bough+.13*sin(122.*t+u*6.))discard;
-    col=vec3(.014,.023,.034)*(.6+drift+.4*t+.66*bough);
-    col+=vec3(.022,.031,.042)*smoothstep(.72,1.,bough)*light;
+    col=vec3(.052,.073,.102)*(.6+drift+.4*t+.66*bough);
+    col+=vec3(.041,.058,.081)*smoothstep(.72,1.,bough)*light;
    }
    float fade=(vLand.w<0.?smoothstep(75.,171.,d):smoothstep(14.,42.,d))*(1.-smoothstep(reach-730.,reach,d));
    if(fade<.005)discard;

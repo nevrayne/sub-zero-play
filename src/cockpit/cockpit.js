@@ -1,4 +1,4 @@
-const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=>gradient(c,t,o,"#4c5769","#f4f6fb","#808b95","#2a303d","#c7d1dc");function rect(t,o,a,i,e,l=0){c.beginPath(),c.roundRect(t,o,a,i,l),c.fillStyle=e,c.fill()}function line(t,o,a=1){c.strokeStyle=o,c.lineWidth=a,c.stroke(new Path2D(t))}function fill(t,o){c.fillStyle=o,c.fill(new Path2D(t))}function label(t,o,a,i,e="#f5fbff",l=""){c.fillStyle=e,c.font=l+" "+i+"px Arial",c.textAlign="center",c.fillText(t,o,a)}function ring(t,o,a,i,e,l=0,s=tau){c.beginPath(),c.arc(t,o,a,l,s),c.lineWidth=e,c.strokeStyle=i,c.stroke()}function light(t,o){c.shadowColor=t,c.shadowBlur=o*scale}const glassFlowGLSL=`
+const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=>gradient(c,t,o,"#4c5769","#f4f6fb","#808b95","#2a303d","#c7d1dc");function rect(t,o,a,i,e,l=0){c.beginPath(),c.roundRect(t,o,a,i,l),c.fillStyle=e,c.fill()}function line(t,o,a=1){c.strokeStyle=o,c.lineWidth=a,c.stroke(new Path2D(t))}function fill(t,o){c.fillStyle=o,c.fill(new Path2D(t))}function label(t,o,a,i,e="#f5fbff",l=""){c.fillStyle=e,c.font=l+" "+i+"px Frost",c.textAlign="center",pixelLabel(c,t,o,a)}function ring(t,o,a,i,e,l=0,s=tau){c.beginPath(),c.arc(t,o,a,l,s),c.lineWidth=e,c.strokeStyle=i,c.stroke()}function light(t,o){c.shadowColor=t,c.shadowBlur=o*scale}const glassFlowGLSL=`
  float divertFlake(inout vec3 p,vec3 flow,float inertia,out vec2 drift){
   float x=p.x-.258;
   float t=clamp((p.z+3.1)/2.65,0.,1.);
@@ -71,7 +71,7 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   (1.-smoothstep(.18,.84,abs(p.x)/max(1.,-p.z)))*(1.-smoothstep(9.,19.,dist));
  float clear=sqrt(.5*dot(exp(-lensDepth),vec2(1.)));
  vec3 reflected=clear*(hid.x*dippedWhite+.31*mainBeam*mainWhite+.24*fogBeam*fogWhite);
- vec3 light=vec3(.10,.125,.16)+beam*1.12+reflected*bounce*(.16+.21*snowDensity);
+ vec3 light=vec3(.28,.36,.46)+beam*1.12+reflected*bounce*(.16+.21*snowDensity);
  light=sqrt(light*light+.85*signals(p,vec3(0.),vec3(0.),0.,1.));
  for(int i=0;i<9;i++){
  if(lampPower[i]<=0.)break;
@@ -113,5 +113,5 @@ const ctx=$("cab").getContext("2d");let c,sw,sh,Y,scale;const chromePaint=(t,o)=
   vec4 fleck=texture2D(clusters,(tile+.5+grain*.47)*.25);
   mask=mix(mask,fleck.a*(.74+.26*fleck.r),.63*smoothstep(4.,12.,clusterSize));
  }
- gl_FragColor=vec4(tint,mask*shape.w/sqrt(shape.z));
- }`}),s=new T.Points(a,l);return s.frustumCulled=!1,s.renderOrder=5,scene.add(s),touchDisplay&&mirrorParticles.push({mesh:s,visible:!1}),s.onBeforeRender=snowProjection,()=>{const r=snowAir.rate,f=stationRoofs[winterBlock(distance).chain];e.roofHalf.value.set(.5*f.width,.5*f.length),e.inertiaSnow.value.set(snowAir.lagX,-snowAir.lagS,snowAir.heavyX-snowAir.x,snowAir.s-snowAir.heavyS),blowingSnow(),e.clockSnow.value=snowAir.time;const p=vehicleOrigin();e.travelSnow.value.set(p.x-snowAir.dx,1.4+chassisHeave,snowAir.ds-p.z);const n=mode==="drive",h=n?forward:mode==="ready"?introSpeed:0;e.airFlow.value.set(snowAir.across-(n?slip:0),n?-heaveRate:0,h-snowAir.along),e.shutterTime.value=profiles[cfg.imageMode].exposure,e.carYaw.value=yaw,e.flakeCount.value=(touchDisplay?mobileProfile().flakes:t[cfg.preset])*(.255+.745*r),a.setDrawRange(0,Math.ceil(e.flakeCount.value))}})();function drawCab(t){paintGlass(t)}
+ gl_FragColor=vec4(tint,min(.96,1.35*mask*shape.w/sqrt(shape.z)));
+ }`}),s=new T.Points(a,l);return s.frustumCulled=!1,s.renderOrder=5,scene.add(s),touchDisplay&&mirrorParticles.push({mesh:s,visible:!1}),s.onBeforeRender=snowProjection,()=>{const r=snowAir.rate,f=stationRoofs[winterBlock(distance).chain];e.roofHalf.value.set(.5*f.width,.5*f.length),e.inertiaSnow.value.set(snowAir.lagX,-snowAir.lagS,snowAir.heavyX-snowAir.x,snowAir.s-snowAir.heavyS),blowingSnow(),e.clockSnow.value=snowAir.time;const p=vehicleOrigin();e.travelSnow.value.set(p.x-snowAir.dx,1.4+chassisHeave,snowAir.ds-p.z);const n=mode==="drive"||mode==="demo",h=n?forward:mode==="ready"?introSpeed:0;e.airFlow.value.set(snowAir.across-(n?slip:0),n?-heaveRate:0,h-snowAir.along),e.shutterTime.value=profiles[cfg.imageMode].exposure,e.carYaw.value=yaw,e.flakeCount.value=(touchDisplay?mobileProfile().flakes:t[cfg.preset])*(.255+.745*r),a.setDrawRange(0,Math.ceil(e.flakeCount.value))}})();function drawCab(t){paintGlass(t)}

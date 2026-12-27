@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="42eb7146f81d9ad9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="e7d128834a0326c4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -19,24 +19,27 @@
 <meta name="twitter:description" content="Drive an Evolution IX on snow-covered roads. Play in your browser.">
 <meta name="twitter:image" content="https://nevrayne.github.io/sub-zero-play/assets/sub-zero-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
-<link rel="stylesheet" href="styles/ui.css?v=145cfc1300e0">
-<link rel="stylesheet" href="styles/impact.css?v=c28634ff18eb">
-<link rel="stylesheet" href="styles/notifications.css?v=e4d1f8bd4c3a">
+<link rel="stylesheet" href="styles/ui.css?v=f827fd2a289d">
+<link rel="stylesheet" href="styles/impact.css?v=6e7ab10786ea">
+<link rel="stylesheet" href="styles/notifications.css?v=df1e664fefcc">
 <link rel="stylesheet" href="styles/players.css?v=6f67b48c487f">
-<link rel="stylesheet" href="styles/touch.css?v=9beb1f30c085">
+<link rel="stylesheet" href="styles/touch.css?v=7de68e92c6e4">
 <link rel="stylesheet" href="styles/touch-layout.css?v=58dd7b85234a">
-<link rel="stylesheet" href="styles/media.css?v=2ca049bad19f">
+<link rel="stylesheet" href="styles/media.css?v=86179ac232f0">
 <link rel="stylesheet" href="styles/menus.css?v=10861b04740a">
-<link rel="stylesheet" href="styles/wheel.css?v=dba8bf8b3e88">
-<link rel="stylesheet" href="styles/competition.css?v=d60c285bbaa1">
-<link rel="stylesheet" href="styles/standings.css?v=7c460ed75d00">
-<link rel="stylesheet" href="styles/garage.css?v=8baf4c9564d9">
+<link rel="stylesheet" href="styles/wheel.css?v=3474ead83b26">
+<link rel="stylesheet" href="styles/competition.css?v=107e55f14043">
+<link rel="stylesheet" href="styles/standings.css?v=19c64127b702">
+<link rel="stylesheet" href="styles/garage.css?v=1b2b601de8d6">
 <link rel="stylesheet" href="styles/updates.css?v=d31e0e53a59e">
-<link rel="stylesheet" href="styles/home.css?v=ef3fee482be9">
-<link rel="stylesheet" href="styles/panels.css?v=119472c20b45">
-<link rel="stylesheet" href="styles/trip.css?v=33188498e275">
+<link rel="stylesheet" href="styles/home.css?v=30ad4eb17431">
+<link rel="stylesheet" href="styles/panels.css?v=5f715b327103">
+<link rel="stylesheet" href="styles/trip.css?v=4fd974c110e2">
 <link rel="stylesheet" href="styles/motion.css?v=64a6df8e8626">
 <link rel="stylesheet" href="styles/vr.css?v=da4294647b3d">
+<link rel="stylesheet" href="styles/retro.css?v=1722da01d613">
+<link rel="stylesheet" href="styles/arcade.css?v=a12d00e870f1">
+<link rel="stylesheet" href="styles/frost.css?v=24646cb81625">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -44,7 +47,7 @@
 <div id="impactTitle" role="status" hidden><span></span></div>
 <dialog id="phoneScreen" aria-labelledby="phoneTitle" aria-describedby="phoneNote">
 <strong class="logo">SUB ZERO</strong>
-<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="17" width="52" height="30" rx="5"/><path d="M51 29v6M13 28v-5h6m22 18h5v-5"/></svg>
+<svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 0h8v1h1v14h-1v1H4v-1H3V1h1zM5 2v11h6V2zM7 14v1h2v-1z"/></svg>
 <h2 id="phoneTitle"></h2>
 <p id="phoneNote" role="status"></p>
 <button class="primary" id="enterScreen">На весь экран</button>
@@ -53,17 +56,17 @@
 <main>
 <header><div class="brand"><img src="assets/sub-zero.svg" alt=""><span id="brandName">SUB ZERO</span></div>
 <button id="languageButton" lang="en" aria-label="English" title="English">EN</button>
-<button id="showUpdates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Обновления</button>
+<button id="showUpdates" aria-haspopup="dialog"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM2 1h2v1H2zM8 1h2v1H8zM1 2h1v1H1zM9 2h2v1H9zM0 3h1v1H0zM5 3h2v1H5zM0 4h1v1H0zM3 4h1v1H3zM5 4h2v1H5zM0 5h4v1H0zM5 5h2v1H5zM1 6h2v1H1zM5 6h2v1H5zM6 7h2v1H6zM1 8h1v1H1zM7 8h2v1H7zM1 9h2v1H1zM2 10h2v1H2zM8 10h2v1H8zM4 11h4v1H4z"/></svg>Обновления</button>
 <div id="updateAvailable" role="status" hidden>
  <span>Вышло обновление</span>
  <button id="reloadGame" class="primary">Обновить страницу</button>
  <span id="afterDrive">Обнови страницу после заезда</span>
 </div>
 <div class="supplies">
- <span title="Топливо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12m-10 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16M5 10h8m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-4-4m1 1v3a2 2 0 0 0 3 1"/></svg><span id="menuFuel"></span></span>
- <span title="Баланс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V7a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-1M4 6l12-3v3m5 5h-4a2 2 0 0 0 0 4h4z"/></svg><span id="menuCash"></span></span>
+ <span title="Топливо"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h6v1H1zM1 2h1v1H1zM6 2h1v1H6zM9 2h1v1H9zM1 3h1v1H1zM6 3h1v1H6zM9 3h2v1H9zM1 4h1v1H1zM6 4h1v1H6zM9 4h2v1H9zM1 5h6v1H1zM10 5h1v1H10zM1 6h1v1H1zM5 6h1v1H5zM10 6h1v1H10zM1 7h6v1H1zM8 7h1v1H8zM10 7h1v1H10zM1 8h1v1H1zM6 8h1v1H6zM10 8h1v1H10zM1 9h1v1H1zM6 9h1v1H6zM8 9h3v1H8zM1 10h1v1H1zM6 10h1v1H6zM0 11h8v1H0z"/></svg><span id="menuFuel"></span></span>
+ <span title="Баланс"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M5 1h5v1H5zM2 2h4v1H2zM9 2h1v1H9zM1 3h10v1H1zM0 4h1v1H0zM10 4h1v1H10zM0 5h1v1H0zM2 5h10v1H2zM0 6h1v1H0zM2 6h1v1H2zM7 6h1v1H7zM11 6h1v1H11zM0 7h1v1H0zM2 7h1v1H2zM5 7h1v1H5zM7 7h1v1H7zM11 7h1v1H11zM0 8h1v1H0zM2 8h1v1H2zM7 8h5v1H7zM0 9h1v1H0zM10 9h1v1H10zM1 10h10v1H1z"/></svg><span id="menuCash"></span></span>
 </div>
-<button id="showProfile" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span id="playerName">Мой профиль</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></header>
+<button id="showProfile" aria-haspopup="dialog"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM3 1h2v1H3zM7 1h2v1H7zM2 2h2v1H2zM8 2h2v1H8zM2 3h2v1H2zM8 3h2v1H8zM3 4h2v1H3zM7 4h2v1H7zM4 5h4v1H4zM2 7h8v1H2zM1 8h2v1H1zM9 8h2v1H9zM0 9h2v1H0zM10 9h2v1H10zM0 10h2v1H0zM10 10h2v1H10zM0 11h2v1H0zM10 11h2v1H10z"/></svg><span id="playerName">Мой профиль</span><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 1h2v1H3zM4 2h2v1H4zM5 3h2v1H5zM6 4h2v1H6zM7 5h2v1H7zM7 6h2v1H7zM6 7h2v1H6zM5 8h2v1H5zM4 9h2v1H4zM3 10h2v1H3z"/></svg></button></header>
 <section id="start">
 <h1 class="logo">SUB ZERO</h1>
 <div class="launch">
@@ -74,11 +77,12 @@
   <kbd id="gas">W</kbd><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-9-9 9 9-9 9"/></svg>
  </button>
  <button id="enterVR" hidden aria-label="Начать заезд в VR" title="Сядь прямо и смотри вперёд. Home — центр, P — пауза, End — выход">
-  <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 6Q3 3 6 3H26Q29 3 29 6L30 17Q30 20 27 20H21L18 16Q16 13 14 16L11 20H5Q2 20 2 17Z"/><circle cx="9.5" cy="11" r="3"/><circle cx="22.5" cy="11" r="3"/></svg>VR
+  <svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 2h10v1H1zM0 3h2v1H0zM10 3h2v1H10zM0 4h1v1H0zM11 4h1v1H11zM0 5h1v1H0zM3 5h2v1H3zM7 5h2v1H7zM11 5h1v1H11zM0 6h1v1H0zM3 6h2v1H3zM7 6h2v1H7zM11 6h1v1H11zM0 7h1v1H0zM5 7h2v1H5zM11 7h1v1H11zM0 8h1v1H0zM4 8h4v1H4zM11 8h1v1H11zM1 9h4v1H1zM8 9h3v1H8z"/></svg>VR
  </button>
  <button id="newRoad" hidden>Новая дорога</button>
+ <button id="watchRetro">Демо-заезд<span>RETRO 3D</span></button>
  <button id="showLeaders" aria-haspopup="dialog">
-  <span class="rankTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 3v5m-4 1h8"/></svg>Рейтинг</span>
+  <span class="rankTitle"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h10v1H1zM0 2h2v1H0zM3 2h3v1H3zM8 2h1v1H8zM10 2h2v1H10zM0 3h1v1H0zM3 3h1v1H3zM8 3h1v1H8zM11 3h1v1H11zM1 4h1v1H1zM3 4h1v1H3zM8 4h1v1H8zM10 4h1v1H10zM2 5h2v1H2zM8 5h2v1H8zM3 6h2v1H3zM7 6h2v1H7zM4 7h4v1H4zM5 8h2v1H5zM5 9h2v1H5zM2 10h8v1H2z"/></svg>Рейтинг</span>
   <span class="dayRecord"><small>Лучшее время</small> <span id="dailyBest"></span></span><span class="records"><span><small>Личный рекорд</small><span id="personalBest"></span></span><span><small>Место в мире</small><span id="menuRank">—</span></span></span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
  </button>
@@ -87,28 +91,28 @@
 <section id="dialog" class="panel" aria-labelledby="reason" hidden>
  <div class="panelHead">
   <h2 id="reason"></h2>
-  <button id="shareTrip" title="Поделиться дорогой" aria-label="Поделиться дорогой" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5zM17 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5zM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5zM8 10.5l7-4.5M8 13.5l7 4.5"/></svg><span id="sendRoad" aria-live="polite"></span></button>
+  <button id="shareTrip" title="Поделиться дорогой" aria-label="Поделиться дорогой" hidden><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M8 1h3v1H8zM7 2h5v1H7zM6 3h5v1H6zM2 4h4v1H2zM0 5h4v1H0zM0 6h4v1H0zM2 7h4v1H2zM6 8h5v1H6zM7 9h5v1H7zM8 10h3v1H8z"/></svg><span id="sendRoad" aria-live="polite"></span></button>
  </div>
  <div id="result" tabindex="0" role="region" aria-label="Данные заезда"></div>
  <div class="tripActions">
   <div id="action"></div>
   <button id="resumeVR" hidden>Продолжить в VR</button>
   <div id="resultMovie" hidden>
-   <button id="reviewRide" aria-label="Посмотреть запись"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><span>Посмотреть запись</span><b id="clipLength"></b></button>
-   <button id="saveRide" aria-label="Скачать MP4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать MP4</span><b id="clipSize"></b></button>
+   <button id="reviewRide" aria-label="Посмотреть запись"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM1 2h4v1H1zM1 3h5v1H1zM1 4h7v1H1zM1 5h9v1H1zM1 6h9v1H1zM1 7h7v1H1zM1 8h5v1H1zM1 9h4v1H1zM1 10h2v1H1z"/></svg><span>Посмотреть запись</span><b id="clipLength"></b></button>
+   <button id="saveRide" aria-label="Скачать MP4"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M5 0h2v1H5zM5 1h2v1H5zM5 2h2v1H5zM5 3h2v1H5zM1 4h2v1H1zM5 4h2v1H5zM9 4h2v1H9zM2 5h8v1H2zM3 6h6v1H3zM4 7h4v1H4zM5 8h2v1H5zM0 9h1v1H0zM11 9h1v1H11zM0 10h1v1H0zM11 10h1v1H11zM0 11h12v1H0z"/></svg><span>Скачать MP4</span><b id="clipSize"></b></button>
   </div>
  </div>
 </section>
-<footer><button data-act="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Управление <kbd>F1</kbd></button>
-<button id="settingsButton" data-act="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 4 0 .7 2.4 2 .9 2.1-1.1 2.7 3-1.2 2.2.7 1.8 2 1v3l-2.6.7-1 1.7.7 2-3.1 2-2-1.4-2 .4L12 23l-3.7-.7-.3-2.4-1.9-1.3-2.4.4-1.9-3.3 1.6-1.8-.2-2.2-2-1.4 1.3-3.6 2.4-.1 1.6-1.4.1-2.2zM15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg>Настройки <kbd>F2</kbd></button>
-<button id="openMusic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0m12-2a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0"/></svg>Музыка <kbd class="mediaKey">F3</kbd></button>
-<button id="openVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M16 10l6-4v12l-6-4"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
+<footer><button data-act="help"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M0 2h12v1H0zM0 3h1v1H0zM11 3h1v1H11zM0 4h1v1H0zM2 4h1v1H2zM4 4h1v1H4zM6 4h2v1H6zM9 4h1v1H9zM11 4h1v1H11zM0 5h1v1H0zM11 5h1v1H11zM0 6h1v1H0zM2 6h1v1H2zM4 6h2v1H4zM7 6h1v1H7zM9 6h1v1H9zM11 6h1v1H11zM0 7h1v1H0zM11 7h1v1H11zM0 8h1v1H0zM3 8h6v1H3zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h12v1H0z"/></svg>Управление <kbd>F1</kbd></button>
+<button id="settingsButton" data-act="settings"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M5 0h2v1H5zM2 1h2v1H2zM5 1h2v1H5zM8 1h2v1H8zM1 2h10v1H1zM2 3h3v1H2zM7 3h3v1H7zM1 4h3v1H1zM8 4h3v1H8zM0 5h3v1H0zM5 5h2v1H5zM9 5h3v1H9zM0 6h3v1H0zM5 6h2v1H5zM9 6h3v1H9zM1 7h3v1H1zM8 7h3v1H8zM2 8h3v1H2zM7 8h3v1H7zM1 9h10v1H1zM2 10h2v1H2zM5 10h2v1H5zM8 10h2v1H8zM5 11h2v1H5z"/></svg>Настройки <kbd>F2</kbd></button>
+<button id="openMusic"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M8 1h4v1H8zM5 2h7v1H5zM2 3h6v1H2zM11 3h1v1H11zM2 4h2v1H2zM11 4h1v1H11zM2 5h2v1H2zM11 5h1v1H11zM2 6h2v1H2zM11 6h1v1H11zM2 7h2v1H2zM8 7h4v1H8zM2 8h2v1H2zM7 8h5v1H7zM0 9h5v1H0zM8 9h3v1H8zM0 10h5v1H0zM1 11h3v1H1z"/></svg>Музыка <kbd class="mediaKey">F3</kbd></button>
+<button id="openVideo"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M0 2h8v1H0zM0 3h1v1H0zM7 3h1v1H7zM11 3h1v1H11zM0 4h1v1H0zM7 4h1v1H7zM10 4h2v1H10zM0 5h1v1H0zM2 5h1v1H2zM7 5h1v1H7zM9 5h3v1H9zM0 6h1v1H0zM2 6h2v1H2zM7 6h1v1H7zM9 6h3v1H9zM0 7h1v1H0zM2 7h1v1H2zM7 7h1v1H7zM9 7h3v1H9zM0 8h1v1H0zM7 8h1v1H7zM10 8h2v1H10zM0 9h1v1H0zM7 9h1v1H7zM11 9h1v1H11zM0 10h8v1H0z"/></svg><span>Записи</span> <kbd class="mediaKey">F4</kbd></button>
 <button id="fullscreenButton" data-act="toggleFullscreen" aria-keyshortcuts="Alt+Enter"><kbd>Alt + Enter</kbd> <span>На весь экран</span></button></footer>
 </main>
 <dialog id="updates" class="panel" aria-labelledby="updatesTitle">
- <div class="panelHead"><h2 id="updatesTitle"></h2><button id="closeUpdates" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div class="panelHead"><h2 id="updatesTitle"></h2><button id="closeUpdates" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
  <div id="releaseTools">
-  <div class="releaseSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" id="releaseSearch" aria-label="Поиск по обновлениям" placeholder="Поиск по обновлениям"></div>
+  <div class="releaseSearch"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 0h4v1H3zM2 1h2v1H2zM6 1h2v1H6zM1 2h2v1H1zM7 2h2v1H7zM1 3h1v1H1zM8 3h1v1H8zM1 4h1v1H1zM8 4h1v1H8zM1 5h2v1H1zM7 5h2v1H7zM2 6h2v1H2zM6 6h4v1H6zM3 7h8v1H3zM8 8h4v1H8zM9 9h3v1H9zM10 10h2v1H10z"/></svg><input type="search" id="releaseSearch" aria-label="Поиск по обновлениям" placeholder="Поиск по обновлениям"></div>
   <span id="releaseCount" role="status"></span>
  </div>
  <div id="releaseList" tabindex="0" role="region" aria-labelledby="updatesTitle"></div>
@@ -121,8 +125,8 @@
 <div id="distanceHUD"><b></b><small></small></div>
 <dialog id="playerStats" class="panel" aria-labelledby="statsTitle">
  <div class="panelHead"><h2 id="statsTitle">Игроки</h2>
-  <button id="refreshPlayers" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8.3 8.3 0 1 0 0 5"/></svg></button>
-  <button id="closePlayers" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <button id="refreshPlayers" title="Обновить" aria-label="Обновить"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 1h5v1H3zM11 1h1v1H11zM2 2h2v1H2zM8 2h1v1H8zM10 2h2v1H10zM1 3h1v1H1zM9 3h3v1H9zM0 4h1v1H0zM8 4h4v1H8zM0 5h1v1H0zM11 6h1v1H11zM0 7h4v1H0zM11 7h1v1H11zM0 8h3v1H0zM10 8h1v1H10zM0 9h2v1H0zM3 9h1v1H3zM8 9h2v1H8zM0 10h1v1H0zM4 10h5v1H4z"/></svg></button>
+  <button id="closePlayers" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button>
  </div>
  <div class="scoreScroll" tabindex="0">
   <div class="playersFilter"><span>Весь мир · UTC</span>
@@ -143,10 +147,10 @@
  </div>
 </dialog>
 <dialog id="dayBoard" class="panel" aria-labelledby="dayTitle">
- <div class="panelHead"><h2 id="dayTitle">Дорога дня</h2><button class="panelClose" id="dayClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div class="panelHead"><h2 id="dayTitle">Дорога дня</h2><button class="panelClose" id="dayClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
  <p id="dayStatus" role="status"></p>
  <ol id="dayList" tabindex="0"></ol>
- <div class="panelFoot"><button class="showPlayers" aria-haspopup="dialog">Игроки</button><button id="dayProfile">Мой профиль <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+ <div class="panelFoot"><button class="showPlayers" aria-haspopup="dialog">Игроки</button><button id="dayProfile">Мой профиль <svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM3 1h2v1H3zM7 1h2v1H7zM2 2h2v1H2zM8 2h2v1H8zM2 3h2v1H2zM8 3h2v1H8zM3 4h2v1H3zM7 4h2v1H7zM4 5h4v1H4zM2 7h8v1H2zM1 8h2v1H1zM9 8h2v1H9zM0 9h2v1H0zM10 9h2v1H10zM0 10h2v1H0zM10 10h2v1H10zM0 11h2v1H0zM10 11h2v1H10z"/></svg></button></div>
 </dialog>
 <dialog id="endTrip" class="panel" aria-labelledby="endTitle">
  <div class="panelHead"><h2 id="endTitle">Завершить заезд?</h2></div>
@@ -160,13 +164,13 @@
   <button class="panelClose" id="shopClose">К машине <kbd>Esc</kbd></button>
  </div>
  <nav>
-  <button id="petrolTab" aria-controls="pumpPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12M5 21V3h9v18M5 10h9m0 3h2q1 0 1 1v3a2 2 0 0 0 4 0V8l-3-3M18 7v3h3"/></svg>Топливо</button>
-  <button id="partsTab" aria-controls="partsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5a5 5 0 0 0-5.8 6.7L3 17a2.8 2.8 0 0 0 4 4l5.3-5.3A6 6 0 0 0 20 8l-4 4-4-4 3-3z"/></svg>Обслуживание</button>
+  <button id="petrolTab" aria-controls="pumpPanel"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h6v1H1zM1 2h1v1H1zM6 2h1v1H6zM9 2h1v1H9zM1 3h1v1H1zM6 3h1v1H6zM9 3h2v1H9zM1 4h1v1H1zM6 4h1v1H6zM9 4h2v1H9zM1 5h6v1H1zM10 5h1v1H10zM1 6h1v1H1zM5 6h1v1H5zM10 6h1v1H10zM1 7h6v1H1zM8 7h1v1H8zM10 7h1v1H10zM1 8h1v1H1zM6 8h1v1H6zM10 8h1v1H10zM1 9h1v1H1zM6 9h1v1H6zM8 9h3v1H8zM1 10h1v1H1zM6 10h1v1H6zM0 11h8v1H0z"/></svg>Топливо</button>
+  <button id="partsTab" aria-controls="partsPanel"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M8 0h3v1H8zM7 1h3v1H7zM6 2h2v1H6zM9 2h2v1H9zM6 3h6v1H6zM6 4h5v1H6zM5 5h2v1H5zM4 6h2v1H4zM3 7h2v1H3zM2 8h2v1H2zM1 9h3v1H1zM1 10h3v1H1z"/></svg>Обслуживание</button>
  </nav>
  <div id="pumpPanel" class="serviceGrid">
   <div class="serviceInfo">
    <div class="product">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 57h35M11 57V10q0-4 4-4h18q4 0 4 4v47M17 13h14v12H17zM37 33h4q4 0 4 5v8a6 6 0 0 0 12 0V21l-10-10M51 16v9l6 4"/><path class="lit" d="M24 33c-2 4-6 7-6 11a6 6 0 0 0 12 0c0-4-4-7-6-11z"/></svg>
+    <svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 1h9v13h1v1H0v-1h1zM3 3v4h5V3zM10 8h2v4h2V6h-1V5h-1V4h-1V2h2v1h1v1h1v1h1v8h-1v1h-3v-1h-1V9h-1z"/><path class="lightPixel" stroke="none" d="M5 8h1v1h1v2h1v1H7v1H4v-1H3v-1h1V9h1z"/></svg>
     <div><strong id="octane"></strong><span id="fuelQuality"></span></div>
    </div>
    <div class="serviceLine">В баке <b id="levelLabel"></b></div>
@@ -183,7 +187,7 @@
  <div id="partsPanel" class="serviceGrid" hidden>
   <div class="serviceInfo">
    <div class="product">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 20Q32 3 60 20L49 45Q32 36 15 45Z"/><path class="lit" d="M32 54l15-27m-8-4 16 8"/><path d="m19 24 5-6m1 11 8-10"/></svg>
+    <svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 4h2V3h3V2h6v1h3v1h2v3h-1V5h-2V4h-3V3H6v1H3v1H1v2H0zM1 7h1v2H1zM2 9h1v2H2zM3 11h2v-1h6v1h2v1h-3v-1H6v1H3zM14 7h1v2h-1zM13 9h1v2h-1zM4 6h1v1H4zM5 5h1v1H5zM6 7h1v1H6zM7 6h1v1H7z"/><path class="lightPixel" stroke="none" d="M8 5h2v1h2v1h2v1h-3v2h-1v2H9v2H8v1H7v-2h1v-2h1V9h1V7H8z"/></svg>
     <div><strong id="shopState"></strong><span id="bladeCondition"></span></div>
    </div>
    <p id="kitNote" role="status"></p>
@@ -203,7 +207,7 @@
  </div>
 </dialog>
 <dialog id="mediaPanel" class="panel" aria-labelledby="mediaTitle">
- <div class="panelHead"><h2 id="mediaTitle">Музыка</h2><button id="closeMedia" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div class="panelHead"><h2 id="mediaTitle">Музыка</h2><button id="closeMedia" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
  <div id="musicPage" class="empty">
   <div class="deck">
    <div class="vinyl" aria-hidden="true"></div>
@@ -212,16 +216,16 @@
     <strong id="trackName" aria-live="polite"></strong>
     <input type="range" id="trackSeek" aria-label="Позиция" min="0" max="1000" value="0">
     <div class="transport">
-     <button id="prevTrack" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 8 12l10 7z"/></svg></button>
+     <button id="prevTrack" aria-label="Предыдущий трек"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M7 1h2v1H7zM6 2h2v1H6zM5 3h2v1H5zM4 4h2v1H4zM3 5h2v1H3zM3 6h2v1H3zM4 7h2v1H4zM5 8h2v1H5zM6 9h2v1H6zM7 10h2v1H7z"/></svg></button>
      <button id="playTrack" class="primary">Играть</button>
-     <button id="nextTrack" aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button>
+     <button id="nextTrack" aria-label="Следующий трек"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 1h2v1H3zM4 2h2v1H4zM5 3h2v1H5zM6 4h2v1H6zM7 5h2v1H7zM7 6h2v1H7zM6 7h2v1H6zM5 8h2v1H5zM4 9h2v1H4zM3 10h2v1H3z"/></svg></button>
      <span id="trackTime">0:00 / 0:00</span>
     </div>
    </div>
    <div class="playlistHead">
     <h3>Плейлист</h3>
     <p>Выбери аудиофайлы<span class="mediaKey"> или перетащи их сюда</span>. Музыка останется в этом браузере.</p>
-    <button id="addMusic" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Добавить треки</button>
+    <button id="addMusic" class="primary"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M5 1h2v1H5zM5 2h2v1H5zM5 3h2v1H5zM5 4h2v1H5zM0 5h12v1H0zM0 6h12v1H0zM5 7h2v1H5zM5 8h2v1H5zM5 9h2v1H5zM5 10h2v1H5z"/></svg>Добавить треки</button>
    </div>
   </div>
   <input id="musicFiles" type="file" accept="audio/*,.mp3,.flac,.ogg,.wav,.m4a,.opus,.aac" multiple hidden>
@@ -231,7 +235,7 @@
    <button id="shuffle" aria-pressed="false">Вразброс</button>
    <button id="repeatSong" aria-pressed="false">Повтор трека</button>
    <label>Громкость<input type="range" id="musicLevel" min="0" max="100"><output id="musicValue"></output></label>
-   <button id="eqToggle" aria-expanded="false" aria-controls="equalizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8m0 4v6M4 11h4v4H4zM12 3v3m0 4v11m-2-15h4v4h-4zM18 3v11m0 4v3m-2-7h4v4h-4z"/></svg>Эквалайзер</button>
+   <button id="eqToggle" aria-expanded="false" aria-controls="equalizer"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 1h1v1H4zM3 2h3v1H3zM0 3h12v1H0zM3 4h3v1H3zM4 5h1v1H4zM8 6h1v1H8zM7 7h3v1H7zM0 8h12v1H0zM7 9h3v1H7zM8 10h1v1H8z"/></svg>Эквалайзер</button>
   </div>
   <div id="equalizer" hidden>
    <div class="playOptions"><select id="eqPreset" aria-label="Пресет эквалайзера"></select><button id="eqBypass" aria-pressed="false">Без обработки</button></div>
@@ -241,30 +245,7 @@
  </div>
  <div id="videoPage" class="empty" hidden>
   <div class="clipTop">
-   <svg class="film" viewBox="0 0 300 210" aria-hidden="true">
-    <defs>
-     <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#213c5c"/><stop offset=".54" stop-color="#f8a17b"/><stop offset="1" stop-color="#182e45"/></linearGradient>
-     <path id="spruce" d="M0 0l-3 10h1l-4 9h2l-5 10 8-2v4h2v-4l8 2-5-10h2l-4-9h1z"/>
-     <g id="grove"><use href="#spruce" transform="translate(0 10) scale(.7)"/><use href="#spruce" x="9"/><use href="#spruce" transform="translate(17 8) scale(.8)"/><use href="#spruce" transform="translate(24 15) scale(.6)"/></g>
-    </defs>
-    <path fill="url(#dusk)" d="M0 0h300v210H0z"/>
-    <circle cx="185" cy="90" r="23" fill="#ffdfac"/>
-    <path fill="#9396a8" d="M0 87l43-23 27 9 23-22 20 9 14-7 41 36 7-5 22 9 46-40 57 9v82H0"/>
-    <path fill="#364b67" d="M0 54l30 11 11-2 53 24 11-4 75 29 60-26 60-46v98H0"/>
-    <path fill="#14293d" d="M0 84l80 20 46 8 174-24v72H0"/>
-    <path fill="#71869f" d="M0 129l170-15 130 11v85H0"/>
-    <g fill="#0b1c2f">
-     <use href="#grove" transform="translate(108 96) scale(.72)"/><use href="#grove" transform="translate(76 85) scale(1.2)"/>
-     <use href="#grove" transform="translate(18 52) scale(2.4)"/><use href="#grove" transform="translate(-28 0) scale(4.5)"/>
-     <use href="#grove" transform="translate(208 97) scale(.7)"/><use href="#grove" transform="translate(226 83) scale(1.34)"/>
-     <use href="#grove" transform="translate(298 27) scale(-3.2 3.2)"/>
-    </g>
-    <path fill="#b4c5d6" d="M0 139l145-19-145 60m300-52-136-12 136 37"/>
-    <path fill="#1e334a" d="M162 115c-80 17 89 9 138 89v6H6c182-90 26-75 156-95"/>
-    <path d="M162 115c-106 18 42 17-28 95" stroke="#fdd6b6" stroke-dasharray="4 5 7 6 8 7 10 9 22 14 28" stroke-width="2.5"/>
-    <path d="M15 37V15h22m226 0h22v22M15 173v22h22m226 0h22v-22" stroke="#fff" stroke-width="2"/>
-    <circle cx="35" cy="34" r="6" fill="#ff6943"/>
-   </svg>
+   <img class="film" src="assets/pass.svg" alt="">
    <div class="clipIntro">
     <h3>Видео заезда</h3>
     <p id="movieStatus" role="status"></p>
@@ -303,11 +284,11 @@
  </div>
  <div class="touchQuick">
   <button data-touch="KeyE" aria-label="Дворники — авто или выключить">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7Q12 1 22 7L18 17Q12 14 6 17Z M12 20L17 9 M15 8L19 10"/></svg>
+   <svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 4h2V3h3V2h6v1h3v1h2v3h-1V5h-2V4h-3V3H6v1H3v1H1v2H0zM1 7h1v2H1zM2 9h1v2H2zM3 11h2v-1h6v1h2v1h-3v-1H6v1H3zM14 7h1v2h-1zM13 9h1v2h-1zM4 6h1v1H4zM5 5h1v1H5zM6 7h1v1H6zM7 6h1v1H7z"/><path class="lightPixel" stroke="none" d="M8 5h2v1h2v1h2v1h-3v2h-1v2H9v2H8v1H7v-2h1v-2h1V9h1V7H8z"/></svg>
    <span>АВТО</span>
   </button>
   <button data-touch="KeyF" aria-label="Переключить ближний и дальний свет">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5Q8 12 11 19C26 19 26 5 11 5Z"/><path class="rays" d="M2 7H7 M2 12H6 M2 17H7"/></svg>
+   <svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 3h6v10H3v-1H1v-2H0V6h1V4h2zM4 5v1H2v4h2v1h3V5z"/><path class="rays" d="M10 3h6v2h-6zM10 7h6v2h-6zM10 11h6v2h-6z"/></svg>
    <span>АВТО</span>
   </button>
  </div>
@@ -335,7 +316,7 @@
  <div class="wheelBody">
   <label>Руль<select id="wheelDevice"></select></label>
   <label id="pedalRow">Педали<select id="wheelPedals"></select></label>
-  <div class="wheelGuide"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="17" r="3"/><path d="M3 15q13-7 26 0M3 17q10 0 11 12m4 0q1-12 11-12"/></svg><div><p id="wheelHint" role="status"></p><progress id="wheelStep" max="5" aria-label="Калибровка" hidden></progress></div></div>
+  <div class="wheelGuide"><svg class="pixelIcon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2zM5 2v1H3v2H2v2h12V5h-1V3h-2V2zM2 9v2h1v2h2v1h2v-4H5V9zM14 9h-3v1H9v4h2v-1h2v-2h1z"/><path class="lightPixel" stroke="none" d="M6 6h4v4H6z"/></svg><div><p id="wheelHint" role="status"></p><progress id="wheelStep" max="5" aria-label="Калибровка" hidden></progress></div></div>
   <div id="wheelLive" hidden>
    <div><span>Поворот</span><meter id="wheelTurn" aria-label="Поворот" min="-1" max="1"></meter><output></output></div>
    <div><span>Газ</span><meter id="wheelGas" aria-label="Газ"></meter><output></output></div>
@@ -364,29 +345,29 @@
 <dialog id="help" class="panel" aria-labelledby="helpTitle">
 <div class="panelHead"><h2 id="helpTitle">Управление</h2>
  <div class="devices" role="group" aria-label="Устройство"><button id="keyboardGuide">Клавиатура</button><button id="padGuide">Xbox</button></div>
- <button data-act="back" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ <button data-act="back" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button>
 </div>
 <nav aria-label="Действия">
- <button data-group="drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 11q9-4 18 0M4 13q6 0 7 8m2 0q1-8 7-8M12 12v1"/></svg>Вождение</button>
- <button data-group="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5Q2 6 2 12t11 7q3-7 0-14M17 7l5-1m-4 6h4m-5 5 5 1"/></svg>Свет и обзор</button>
- <button data-group="fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h12m-10 0V4h8v17M5 10h8m0 3h2q2 0 2 2v2a2 2 0 0 0 4 0V9l-4-4m1 1v3h3"/></svg>На АЗС</button>
- <button data-group="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m11-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Музыка</button>
- <button data-group="other"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v14H3zM16 10l5-3v10l-5-3"/></svg>Запись и меню</button>
+ <button data-group="drive"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM2 1h2v1H2zM8 1h2v1H8zM1 2h1v1H1zM10 2h1v1H10zM0 3h1v1H0zM11 3h1v1H11zM0 4h1v1H0zM11 4h1v1H11zM0 5h12v1H0zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM1 7h1v1H1zM5 7h2v1H5zM10 7h1v1H10zM1 8h1v1H1zM5 8h2v1H5zM10 8h1v1H10zM2 9h1v1H2zM5 9h2v1H5zM9 9h1v1H9zM3 10h2v1H3zM7 10h2v1H7zM4 11h4v1H4z"/></svg>Вождение</button>
+ <button data-group="light"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M2 1h4v1H2zM1 2h2v1H1zM5 2h2v1H5zM0 3h2v1H0zM7 3h5v1H7zM0 4h1v1H0zM7 4h1v1H7zM0 5h1v1H0zM7 5h5v1H7zM0 6h1v1H0zM7 6h1v1H7zM0 7h1v1H0zM7 7h5v1H7zM0 8h2v1H0zM7 8h1v1H7zM1 9h2v1H1zM5 9h7v1H5zM2 10h4v1H2z"/></svg>Свет и обзор</button>
+ <button data-group="fuel"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h6v1H1zM1 2h1v1H1zM6 2h1v1H6zM9 2h1v1H9zM1 3h1v1H1zM6 3h1v1H6zM9 3h2v1H9zM1 4h1v1H1zM6 4h1v1H6zM9 4h2v1H9zM1 5h6v1H1zM10 5h1v1H10zM1 6h1v1H1zM5 6h1v1H5zM10 6h1v1H10zM1 7h6v1H1zM8 7h1v1H8zM10 7h1v1H10zM1 8h1v1H1zM6 8h1v1H6zM10 8h1v1H10zM1 9h1v1H1zM6 9h1v1H6zM8 9h3v1H8zM1 10h1v1H1zM6 10h1v1H6zM0 11h8v1H0z"/></svg>На АЗС</button>
+ <button data-group="music"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M8 1h4v1H8zM5 2h7v1H5zM2 3h6v1H2zM11 3h1v1H11zM2 4h2v1H2zM11 4h1v1H11zM2 5h2v1H2zM11 5h1v1H11zM2 6h2v1H2zM11 6h1v1H11zM2 7h2v1H2zM8 7h4v1H8zM2 8h2v1H2zM7 8h5v1H7zM0 9h5v1H0zM8 9h3v1H8zM0 10h5v1H0zM1 11h3v1H1z"/></svg>Музыка</button>
+ <button data-group="other"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M0 2h8v1H0zM0 3h1v1H0zM7 3h1v1H7zM11 3h1v1H11zM0 4h1v1H0zM7 4h1v1H7zM10 4h2v1H10zM0 5h1v1H0zM2 5h1v1H2zM7 5h1v1H7zM9 5h3v1H9zM0 6h1v1H0zM2 6h2v1H2zM7 6h1v1H7zM9 6h3v1H9zM0 7h1v1H0zM2 7h1v1H2zM7 7h1v1H7zM9 7h3v1H9zM0 8h1v1H0zM7 8h1v1H7zM10 8h2v1H10zM0 9h1v1H0zM7 9h1v1H7zM11 9h1v1H11zM0 10h8v1H0z"/></svg>Запись и меню</button>
 </nav>
 <div id="bindings" tabindex="0"></div>
 <div class="panelFoot"><p id="guide" aria-live="polite"></p><button data-act="defaults">Сбросить клавиши</button></div>
 </dialog>
 <dialog id="graphics" class="panel" aria-labelledby="settingsTitle">
-<div class="panelHead"><button id="allSettings" aria-label="Все разделы" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><h2 id="settingsTitle">Настройки</h2><button id="done" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="panelHead"><button id="allSettings" aria-label="Все разделы" hidden><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M7 1h2v1H7zM6 2h2v1H6zM5 3h2v1H5zM4 4h2v1H4zM3 5h2v1H3zM3 6h2v1H3zM4 7h2v1H4zM5 8h2v1H5zM6 9h2v1H6zM7 10h2v1H7z"/></svg></button><h2 id="settingsTitle">Настройки</h2><button id="done" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
 <nav aria-label="Разделы настроек">
- <button data-tab="generalTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Основные</button>
- <button data-tab="controlTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 11q9-4 18 0M4 13q6 0 7 8m2 0q1-8 7-8M12 12v1"/></svg>Управление</button>
- <button data-tab="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM12 17v3m-4 0h8M5 13l4-4 4 4 3-3 3 3"/></svg>Графика</button>
- <button data-tab="cameraTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Камера</button>
- <button data-tab="audioTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></svg>Звук</button>
- <button data-tab="voiceTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v3"/></svg>Штурман</button>
- <button data-tab="interfaceTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18m-12 0v11"/></svg>Интерфейс</button>
- <button data-tab="captureTab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v14H3zM16 10l5-3v10l-5-3"/></svg>Запись</button>
+ <button data-tab="generalTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h4v1H1zM7 1h4v1H7zM1 2h1v1H1zM4 2h1v1H4zM7 2h1v1H7zM10 2h1v1H10zM1 3h1v1H1zM4 3h1v1H4zM7 3h1v1H7zM10 3h1v1H10zM1 4h4v1H1zM7 4h4v1H7zM1 7h4v1H1zM7 7h4v1H7zM1 8h1v1H1zM4 8h1v1H4zM7 8h1v1H7zM10 8h1v1H10zM1 9h1v1H1zM4 9h1v1H4zM7 9h1v1H7zM10 9h1v1H10zM1 10h4v1H1zM7 10h4v1H7z"/></svg>Основные</button>
+ <button data-tab="controlTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM2 1h2v1H2zM8 1h2v1H8zM1 2h1v1H1zM10 2h1v1H10zM0 3h1v1H0zM11 3h1v1H11zM0 4h1v1H0zM11 4h1v1H11zM0 5h12v1H0zM0 6h2v1H0zM5 6h2v1H5zM10 6h2v1H10zM1 7h1v1H1zM5 7h2v1H5zM10 7h1v1H10zM1 8h1v1H1zM5 8h2v1H5zM10 8h1v1H10zM2 9h1v1H2zM5 9h2v1H5zM9 9h1v1H9zM3 10h2v1H3zM7 10h2v1H7zM4 11h4v1H4z"/></svg>Управление</button>
+ <button data-tab="video"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M0 1h12v1H0zM0 2h1v1H0zM11 2h1v1H11zM0 3h1v1H0zM11 3h1v1H11zM0 4h1v1H0zM11 4h1v1H11zM0 5h1v1H0zM11 5h1v1H11zM0 6h1v1H0zM11 6h1v1H11zM0 7h12v1H0zM5 8h2v1H5zM5 9h2v1H5zM2 10h8v1H2z"/></svg>Графика</button>
+ <button data-tab="cameraTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 1h6v1H3zM2 2h2v1H2zM8 2h2v1H8zM0 3h12v1H0zM0 4h1v1H0zM11 4h1v1H11zM0 5h1v1H0zM4 5h4v1H4zM11 5h1v1H11zM0 6h1v1H0zM3 6h1v1H3zM8 6h1v1H8zM11 6h1v1H11zM0 7h1v1H0zM3 7h1v1H3zM8 7h1v1H8zM11 7h1v1H11zM0 8h1v1H0zM4 8h4v1H4zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h12v1H0z"/></svg>Камера</button>
+ <button data-tab="audioTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M6 1h1v1H6zM11 1h1v1H11zM5 2h2v1H5zM10 2h1v1H10zM4 3h3v1H4zM9 3h1v1H9zM11 3h1v1H11zM0 4h7v1H0zM9 4h1v1H9zM11 4h1v1H11zM0 5h1v1H0zM3 5h1v1H3zM6 5h1v1H6zM8 5h1v1H8zM0 6h1v1H0zM3 6h1v1H3zM6 6h1v1H6zM8 6h1v1H8zM0 7h7v1H0zM9 7h1v1H9zM11 7h1v1H11zM4 8h3v1H4zM9 8h1v1H9zM11 8h1v1H11zM5 9h2v1H5zM10 9h1v1H10zM6 10h1v1H6zM11 10h1v1H11z"/></svg>Звук</button>
+ <button data-tab="voiceTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM3 1h2v1H3zM7 1h2v1H7zM3 2h2v1H3zM7 2h2v1H7zM3 3h2v1H3zM7 3h2v1H7zM1 4h1v1H1zM3 4h2v1H3zM7 4h2v1H7zM11 4h1v1H11zM1 5h1v1H1zM4 5h5v1H4zM11 5h1v1H11zM1 6h1v1H1zM10 6h2v1H10zM2 7h2v1H2zM9 7h2v1H9zM3 8h7v1H3zM5 9h2v1H5zM5 10h2v1H5zM3 11h6v1H3z"/></svg>Штурман</button>
+ <button data-tab="interfaceTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M0 1h12v1H0zM0 2h1v1H0zM11 2h1v1H11zM0 3h12v1H0zM0 4h1v1H0zM3 4h1v1H3zM11 4h1v1H11zM0 5h1v1H0zM3 5h1v1H3zM9 5h1v1H9zM11 5h1v1H11zM0 6h1v1H0zM3 6h1v1H3zM7 6h1v1H7zM9 6h1v1H9zM11 6h1v1H11zM0 7h1v1H0zM3 7h1v1H3zM6 7h2v1H6zM9 7h1v1H9zM11 7h1v1H11zM0 8h1v1H0zM3 8h1v1H3zM5 8h3v1H5zM9 8h1v1H9zM11 8h1v1H11zM0 9h1v1H0zM3 9h1v1H3zM11 9h1v1H11zM0 10h12v1H0z"/></svg>Интерфейс</button>
+ <button data-tab="captureTab"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM2 1h2v1H2zM8 1h2v1H8zM1 2h1v1H1zM10 2h1v1H10zM0 3h1v1H0zM4 3h4v1H4zM11 3h1v1H11zM0 4h1v1H0zM3 4h6v1H3zM11 4h1v1H11zM0 5h1v1H0zM3 5h6v1H3zM11 5h1v1H11zM0 6h1v1H0zM3 6h6v1H3zM11 6h1v1H11zM0 7h1v1H0zM3 7h6v1H3zM11 7h1v1H11zM0 8h1v1H0zM4 8h4v1H4zM11 8h1v1H11zM1 9h1v1H1zM10 9h1v1H10zM2 10h2v1H2zM8 10h2v1H8zM4 11h4v1H4z"/></svg>Запись</button>
 </nav>
 <article id="generalTab"></article>
 <article id="controlTab" hidden><button id="wheelSetup">Руль и педали →</button><button id="controlGuide">Управление и клавиши →</button></article>
@@ -396,6 +377,7 @@
 <p id="details"></p>
 <label>Разрешение рендеринга<select id="renderWidth" aria-describedby="renderHint">
  <option value="0">Авто</option>
+ <option value="384">384 × 216</option><option value="512">512 × 288</option><option value="640">640 × 360</option><option value="800">800 × 450</option>
  <option value="960">960 × 540</option>
  <option value="1280">1280 × 720 · HD</option>
  <option value="1600">1600 × 900</option>
@@ -435,7 +417,7 @@
 <div class="panelFoot"><p>Изменения применяются сразу</p><button id="restore">Сбросить раздел</button></div>
 </dialog>
 <dialog id="playerSetup" class="panel" aria-labelledby="setupTitle">
-<div class="panelHead"><h2 id="setupTitle">Новый профиль</h2><button id="skipSetup" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="panelHead"><h2 id="setupTitle">Новый профиль</h2><button id="skipSetup" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
 <div id="chooseCountry" tabindex="-1">
 <small>Шаг 1 из 2</small><h3>Выбери страну</h3>
 <p>Флаг появится рядом с твоим именем в рейтинге.</p>
@@ -451,20 +433,9 @@
 <div class="buttons"><button type="button" id="changeCountry">Назад</button><button class="primary">Продолжить</button></div>
 </form></div>
 </dialog>
-<template id="routeArtwork">
- <svg viewBox="0 0 400 150" aria-hidden="true">
-  <g stroke="#c3e7ff" opacity=".16" stroke-width="1">
-   <path d="M50 0v150M100 0v150M150 0v150M200 0v150M250 0v150M300 0v150M350 0v150M0 25h400M0 75h400M0 125h400"/>
-   <path d="M30 90Q105 25 128 28T216 0M48 96Q100 43 129 40T229 0M20 85Q100 17 130 16T201 0M245 150q33-44 66-40t89-50M260 150q30-34 51-30t89-44M280 150q15-24 34-20t86-35"/>
-  </g>
-  <path d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77S212 52 252 34S310 37 360-10" stroke="#a6e5ff" stroke-width="22" opacity=".12"/>
-  <path d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77S212 52 252 34S310 37 360-10" stroke="#bce9ff" stroke-width="2" stroke-dasharray="6 5"/>
-  <path class="profileRoute" pathLength="1" d="M30 165Q65 128 106 124T169 102C200 64 244 117 253 77" stroke="#ff6943" stroke-width="4"/>
-  <circle cx="253" cy="77" r="15" fill="#ff6943" opacity=".31"/><circle cx="253" cy="77" r="6" fill="#ff6943" stroke="white" stroke-width="2"/>
- </svg>
-</template>
+<template id="routeArtwork"><svg viewBox="0 0 400 150" aria-hidden="true" shape-rendering="crispEdges" fill="none"><path stroke="#446184" stroke-width="1" d="M0 30H400M0 60H400M0 90H400M0 120H400M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150M360 0V150"/><path stroke="#101c31" stroke-width="18" d="M84 160V132H106V118H156V108H198V94H246V76H272V55H250V33H278V23H312V8H346V-6"/><path stroke="#9cdaf6" stroke-width="4" stroke-dasharray="7 6" d="M272 76V55H250V33H278V23H312V8H346V-6"/><path class="profileRoute" pathLength="1" d="M84 160V132H106V118H156V108H198V94H246V76H272" stroke="#ff8248" stroke-width="6"/><path fill="#fff" d="M262 66h20v20h-20z"/><path fill="#ff643c" d="M266 70h12v12h-12z"/></svg></template>
 <dialog id="resultDetails" class="panel" aria-labelledby="detailsTitle">
- <div class="panelHead"><h2 id="detailsTitle">Статистика игрока</h2><button id="closeDetails" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div class="panelHead"><h2 id="detailsTitle">Статистика игрока</h2><button id="closeDetails" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button></div>
  <div class="scoreScroll" tabindex="0">
   <div class="driverCard">
    <div><h3 id="resultName" dir="auto"></h3><div id="resultCountry" class="driverCountry"></div></div>
@@ -490,13 +461,13 @@
  <div class="panelHead"><h2 id="boardTitle">Рейтинг</h2>
   <button class="showPlayers" aria-haspopup="dialog" title="Игроки" aria-label="Игроки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h3v8zM10.5 20V4h3v16zM17 20V8h3v12z"/></svg>Игроки</button>
   <button id="leadersTab" aria-controls="ranking" title="Рейтинг" aria-label="Рейтинг">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Рейтинг
+   <svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h10v1H1zM0 2h2v1H0zM3 2h3v1H3zM8 2h1v1H8zM10 2h2v1H10zM0 3h1v1H0zM3 3h1v1H3zM8 3h1v1H8zM11 3h1v1H11zM1 4h1v1H1zM3 4h1v1H3zM8 4h1v1H8zM10 4h1v1H10zM2 5h2v1H2zM8 5h2v1H8zM3 6h2v1H3zM7 6h2v1H7zM4 7h4v1H4zM5 8h2v1H5zM5 9h2v1H5zM2 10h8v1H2z"/></svg>Рейтинг
   </button>
   <button id="profileTab" aria-controls="profilePage" title="Мой профиль" aria-label="Мой профиль">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0Z"/></svg>Мой профиль
+   <svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M4 0h4v1H4zM3 1h2v1H3zM7 1h2v1H7zM2 2h2v1H2zM8 2h2v1H8zM2 3h2v1H2zM8 3h2v1H8zM3 4h2v1H3zM7 4h2v1H7zM4 5h4v1H4zM2 7h8v1H2zM1 8h2v1H1zM9 8h2v1H9zM0 9h2v1H0zM10 9h2v1H10zM0 10h2v1H0zM10 10h2v1H10zM0 11h2v1H0zM10 11h2v1H10z"/></svg>Мой профиль
   </button>
-  <button id="refreshScores" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8.3 8.3 0 1 0 0 5"/></svg></button>
-  <button id="closeLeaders" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <button id="refreshScores" title="Обновить" aria-label="Обновить"><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M3 1h5v1H3zM11 1h1v1H11zM2 2h2v1H2zM8 2h1v1H8zM10 2h2v1H10zM1 3h1v1H1zM9 3h3v1H9zM0 4h1v1H0zM8 4h4v1H8zM0 5h1v1H0zM11 6h1v1H11zM0 7h4v1H0zM11 7h1v1H11zM0 8h3v1H0zM10 8h1v1H10zM0 9h2v1H0zM3 9h1v1H3zM8 9h2v1H8zM0 10h1v1H0zM4 10h5v1H4z"/></svg></button>
+  <button id="closeLeaders" class="panelClose" aria-label="Закрыть"><kbd>Esc</kbd><svg aria-hidden="true" class="pixelIcon" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M1 1h2v1H1zM10 1h2v1H10zM2 2h2v1H2zM9 2h2v1H9zM3 3h2v1H3zM8 3h2v1H8zM4 4h2v1H4zM7 4h2v1H7zM5 5h3v1H5zM5 6h3v1H5zM4 7h2v1H4zM7 7h2v1H7zM3 8h2v1H3zM8 8h2v1H8zM2 9h2v1H2zM9 9h2v1H9zM1 10h2v1H1zM10 10h2v1H10z"/></svg></button>
  </div>
  <div id="ranking">
   <div class="scoreFilters">
@@ -540,44 +511,46 @@
 </dialog>
 <script src="vendor/three/three.min.js?v=170c6789f432"></script>
 <script src="assets/textures/materials.js?v=559b6902fb24"></script>
-<script src="src/render/context.js?v=14e7642987ce"></script>
+<script src="src/render/pixel-type.js?v=762516fbd46d"></script>
+<script src="src/render/context.js?v=4802ceca1b5f"></script>
 <script src="src/world/surface.js?v=4cac096b5cb8"></script>
 <script src="src/world/geography.js?v=b3a04873ee27"></script>
 <script src="src/world/alignment.js?v=f4009bf33fa4"></script>
 <script src="src/world/forest.js?v=c888e6a9aac4"></script>
-<script src="src/world/headlights.js?v=3a19fa4822c2"></script>
-<script src="src/world/road.js?v=8e223a5b83fd"></script>
+<script src="src/world/headlights.js?v=962f4ea0d662"></script>
+<script src="src/world/road.js?v=78affde3549d"></script>
 <script src="assets/ru-signs.js?v=a086b610517e"></script>
-<script src="src/world/signs.js?v=29b6d8622827"></script>
-<script src="src/world/station.js?v=37bb3523801c"></script>
-<script src="src/world/cafe.js?v=5e77330c53e3"></script>
-<script src="src/world/wayside.js?v=86ff4cca9f9b"></script>
+<script src="src/world/snow-fences.js?v=6c974837328f"></script>
+<script src="src/world/signs.js?v=0f8b72be566b"></script>
+<script src="src/world/station.js?v=d529041513de"></script>
+<script src="src/world/cafe.js?v=37c29cf3a10c"></script>
+<script src="src/world/wayside.js?v=500cb09af8e7"></script>
 <script src="src/world/snowpack.js?v=b5e3b165e018"></script>
 <script src="src/world/pass.js?v=ce40eb8684ba"></script>
-<script src="src/world/village.js?v=885567499341"></script>
+<script src="src/world/village.js?v=ccc28f8298f7"></script>
 <script src="src/world/road-relief.js?v=668519f8f9f9"></script>
-<script src="src/world/landscape.js?v=842263fa92bd"></script>
+<script src="src/world/landscape.js?v=f17b28c6226e"></script>
 <script src="src/world/wind.js?v=a4f49de3b132"></script>
-<script src="src/world/trees.js?v=da801cd34ecb"></script>
+<script src="src/world/trees.js?v=467e4e1714e6"></script>
 <script src="src/world/spray.js?v=a64570c1c443"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
-<script src="src/cockpit/cockpit.js?v=c839c81fbbc3"></script>
+<script src="src/cockpit/cockpit.js?v=b1b47790084a"></script>
 <script src="src/cockpit/grip.js?v=aea7a880d388"></script>
 <script src="assets/textures/driver-skin.js?v=6f6ef61cbe04"></script>
 <script src="assets/models/driver-hand.js?v=6becc09bcc02"></script>
-<script src="src/cockpit/driver-hand.js?v=7ba3b0afccdc"></script>
-<script src="src/cockpit/hands.js?v=3232a6a75b0b"></script>
-<script src="src/cockpit/cluster.js?v=3aff22de1f80"></script>
-<script src="src/cockpit/steering.js?v=00e447290ba9"></script>
-<script src="src/cockpit/dashboard.js?v=638a6099228f"></script>
-<script src="src/cockpit/doors.js?v=b5d8cbe84e14"></script>
-<script src="src/cockpit/cabin.js?v=655574a3108f"></script>
+<script src="src/cockpit/driver-hand.js?v=e0659abc1d5b"></script>
+<script src="src/cockpit/hands.js?v=e0142b86d4da"></script>
+<script src="src/cockpit/cluster.js?v=1b647aeac3fd"></script>
+<script src="src/cockpit/steering.js?v=8048fe1a5b25"></script>
+<script src="src/cockpit/dashboard.js?v=eb89c52bf378"></script>
+<script src="src/cockpit/doors.js?v=65f1d76e1781"></script>
+<script src="src/cockpit/cabin.js?v=59b493526896"></script>
 <script src="src/cockpit/bonnet-snow.js?v=e4f3dbeb28af"></script>
 <script src="src/exterior/paint.js?v=8022857354b1"></script>
-<script src="src/cockpit/bonnet.js?v=dc7434e026ad"></script>
+<script src="src/cockpit/bonnet.js?v=3379c3d89869"></script>
 <script src="src/world/glass-snow.js?v=73f37beb7aff"></script>
 <script src="src/cockpit/mirrors.js?v=dd5730438622"></script>
-<script src="src/cockpit/interior.js?v=36e6dfa49d9b"></script>
+<script src="src/cockpit/interior.js?v=df905ca12302"></script>
 <script src="assets/audio/samples.js?v=ff059ae44bb9"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
 <script src="assets/audio/foley.js?v=bb2f1d6945ca"></script>
@@ -593,29 +566,28 @@
 <script src="src/physics/turbo.js?v=3a190c2c3395"></script>
 <script src="src/physics/vehicle.js?v=d72553c58bcc"></script>
 <script src="src/cockpit/wipers.js?v=1e2e6383153b"></script>
-<script src="src/world/weather.js?v=cf5be0055bbe"></script>
+<script src="src/world/weather.js?v=f97f7481ed82"></script>
 <script src="src/world/windscreen-snow.js?v=153b985e139e"></script>
-<script src="src/render/postprocess.js?v=7b7ea0e396ad"></script>
-<script src="vendor/smaa/smaa.js?v=f89fda5d7a82"></script>
+<script src="src/render/postprocess.js?v=ef792f5013f3"></script>
 <script src="src/render/glass.js?v=364323d78d7c"></script>
 <script src="src/render/cabin-lighting.js?v=6f3cac52fd0f"></script>
-<script src="src/ui/graphics.js?v=62bf2ea2d406"></script>
-<script src="src/camera/view.js?v=d47eeba7e412"></script>
-<script src="src/exterior/wheels.js?v=73c9be0d4836"></script>
+<script src="src/ui/graphics.js?v=d1955ca3c400"></script>
+<script src="src/camera/view.js?v=23eb59847b6a"></script>
+<script src="src/exterior/wheels.js?v=58a123c4f1da"></script>
 <script src="src/exterior/nose.js?v=e99da583ed76"></script>
-<script src="src/exterior/tail.js?v=4c296387d169"></script>
-<script src="src/exterior/reflections.js?v=eaf1a177b3e1"></script>
-<script src="src/exterior/finish.js?v=ec52aff8b5ad"></script>
-<script src="src/exterior/evo.js?v=85b7c6bd1b3d"></script>
+<script src="src/exterior/tail.js?v=24560fd21cf9"></script>
+<script src="src/exterior/reflections.js?v=eb53f10951a9"></script>
+<script src="src/exterior/finish.js?v=e4520689dcb8"></script>
+<script src="src/exterior/evo.js?v=023de05f85fe"></script>
 <script src="src/audio/impact-audio.js?v=44c2422ca4a3"></script>
 <script src="src/game/impact.js?v=159ce40dda70"></script>
 <script src="src/game/state.js?v=0a79713572c2"></script>
 <script src="src/game/fuel.js?v=09f86a42ff5e"></script>
 <script src="src/ui/preferences.js?v=700e29928ded"></script>
-<script src="src/ui/en.js?v=d4db264362a3"></script>
+<script src="src/ui/en.js?v=43838b76466d"></script>
 <script src="src/ui/language.js?v=ea1fb8baf791"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=c913ce1dc0c2"></script>
+<script src="src/ui/hud.js?v=a98524959c83"></script>
 <script src="src/game/economy.js?v=acc7aa48b465"></script>
 <script src="src/ui/home.js?v=41f4c6f31231"></script>
 <script src="src/game/blade-wear.js?v=787e323413ef"></script>
@@ -630,18 +602,19 @@
 <script src="src/ui/players.js?v=ff01d3440a44"></script>
 <script src="src/ui/standings.js?v=e841083fa931"></script>
 <script src="src/game/shutdown.js?v=ec1d7f7e293f"></script>
-<script src="src/ui/trip.js?v=fe1a97f79d7f"></script>
-<script src="src/game/session.js?v=3e6b126a96ca"></script>
+<script src="src/ui/trip.js?v=090a3f30e7a6"></script>
+<script src="src/game/session.js?v=03dd9297003d"></script>
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
-<script src="src/ui/settings.js?v=8d136d49d7c1"></script>
+<script src="src/ui/settings.js?v=4512cabade2d"></script>
 <script src="src/ui/screen.js?v=d0371ce76762"></script>
-<script src="src/ui/changelog.js?v=e0ad8212b3ae"></script>
-<script src="src/ui/en-releases.js?v=e88712ba1ac2"></script>
+<script src="src/ui/changelog.js?v=207e7f90dd7f"></script>
+<script src="src/ui/en-releases.js?v=f78ca999b24b"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
 <script src="src/game/movie-storage.js?v=1a15e2769a9b"></script>
-<script src="src/game/highlights.js?v=04ab007859f0"></script>
+<script src="src/ui/brand.js?v=9f63c1d4d30b"></script>
+<script src="src/game/highlights.js?v=3aa4abad33a4"></script>
 <script src="src/game/recorder.js?v=74a07c4037a9"></script>
 <script src="src/ui/media.js?v=7943c90de2ec"></script>
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
@@ -655,9 +628,12 @@
 <script src="src/game/touch.js?v=408859fde2de"></script>
 <script src="src/ui/touch-layout.js?v=1aace8212fc6"></script>
 <script src="src/vr/controls.js?v=2753117ee220"></script>
-<script src="src/vr/cabin.js?v=2491d0aa5d39"></script>
-<script src="src/vr/stereo.js?v=f6a0f32fcbe3"></script>
+<script src="src/vr/cabin.js?v=8417026bfb46"></script>
+<script src="src/vr/stereo.js?v=91178a669b94"></script>
 <script src="src/vr/session.js?v=b8f50540098f"></script>
-<script src="src/game/loop.js?v=1a0fbbcd6778"></script>
+<nav id="retroDeck" hidden aria-label="Демо-заезд"><button>Лес</button><button>АЗС</button><button>Кафе</button><button>Перевал</button><button>Мост</button><button title="Повернуть камеру — мышь или стрелки">Evo IX</button><button id="tourPause">Пауза</button><button id="tourLeave">В меню</button></nav>
+<script src="src/game/showcase.js?v=ef5508eb7711"></script>
+<script src="src/game/retro-tour.js?v=42fb89a4e149"></script>
+<script src="src/game/loop.js?v=0f83d325eee7"></script>
 </body>
 </html>
