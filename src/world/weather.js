@@ -199,7 +199,7 @@ const glassW=1564,glassH=650,glassLeft=-524,lean=.95,cosine=1/Math.hypot(1,.95),
   float rim=max(0.,m.r-min(above,below));
   float transmit=1.-.27*compacted+.22*rim;
   snow=(vec3(.14,.164,.195)+vec3(.34,.38,.43)*scatter+warm*.52)*
-   (1.+.34*grain+.37*clump+.21*drift+.32*relief)*transmit;
+   (1.+mix(.34,.11,compacted)*grain+.22*clump+.19*drift+.32*relief)*transmit;
   // Through loose areas resolve a diffuse glow rather than a sharp
   // silhouette of the road behind every porous grain.
 #ifndef MOBILE_GLASS

@@ -1,4 +1,4 @@
-function villageFlurries(c){const{W:v,H:u,scene:f,weather:o,vehicle:m}=c,g=24e3,w=c.kit.random(95177),s=new T.BufferGeometry;s.setAttribute("position",new T.BufferAttribute(Float32Array.from({length:g*3},w),3));const d=f.children.filter(a=>a.isPointLight||a.name==="yard-lamp").slice(0,6),p=Array.from({length:6},()=>new T.Vector4),i={lightPoint:{value:p},grid:{value:o.grid},clock:{value:o.sky},flow:{value:o.flow},snowPhase:{value:new T.Vector4},scale:{value:1},count:{value:1},exposure:{value:0}},x=new T.ShaderMaterial({uniforms:i,transparent:!0,depthWrite:!1,vertexShader:fallingCrystalGLSL+`
+function villageFlurries(s){const{W:f,H:w,scene:c,weather:o}=s,p=24e3,g=s.kit.random(95177),r=new T.BufferGeometry;r.setAttribute("position",new T.BufferAttribute(Float32Array.from({length:p*3},g),3));const h=c.children.filter(a=>a.isPointLight||a.name==="yard-lamp").slice(0,6),d=Array.from({length:6},()=>new T.Vector4),e={lightPoint:{value:d},grid:{value:o.grid},clock:{value:o.sky},flow:{value:o.flow},snowPhase:{value:new T.Vector4},scale:{value:1},count:{value:1},exposure:{value:0}},u=new T.ShaderMaterial({uniforms:e,transparent:!0,depthWrite:!1,vertexShader:fallingCrystalGLSL+`
    uniform sampler2D grid;
    uniform vec4 flow,clock,lightPoint[6];
    uniform float scale,count,exposure;
@@ -12,7 +12,7 @@ function villageFlurries(c){const{W:v,H:u,scene:f,weather:o,vehicle:m}=c,g=24e3,
     vec2 p=mod((position.xz-.5)*31.+flow.xy-cameraPosition.xz+15.5,31.)-15.5;
     p+=vec2(sin(shake),cos(shake*.82))*(.038+.098*f*f);
     vec2 wp=p+cameraPosition.xz;
-    vec2 dim=vec2(${v}.,${u}.),wind=normalize(flow.zw+vec2(.0001));
+    vec2 dim=vec2(${f}.,${w}.),wind=normalize(flow.zw+vec2(.0001));
     float lee=texture2D(grid,(wp-wind*2.)/dim).g;
     float bank=texture2D(grid,(wp-wind*5.)/dim).g;
     float sheltered=max(lee,.55*bank);
@@ -55,14 +55,4 @@ function villageFlurries(c){const{W:v,H:u,scene:f,weather:o,vehicle:m}=c,g=24e3,
     float d=dot(q,q);
     if(d>1.)discard;
     gl_FragColor=vec4(colour,shape.w*(1.-smoothstep(.025,.96,d)));
-   }`}),r=new T.Points(s,x);r.name="village-snow",r.frustumCulled=!1,r.renderOrder=5,f.add(r);const h=new Set;return m.traverse(a=>{const e=a.material;if(!e?.defines?.SZ_YARD||h.has(e)||!(e.defines.SZ_GLASS||e.defines.SZ_ENAMEL))return;h.add(e);const l=e.onBeforeCompile;e.onBeforeCompile=(t,n)=>{l.call(e,t,n),t.uniforms.roofCover={value:o.fall},t.fragmentShader=`uniform vec4 roofCover;
-`+t.fragmentShader.replace("#include <opaque_fragment>",`
-    float facingUp=smoothstep(.04,.91,n.y);
-    float load=smoothstep(.0003,.009,roofCover.y*(.23+grain.r*.72+.46*dust)*facingUp);
-    float glaze=roofCover.z*.18+roofCover.w*.12;
-    outgoingLight=mix(outgoingLight,outgoingLight*.82+vec3(.042,.063,.078),glaze);
-    outgoingLight=mix(outgoingLight,vec3(.092,.123,.175)*(.49+.64*grain.g+.33*dust)+outgoingLight*.32,load);
-    #ifdef SZ_GLASS
-     diffuseColor.a+=load*.85;
-    #endif
-    #include <opaque_fragment>`)}}),a=>{const e=o.air;i.snowPhase.value.set(e.wet,e.pellets,e.rain,o.wetTime),i.scale.value=target.height*.5*a.projectionMatrix.elements[5],i.exposure.value=currentLens().exposure,i.count.value=max(1,(touchDisplay?[5800,9600,15800]:[9600,16700,g])[cfg.preset]*(.16+.84*e.rate)*max(smoothSnow(e.rate/.08),smoothSnow((e.wind-3)/4))),s.setDrawRange(0,Math.ceil(i.count.value));for(let l=0;l<d.length;l++){const t=d[l],n=t.position;p[l].set(n.x,n.y,n.z,min(11,t.intensity*.29))}}}
+   }`}),i=new T.Points(r,u);return i.name="village-snow",i.frustumCulled=!1,i.renderOrder=5,c.add(i),a=>{const t=o.air;e.snowPhase.value.set(t.wet,t.pellets,t.rain,o.wetTime),e.scale.value=target.height*.5*a.projectionMatrix.elements[5],e.exposure.value=currentLens().exposure,e.count.value=max(1,(touchDisplay?[5800,9600,15800]:[9600,16700,p])[cfg.preset]*(.16+.84*t.rate)*max(smoothSnow(t.rate/.08),smoothSnow((t.wind-3)/4))),r.setDrawRange(0,Math.ceil(e.count.value));for(let l=0;l<h.length;l++){const v=h[l],n=v.position;d[l].set(n.x,n.y,n.z,min(11,v.intensity*.29))}}}

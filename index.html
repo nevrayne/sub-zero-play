@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="3fb5c9fb70fa0ee7"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="dcfbab40d4deec64"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -498,7 +498,7 @@
 <script src="src/world/wind.js?v=4918ae812a5f"></script>
 <script src="src/world/woodland.js?v=83bbbae1d4d7"></script>
 <script src="src/world/trees.js?v=945be1bbc314"></script>
-<script src="src/world/spray.js?v=e803cd0220f8"></script>
+<script src="src/world/spray.js?v=e2ce681785e7"></script>
 <script src="src/render/exhaust.js?v=897cf2a5b2e3"></script>
 <script src="src/world/exhaust.js?v=4554f22ac0a9"></script>
 <script src="src/world/arch-snow.js?v=d014e64ed0de"></script>
@@ -510,14 +510,20 @@
 <script src="src/cockpit/hands.js?v=62fceb0f16fc"></script>
 <script src="src/cockpit/cluster.js?v=69ddd21c93d3"></script>
 <script src="src/cockpit/cabin.js?v=61e4c26303ae"></script>
-<script src="src/cockpit/bonnet-snow.js?v=5a40b62e06a0"></script>
+<script src="src/physics/panel-snow.js?v=200f2860db0a"></script>
+<script src="src/exterior/snow-bed.js?v=171bbce6cfa3"></script>
+<script src="src/exterior/car-snow.js?v=c26d8cc6430c"></script>
+<script src="src/exterior/snow-mesh.js?v=b6970288985c"></script>
+<script src="src/exterior/finish.js?v=e2c1c21cb4a4"></script>
+<script src="src/cockpit/bonnet-snow.js?v=bfcc2b42a7cb"></script>
 <script src="src/exterior/paint.js?v=82b1934d1f76"></script>
-<script src="src/cockpit/bonnet.js?v=2f69d8fa2a9e"></script>
-<script src="src/world/glass-snow.js?v=7dfbddef07f5"></script>
-<script src="src/cockpit/mirrors.js?v=7667c3cb1e1a"></script>
+<script src="src/cockpit/bonnet.js?v=f5edba24bf3b"></script>
+<script src="src/world/glass-snow.js?v=378c5f385db1"></script>
+<script src="src/cockpit/glass-relief.js?v=91a24614d3a1"></script>
+<script src="src/cockpit/mirrors.js?v=d8b0f9ec7a7e"></script>
 <script src="assets/models/seven.js?v=21e275f7d825"></script>
 <script src="src/cockpit/seven.js?v=0fa1a5254a76"></script>
-<script src="src/cockpit/interior.js?v=6c25908f8eea"></script>
+<script src="src/cockpit/interior.js?v=4a938a8bea43"></script>
 <script src="assets/audio/controls.js?v=5acbd50a539e"></script>
 <script src="assets/audio/foley.js?v=99393435d657"></script>
 <script src="assets/audio/details.js?v=89f404e8be41"></script>
@@ -534,8 +540,8 @@
 <script src="src/physics/powertrain.js?v=1feebd9f1802"></script>
 <script src="src/physics/cold-start.js?v=436f45ae0461"></script>
 <script src="src/cockpit/wipers.js?v=b81b0ac9796a"></script>
-<script src="src/world/weather.js?v=9f863ee50aa4"></script>
-<script src="src/world/windscreen-snow.js?v=3967cb091c2d"></script>
+<script src="src/world/weather.js?v=685d7d422cca"></script>
+<script src="src/world/windscreen-snow.js?v=f488963c7341"></script>
 <script src="src/render/postprocess.js?v=bf9347b72cd7"></script>
 <script src="src/render/atmosphere.js?v=749b1e036481"></script>
 <script src="src/render/glass.js?v=b2cd49972a4b"></script>
@@ -571,8 +577,8 @@
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=5ad068079e1a"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=0bf1a5b31d4e"></script>
-<script src="src/ui/en-releases.js?v=0feb41ea4976"></script>
+<script src="src/ui/changelog.js?v=20a5551bb4b1"></script>
+<script src="src/ui/en-releases.js?v=4ebdc94d0fae"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -588,7 +594,6 @@
 <script src="src/game/gamepad.js?v=2f1f9b110882"></script>
 <script src="src/game/touch.js?v=709395382a3a"></script>
 <script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
-<script src="src/exterior/finish.js?v=0f25e0ddb618"></script>
 <script src="src/game/showcase.js?v=2fc6b05a5f5b"></script>
 <script src="src/world/berezovka/geometry.js?v=b7d7f9f04a70"></script>
 <script src="src/world/berezovka/buildings.js?v=96f792a4b566"></script>
@@ -609,18 +614,19 @@
 <script src="src/world/berezovka/visibility.js?v=b744ba9d4114"></script>
 <script src="src/world/berezovka/forest.js?v=2fff81c9157f"></script>
 <script src="src/world/berezovka/climate.js?v=8cc19ff3e5fc"></script>
-<script src="src/world/berezovka/footprints.js?v=a312cc16aeeb"></script>
+<script src="src/world/berezovka/footprints.js?v=f8ecafcf8ca5"></script>
 <script src="src/world/berezovka/drift-mesh.js?v=c2875bcfd116"></script>
 <script src="src/world/berezovka/stride.js?v=0f8938ba423d"></script>
-<script src="src/world/berezovka/flurries.js?v=c68ea7388eb1"></script>
+<script src="src/world/berezovka/vehicle-snow.js?v=7a6e61ada63a"></script>
+<script src="src/world/berezovka/flurries.js?v=ff13e3bba33a"></script>
 <script src="src/audio/walk.js?v=c05a50212fab"></script>
 <script src="src/world/berezovka/snow.js?v=6c6039538fb0"></script>
 <script src="src/world/berezovka/lighting.js?v=694b54baee6c"></script>
 <script src="src/world/berezovka/collision.js?v=7b2dfd0a65db"></script>
-<script src="src/world/berezovka/idle.js?v=7fdca9b4bbae"></script>
-<script src="src/world/berezovka/map.js?v=7537ec1c82a9"></script>
+<script src="src/world/berezovka/idle.js?v=2e6d7f3c53ee"></script>
+<script src="src/world/berezovka/map.js?v=01e4291e848d"></script>
 <script src="src/game/walk.js?v=c5c4e7ee9aba"></script>
-<script src="src/game/berezovka.js?v=121d5142a57c"></script>
+<script src="src/game/berezovka.js?v=025a4a29620f"></script>
 <script src="src/game/loop.js?v=316b588e7f2a"></script>
 </body>
 </html>
