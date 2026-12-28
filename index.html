@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="5b249e8a26f9b55d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="24cf8a1643bae040"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
 <link rel="stylesheet" href="styles/ui.css?v=401f0730cf54">
 <link rel="stylesheet" href="styles/impact.css?v=cb505bd9ad8e">
-<link rel="stylesheet" href="styles/notifications.css?v=c3bb25e8fc69">
+<link rel="stylesheet" href="styles/notifications.css?v=4fa1def5065f">
 <link rel="stylesheet" href="styles/players.css?v=7a21219747da">
 <link rel="stylesheet" href="styles/touch.css?v=52e2d2355feb">
 <link rel="stylesheet" href="styles/touch-layout.css?v=58dd7b85234a">
@@ -34,8 +34,8 @@
 <link rel="stylesheet" href="styles/home.css?v=4d84119d736c">
 <link rel="stylesheet" href="styles/panels.css?v=c3eac7f3bc88">
 <link rel="stylesheet" href="styles/trip.css?v=e9f753c8bf00">
-<link rel="stylesheet" href="styles/berezovka.css?v=e1722572ca2f">
-<link rel="stylesheet" href="styles/motion.css?v=9271b5447261">
+<link rel="stylesheet" href="styles/berezovka.css?v=3a85aac9b2d4">
+<link rel="stylesheet" href="styles/motion.css?v=52d97de15191">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
 <canvas id="view"></canvas><canvas id="cab" hidden></canvas>
@@ -128,7 +128,13 @@
  </div>
 </dialog>
 <output id="gearReadout" hidden></output>
-<div id="distanceHUD"><b></b><small></small></div>
+<div id="journeyHUD">
+ <div id="outsideHUD" role="group" aria-label="Температура на улице">
+  <svg aria-hidden="true" viewBox="0 0 20 24"><path d="M7 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM10 9v9m6-13h2m-2 4h2"/><circle cx="10" cy="18" r="1"/></svg>
+  <span id="outsideValue"></span>
+ </div>
+ <div id="distanceHUD"><b></b><small></small></div>
+</div>
 <dialog id="playerStats" class="panel" aria-labelledby="statsTitle">
  <div class="panelHead"><h2 id="statsTitle">Игроки</h2>
   <button id="refreshPlayers" title="Обновить" aria-label="Обновить"><svg data-icon="refresh" aria-hidden="true"></svg></button>
@@ -265,8 +271,8 @@
   <p id="movieHelp"></p>
  </div>
 </dialog>
-<div id="recordLamp" hidden></div>
 <div id="notifications">
+<span id="recordLamp" hidden></span>
 <div id="fuelHint" role="status" hidden></div>
 <div id="ignitionHint" hidden></div>
 <div id="notice" role="status" hidden></div>
@@ -477,7 +483,7 @@
 <script src="src/render/icons.js?v=d5899dfb68f0"></script>
 <script src="src/render/context.js?v=06e445e95a2b"></script>
 <script src="src/physics/core.js?v=2b9ba11467a8"></script>
-<script src="src/physics/winter.js?v=23c04934105d"></script>
+<script src="src/physics/winter.js?v=b614e1a0cec2"></script>
 <script src="src/physics/environment.js?v=9e2f0f26050e"></script>
 <script src="src/physics/contact.js?v=187b87c177a7"></script>
 <script src="src/physics/exhaust.js?v=61a8f5ce7eac"></script>
@@ -559,10 +565,10 @@
 <script src="src/game/garage.js?v=10ed2d8cfd6c"></script>
 <script src="src/game/fuel.js?v=6df9a40c384b"></script>
 <script src="src/ui/preferences.js?v=5ee5fd9faa85"></script>
-<script src="src/ui/en.js?v=5a29191d5a45"></script>
+<script src="src/ui/en.js?v=6338b5ac39b4"></script>
 <script src="src/ui/language.js?v=2c0213a5f904"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=497d38ac5cbd"></script>
+<script src="src/ui/hud.js?v=688ee69de71e"></script>
 <script src="src/game/economy.js?v=43bf32afd386"></script>
 <script src="src/ui/home.js?v=685416d553bf"></script>
 <script src="src/game/blade-wear.js?v=9e36d60b6d81"></script>
@@ -582,8 +588,8 @@
 <script src="src/ui/controls.js?v=ccac6fa0332f"></script>
 <script src="src/ui/settings.js?v=5ad068079e1a"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=5f6ec1c0d0a0"></script>
-<script src="src/ui/en-releases.js?v=ffe9aaa18103"></script>
+<script src="src/ui/changelog.js?v=33ce6c63959c"></script>
+<script src="src/ui/en-releases.js?v=9cb0668f431d"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -618,7 +624,7 @@
 <script src="src/world/berezovka/yard-snow.js?v=c4d3d023dac1"></script>
 <script src="src/world/berezovka/visibility.js?v=b744ba9d4114"></script>
 <script src="src/world/berezovka/forest.js?v=2fff81c9157f"></script>
-<script src="src/world/berezovka/climate.js?v=9491637f3783"></script>
+<script src="src/world/berezovka/climate.js?v=f2df9e5a4689"></script>
 <script src="src/world/berezovka/footprints.js?v=9ac261840c37"></script>
 <script src="src/world/berezovka/drift-mesh.js?v=c2875bcfd116"></script>
 <script src="src/world/berezovka/stride.js?v=cb8aa263217d"></script>
@@ -632,7 +638,7 @@
 <script src="src/world/berezovka/save.js?v=a265769e0a74"></script>
 <script src="src/world/berezovka/map.js?v=bce3a2246dad"></script>
 <script src="src/game/walk.js?v=c5c4e7ee9aba"></script>
-<script src="src/game/berezovka.js?v=f18391d79672"></script>
+<script src="src/game/berezovka.js?v=ca40cebe6fc6"></script>
 <script src="src/game/loop.js?v=86d97076b7da"></script>
 </body>
 </html>
