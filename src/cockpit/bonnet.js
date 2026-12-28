@@ -1,19 +1,21 @@
-function buildBonnet(){const k=T.MathUtils.lerp,p=T.MathUtils.smoothstep,i=[],x=[],v=[];function w(t,n,e,o){const a=v.length;for(let s=0;s<=n;s++)for(let f=0;f<=t;f++){const[A,D,R]=o(f/t,s/n);if(i.push(338+A,D,-R),v.push(e),f&&s){const m=a+s*(t+1)+f,d=m-t-2,y=m-t-1,h=m-1;(i[3*y]-i[3*d])*(i[3*h+2]-i[3*d+2])>(i[3*h]-i[3*d])*(i[3*y+2]-i[3*d+2])?x.push(d,h,m,d,m,y):x.push(d,y,m,d,m,h)}}}const S=()=>1170,g=()=>2306,z=()=>748;function c(t,n){const e=abs(t),o=T.MathUtils.clamp((n-1379)/927,0,1),a=361-38*o,s=p(e,a,a+39);return-138+3*p(n,1379,1535)-72*o*o-65*o**12-5*(e/674)**2-(6+13*o)*s-(30-24*o)*p(e,a+39,674)-7*p(e,664,674)+5*p(e,676,709)-11*p(e,710,748)}w(96,48,0,(t,n)=>{const e=k(S(),g(),n),o=(2*t-1)*z(e);return[o,c(o,e),e]});for(const t of[-1,1]){w(2,20,1,(n,e)=>{const o=t*(674+n*4),a=k(1379,g(),e);return[o,c(o,a)+1,a]});for(let n=0;n<15;n++)w(1,3,1,(e,o)=>{const a=t*(39+n*22+e*8),s=1404+106*o;return[a,c(a,s)+2,s]})}const l=new T.BufferGeometry;l.setAttribute("position",new T.Float32BufferAttribute(i,3)),l.setAttribute("finish",new T.Float32BufferAttribute(v,1)),l.setIndex(x),l.computeVertexNormals();const F=l.attributes.normal;for(let t=0;t<v.length;t++)if(v[t]===0){const n=i[3*t]-338,e=-i[3*t+2];F.setXYZ(t,c(n-1,e)-c(n+1,e),2,c(n,e+1)-c(n,e-1))}l.normalizeNormals();const B=createBonnetSnow(l,338,c,g,S,z),L=new T.Matrix4,u=new T.Matrix4,b=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{bodyTint:{value:bodyPaint.linear},landscape:{value:null},roadToClip:{value:L},toBody:{value:new T.Matrix3},lights:{value:lamps},grainMap:{value:noise},snowMap:uniforms.bankNormal,skyMap:uniforms.skyMap,heading:uniforms.driver,storm:beamUniforms.snowDensity,lampPower:uniforms.lampPower,streetAxes:beamUniforms.streetAxes},vertexShader:`
-   attribute float finish,snowDepth;
-   attribute vec2 snowSlope,panelFilm;
-   centroid varying vec2 phases;
-   centroid varying float kind,cover;
+function buildBonnet(){const S=T.MathUtils.lerp,p=T.MathUtils.smoothstep,o=[],w=[],f=[];function g(t,n,e,i){const a=f.length;for(let s=0;s<=n;s++)for(let v=0;v<=t;v++){const[A,R,C]=i(v/t,s/n);if(o.push(338+A,R,-C),f.push(e),v&&s){const m=a+s*(t+1)+v,d=m-t-2,y=m-t-1,h=m-1;(o[3*y]-o[3*d])*(o[3*h+2]-o[3*d+2])>(o[3*h]-o[3*d])*(o[3*y+2]-o[3*d+2])?w.push(d,h,m,d,m,y):w.push(d,y,m,d,m,h)}}}const M=()=>1170,x=()=>2306,B=()=>748;function c(t,n){const e=abs(t),i=T.MathUtils.clamp((n-1379)/927,0,1),a=361-38*i,s=p(e,a,a+39);return-138+3*p(n,1379,1535)-72*i*i-65*i**12-5*(e/674)**2-(6+13*i)*s-(30-24*i)*p(e,a+39,674)-7*p(e,664,674)+5*p(e,676,709)-11*p(e,710,748)}g(96,48,0,(t,n)=>{const e=S(M(),x(),n),i=(2*t-1)*B(e);return[i,c(i,e),e]});for(const t of[-1,1]){g(2,20,1,(n,e)=>{const i=t*(674+n*4),a=S(1379,x(),e);return[i,c(i,a)+1,a]});for(let n=0;n<15;n++)g(1,3,1,(e,i)=>{const a=t*(39+n*22+e*8),s=1404+106*i;return[a,c(a,s)+2,s]})}const l=new T.BufferGeometry;l.setAttribute("position",new T.Float32BufferAttribute(o,3)),l.setAttribute("finish",new T.Float32BufferAttribute(f,1)),l.setIndex(w),l.computeVertexNormals();const F=l.attributes.normal;for(let t=0;t<f.length;t++)if(f[t]===0){const n=o[3*t]-338,e=-o[3*t+2];F.setXYZ(t,c(n-1,e)-c(n+1,e),2,c(n,e+1)-c(n,e-1))}l.normalizeNormals();const z=createBonnetSnow(l,338,c,x,M,B),L=new T.Matrix4,u=new T.Matrix4,b=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{bodyTint:{value:bodyPaint.linear},landscape:{value:null},roadToClip:{value:L},toBody:{value:new T.Matrix3},lights:{value:lamps},grainMap:{value:noise},skyMap:uniforms.skyMap,heading:uniforms.driver,storm:beamUniforms.snowDensity,lampPower:uniforms.lampPower,streetAxes:beamUniforms.streetAxes},vertexShader:`
+   attribute float finish;
+   attribute vec2 snowSlope;
+   attribute vec4 panelFilm;
+   centroid varying vec4 phases;
+   centroid varying float kind;
    centroid varying vec3 p,n;
    centroid varying vec2 slope;
    void main(){
-    p=position;n=normal;kind=finish;cover=snowDepth;slope=snowSlope;phases=panelFilm;
+    p=position;n=normal;kind=finish;slope=snowSlope;phases=panelFilm;
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,fragmentShader:exteriorOptics+bodyPaintGLSL+streetGLSL+`
-   centroid varying vec2 phases;
-   centroid varying float kind,cover;
+   centroid varying vec4 phases;
+   centroid varying float kind;
    centroid varying vec3 p,n;
    centroid varying vec2 slope;
-   uniform sampler2D landscape,grainMap,snowMap;
+   uniform sampler2D landscape,grainMap;
+   ${snowGrainGLSL}
    uniform vec3 bodyTint;
    uniform mat4 roadToClip;
    uniform mat3 toBody;
@@ -31,7 +33,6 @@ function buildBonnet(){const k=T.MathUtils.lerp,p=T.MathUtils.smoothstep,i=[],x=
     vec3 view=normalize(cameraPosition-p);
     SilverPaint paint=coolSilver(grainMap,p*.001,mat3(1.),normal,bodyTint);
     vec3 ray=reflect(-view,paint.clearN);
-    float fleck=texture2D(grainMap,p.xz/1300.).r-.5;
     // Sample the environment before painting the metal. Fade off-camera
     // directions into skylight instead of stretching edge texels.
     vec4 clip=roadToClip*vec4(ray,0.);
@@ -62,7 +63,7 @@ function buildBonnet(){const k=T.MathUtils.lerp,p=T.MathUtils.smoothstep,i=[],x=
      direct+=illuminance*.65*silverLamp(paint,normal,view,l,d2);
      spec+=illuminance*fixtureSpecular(normal,view,l,.18,1.5,d2);
      wash+=illuminance*max(0.,dot(normal,l));
-     if(cover>.04)snowLight+=illuminance*clamp(.17+.86*dot(up,l),0.,1.);
+     if(phases.z>0.)snowLight+=illuminance*clamp(.17+.86*dot(up,l),0.,1.);
     }
     vec3 diffuse=.65*reflectedSky(normal*toBody,heading,storm,.62)+vec3(.029,.039,.061);
     vec3 enamel=sqrt(silverEnvironment(paint,view,diffuse,broad,environment)
@@ -76,18 +77,13 @@ function buildBonnet(){const k=T.MathUtils.lerp,p=T.MathUtils.smoothstep,i=[],x=
     float ice=smoothstep(.008,.22,phases.y);
     enamel=mix(enamel,enamel*.67+env*.27+sqrt(spec)*.31,wet);
     enamel=mix(enamel,enamel*.61+vec3(.09,.116,.14)+sky*.28+sqrt(spec)*.22,ice);
-    if(cover>.04){
-     vec2 grains=textureLod(snowMap,p.xz/360.,2.).xy*2.-1.;
-     float fine=textureLod(grainMap,p.xz/510.,1.).r;
-     float drift=textureLod(grainMap,p.xz/9940.+grains*.0008,0.).r-.5;
-     float mm=max(0.,cover*(1.+.65*drift+.51*fleck+.32*(fine-.5)));
-     float crust=1.-exp(-1.32*mm);
-     vec3 facet=normalize(up+vec3(grains.x,0.,grains.y)*.42);
-     float scatter=.82+.26*facet.y-.23*facet.x+.21*facet.z+.32*fleck+.31*(fine-.5)+.19*drift;
-     vec3 snow=sqrt(.95*diffuse+.5*snowLight)*vec3(.89,.95,1.)*scatter;
-     // Melting grains leave a dark, reflective meniscus on the paint.
-     snow*=1.-.24*wet*(1.-smoothstep(.5,5.,mm));
+    if(phases.z>0.){
+     vec2 grains=snowFacet(grainMap,p.xz,phases.w);
+     float crust=1.-exp(-phases.z*abs(normal.y)/max(.001,abs(dot(normal,view))));
+     vec3 micro=normalize(up+vec3(grains.x,0.,grains.y));
+     vec3 snowSky=.65*reflectedSky(micro*toBody,heading,storm,.62)+vec3(.029,.039,.061);
+     vec3 snow=sqrt(.95*snowSky+.5*snowLight)*vec3(.89,.95,1.);
      enamel=mix(enamel,snow,crust);
     }
     gl_FragColor=vec4(enamel,1.);
-   }`}),P=new T.Scene,r=new T.PerspectiveCamera;P.add(new T.Mesh(l,b),outerWings);const M=new T.Mesh(l,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:!1}));M.layers.set(1),eye.layers.enable(1),interior.add(M);function q(){B.sync(),b.uniforms.landscape.value=cabinLighting.exterior,u.identity(),typeof bodyRotation<"u"&&u.makeRotationFromQuaternion(bodyRotation),b.uniforms.toBody.value.setFromMatrix4(u).transpose(),L.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(u),r.position.copy(eye.position),r.quaternion.copy(eye.quaternion),r.aspect=eye.aspect,r.fov=eye.fov,r.zoom=eye.zoom,r.near=camera.near*1e3,r.far=camera.far*1e3,r.updateProjectionMatrix(),offsetProjection(r),renderer.setRenderTarget(outside),renderer.render(P,r)}return{renderBonnet:q,bonnetSnow:B,bonnetDepth:M}}
+   }`}),P=new T.Scene,r=new T.PerspectiveCamera;P.add(new T.Mesh(l,b),outerWings);const k=new T.Mesh(l,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:!1}));k.layers.set(1),eye.layers.enable(1),interior.add(k);function q(){z.sync(),b.uniforms.landscape.value=cabinLighting.exterior,u.identity(),typeof bodyRotation<"u"&&u.makeRotationFromQuaternion(bodyRotation),b.uniforms.toBody.value.setFromMatrix4(u).transpose(),L.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(u),r.position.copy(eye.position),r.quaternion.copy(eye.quaternion),r.aspect=eye.aspect,r.fov=eye.fov,r.zoom=eye.zoom,r.near=camera.near*1e3,r.far=camera.far*1e3,r.updateProjectionMatrix(),offsetProjection(r),renderer.setRenderTarget(outside),renderer.render(P,r)}return{renderBonnet:q,bonnetSnow:z,bonnetDepth:k}}
