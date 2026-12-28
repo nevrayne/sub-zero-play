@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="24cf8a1643bae040"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ru" data-build="378979aec7901c8e"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Sub Zero</title>
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/sub-zero.svg">
 <link rel="stylesheet" href="styles/ui.css?v=401f0730cf54">
 <link rel="stylesheet" href="styles/impact.css?v=cb505bd9ad8e">
-<link rel="stylesheet" href="styles/notifications.css?v=4fa1def5065f">
+<link rel="stylesheet" href="styles/notifications.css?v=a48b4ee2ed58">
 <link rel="stylesheet" href="styles/players.css?v=7a21219747da">
 <link rel="stylesheet" href="styles/touch.css?v=52e2d2355feb">
 <link rel="stylesheet" href="styles/touch-layout.css?v=58dd7b85234a">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="styles/home.css?v=4d84119d736c">
 <link rel="stylesheet" href="styles/panels.css?v=c3eac7f3bc88">
 <link rel="stylesheet" href="styles/trip.css?v=e9f753c8bf00">
-<link rel="stylesheet" href="styles/berezovka.css?v=3a85aac9b2d4">
+<link rel="stylesheet" href="styles/berezovka.css?v=43a324e151cc">
 <link rel="stylesheet" href="styles/motion.css?v=52d97de15191">
 <body data-mode="ready">
 <div id="paceNotes" hidden></div>
@@ -102,7 +102,10 @@
 </main>
 <div id="walkUI" hidden>
  <div id="walkLoad" role="status"><strong>Березовка</strong><span>17 декабря 1999 года</span><i></i></div>
- <button id="walkHood" type="button" hidden>Открыть капот</button>
+ <div id="walkCar">
+  <button id="walkHood" type="button" hidden>Открыть капот</button>
+  <button id="walkHeater" type="button" hidden>Печка</button>
+ </div>
  <div id="walkHint" role="status" hidden></div>
  <button id="walkPause" aria-label="Пауза"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
  <div id="walkStick" aria-label="Ходьба"><i></i></div>
@@ -129,9 +132,15 @@
 </dialog>
 <output id="gearReadout" hidden></output>
 <div id="journeyHUD">
+ <div id="temperatures">
  <div id="outsideHUD" role="group" aria-label="Температура на улице">
   <svg aria-hidden="true" viewBox="0 0 20 24"><path d="M7 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM10 9v9m6-13h2m-2 4h2"/><circle cx="10" cy="18" r="1"/></svg>
-  <span id="outsideValue"></span>
+  <span>Улица</span><b id="outsideValue"></b>
+ </div>
+ <div id="cabinHUD" role="group" aria-label="Температура в салоне" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14V9l3-6h12l3 6v5H3Zm0-5h18M5 14v3m14-3v3M6 11.5h2m8 0h2"/><path d="M4 21h6"/><path d="M14 21h6"/></svg>
+  <span>Салон</span><b id="cabinValue"></b>
+ </div>
  </div>
  <div id="distanceHUD"><b></b><small></small></div>
 </div>
@@ -296,6 +305,7 @@
  <div id="touchTools" hidden>
   <button data-touch="KeyJ">Мигнуть</button><button data-touch="KeyL">Туманки</button>
   <button data-touch="KeyG">Аварийка</button><button data-touch="KeyM">Звук</button>
+  <button data-touch="KeyP" id="touchHeater">Печка</button>
   <button data-touch="Digit5">Сохранить клип</button>
   <button data-touch="Digit6">Магнитола</button><button data-touch="Digit1">Назад ♫</button><button data-touch="Digit2">Играть / пауза</button>
   <button data-touch="Digit3">Вперёд ♫</button><button data-touch="Minus">Тише</button><button data-touch="Equal">Громче</button>
@@ -484,7 +494,8 @@
 <script src="src/render/context.js?v=06e445e95a2b"></script>
 <script src="src/physics/core.js?v=2b9ba11467a8"></script>
 <script src="src/physics/winter.js?v=b614e1a0cec2"></script>
-<script src="src/physics/environment.js?v=9e2f0f26050e"></script>
+<script src="src/physics/cabin.js?v=9e5044cccc59"></script>
+<script src="src/physics/environment.js?v=5e00c054de6e"></script>
 <script src="src/physics/contact.js?v=187b87c177a7"></script>
 <script src="src/physics/exhaust.js?v=61a8f5ce7eac"></script>
 <script src="src/world/surface.js?v=4cac096b5cb8"></script>
@@ -523,13 +534,13 @@
 <script src="src/cockpit/cabin.js?v=61e4c26303ae"></script>
 <script src="src/physics/panel-snow.js?v=cf8bc26cbab5"></script>
 <script src="src/exterior/snow-bed.js?v=171bbce6cfa3"></script>
-<script src="src/exterior/car-snow.js?v=f1a058766b31"></script>
+<script src="src/exterior/car-snow.js?v=2bb58960fb1a"></script>
 <script src="src/exterior/snow-mesh.js?v=b6970288985c"></script>
 <script src="src/exterior/finish.js?v=4f248b9d09b7"></script>
 <script src="src/cockpit/bonnet-snow.js?v=ebcee65dd130"></script>
 <script src="src/exterior/paint.js?v=82b1934d1f76"></script>
 <script src="src/cockpit/bonnet.js?v=f5edba24bf3b"></script>
-<script src="src/world/glass-snow.js?v=d400204997d4"></script>
+<script src="src/world/glass-snow.js?v=f6589a502617"></script>
 <script src="src/cockpit/glass-relief.js?v=91a24614d3a1"></script>
 <script src="src/cockpit/mirrors.js?v=d8b0f9ec7a7e"></script>
 <script src="assets/models/seven.js?v=21e275f7d825"></script>
@@ -541,7 +552,7 @@
 <script src="assets/audio/reserve.js?v=b1d5b6ee1fe8"></script>
 <script src="src/audio/propagation.js?v=2fddf83c0281"></script>
 <script src="src/audio/acoustics.js?v=99b0bc3693f9"></script>
-<script src="src/audio/foley.js?v=25765f3870bb"></script>
+<script src="src/audio/foley.js?v=e4d002a3e796"></script>
 <script src="src/audio/transmission.js?v=bcf592a1ae59"></script>
 <script src="src/audio/motor.js?v=64826defd679"></script>
 <script src="src/audio/surroundings.js?v=ae47255e4074"></script>
@@ -549,7 +560,7 @@
 <script src="src/audio/engine.js?v=875b0b097843"></script>
 <script src="src/physics/vehicle.js?v=cba7edc052f9"></script>
 <script src="src/physics/powertrain.js?v=6cc56f41ad41"></script>
-<script src="src/physics/cold-start.js?v=917032c7e00e"></script>
+<script src="src/physics/cold-start.js?v=cec13bed653f"></script>
 <script src="src/cockpit/wipers.js?v=b81b0ac9796a"></script>
 <script src="src/world/weather.js?v=685d7d422cca"></script>
 <script src="src/world/windscreen-snow.js?v=e78f185bd429"></script>
@@ -564,11 +575,11 @@
 <script src="src/game/state.js?v=656b0e8f6c54"></script>
 <script src="src/game/garage.js?v=10ed2d8cfd6c"></script>
 <script src="src/game/fuel.js?v=6df9a40c384b"></script>
-<script src="src/ui/preferences.js?v=5ee5fd9faa85"></script>
-<script src="src/ui/en.js?v=6338b5ac39b4"></script>
+<script src="src/ui/preferences.js?v=5ce831e35b0e"></script>
+<script src="src/ui/en.js?v=c1cb0a79e505"></script>
 <script src="src/ui/language.js?v=2c0213a5f904"></script>
 <script src="src/audio/interface.js?v=c240d239dab0"></script>
-<script src="src/ui/hud.js?v=688ee69de71e"></script>
+<script src="src/ui/hud.js?v=a4497d9be1b4"></script>
 <script src="src/game/economy.js?v=43bf32afd386"></script>
 <script src="src/ui/home.js?v=685416d553bf"></script>
 <script src="src/game/blade-wear.js?v=9e36d60b6d81"></script>
@@ -585,11 +596,11 @@
 <script src="src/game/shutdown.js?v=b1359fb89882"></script>
 <script src="src/ui/trip.js?v=57cd28b7c108"></script>
 <script src="src/game/session.js?v=45fc768ebb53"></script>
-<script src="src/ui/controls.js?v=ccac6fa0332f"></script>
+<script src="src/ui/controls.js?v=84e370fcf5f4"></script>
 <script src="src/ui/settings.js?v=5ad068079e1a"></script>
 <script src="src/ui/screen.js?v=9c333adc567d"></script>
-<script src="src/ui/changelog.js?v=33ce6c63959c"></script>
-<script src="src/ui/en-releases.js?v=9cb0668f431d"></script>
+<script src="src/ui/changelog.js?v=e856d6e61741"></script>
+<script src="src/ui/en-releases.js?v=12632e34d313"></script>
 <script src="src/ui/updates.js?v=02851335ff17"></script>
 <script src="src/ui/actions.js?v=2ea368088cc2"></script>
 <script src="vendor/mp4/mp4-muxer.js?v=cc4d30bd20b9"></script>
@@ -601,9 +612,9 @@
 <script src="src/audio/tags.js?v=07fe597e1667"></script>
 <script src="src/audio/stereo.js?v=357396339681"></script>
 <script src="src/audio/music.js?v=7806032b7311"></script>
-<script src="src/game/input.js?v=4a51bfede8fd"></script>
-<script src="src/game/gamepad.js?v=2f1f9b110882"></script>
-<script src="src/game/touch.js?v=709395382a3a"></script>
+<script src="src/game/input.js?v=b7a851c08260"></script>
+<script src="src/game/gamepad.js?v=8fa169d0f85f"></script>
+<script src="src/game/touch.js?v=2a6e1dbcdb54"></script>
 <script src="src/ui/touch-layout.js?v=ef5c39eb0a4c"></script>
 <script src="src/game/showcase.js?v=2fc6b05a5f5b"></script>
 <script src="src/world/berezovka/geometry.js?v=b7d7f9f04a70"></script>
@@ -628,17 +639,17 @@
 <script src="src/world/berezovka/footprints.js?v=9ac261840c37"></script>
 <script src="src/world/berezovka/drift-mesh.js?v=c2875bcfd116"></script>
 <script src="src/world/berezovka/stride.js?v=cb8aa263217d"></script>
-<script src="src/world/berezovka/vehicle-snow.js?v=15baa9870db7"></script>
+<script src="src/world/berezovka/vehicle-snow.js?v=48d801b72f77"></script>
 <script src="src/world/berezovka/flurries.js?v=ff13e3bba33a"></script>
-<script src="src/audio/walk.js?v=c05a50212fab"></script>
+<script src="src/audio/walk.js?v=c8a79870c4bc"></script>
 <script src="src/world/berezovka/snow.js?v=6c6039538fb0"></script>
 <script src="src/world/berezovka/lighting.js?v=694b54baee6c"></script>
 <script src="src/world/berezovka/collision.js?v=7b2dfd0a65db"></script>
-<script src="src/world/berezovka/idle.js?v=565f45b6cf39"></script>
+<script src="src/world/berezovka/idle.js?v=b5662632cf55"></script>
 <script src="src/world/berezovka/save.js?v=a265769e0a74"></script>
 <script src="src/world/berezovka/map.js?v=bce3a2246dad"></script>
-<script src="src/game/walk.js?v=c5c4e7ee9aba"></script>
-<script src="src/game/berezovka.js?v=ca40cebe6fc6"></script>
-<script src="src/game/loop.js?v=86d97076b7da"></script>
+<script src="src/game/walk.js?v=2d460ecad463"></script>
+<script src="src/game/berezovka.js?v=b188ded888ad"></script>
+<script src="src/game/loop.js?v=8b647d264c79"></script>
 </body>
 </html>
