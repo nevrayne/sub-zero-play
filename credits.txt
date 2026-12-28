@@ -1,6 +1,15 @@
 Sub Zero
 
-VAZ-21073 engine, intake and exhaust — synthesized in Sub Zero.
+VAZ-21073 starter and engine — adapted from the following recordings.
+Edited, filtered, mixed to mono, pitch corrected, layered and looped for interactive playback.
+Antti Makkonen / Werstas / Sounds of Changes, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Starting up Lada 1200L Zhiguli Engine
+https://commons.wikimedia.org/wiki/File:Starting_up_Lada_1200L_Zhiguli_Engine.webm
+Driving Lada 1200L Zhiguli
+https://commons.wikimedia.org/wiki/File:Driving_Lada_1200L_Zhiguli.webm
+Adrian _ (Adrijen), Lada 2101 engine, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+https://www.youtube.com/watch?v=yh69aBgYD30
+https://commons.wikimedia.org/wiki/File:Lada_2101_-_engine_and_exhaust_sound_(YouTube_yh69aBgYD30).opus
 
 Ziph — Some sounds, CC0 https://opengameart.org/content/some-sounds-0
 Textures — ambientCG, CC0 https://ambientcg.com/
