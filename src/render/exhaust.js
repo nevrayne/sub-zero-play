@@ -1,4 +1,4 @@
-function vapourNoise(){const s=new Float32Array(16384),u=rng(73117);for(let r=4;r<=64;r*=2){const f=Float32Array.from({length:r*r},()=>u()-.5),a=.68*(4/r)**.55;for(let o=0;o<128;o++){const d=o*r/128,g=d|0,e=g*r,t=(g+1)%r*r,i=smoothSnow(d-g);for(let p=0;p<128;p++){const h=p*r/128,m=h|0,x=(m+1)%r,v=smoothSnow(h-m);s[o*128+p]+=a*((f[e+m]*(1-v)+f[e+x]*v)*(1-i)+(f[t+m]*(1-v)+f[t+x]*v)*i)}}}const n=new T.DataTexture(Uint8Array.from(s,r=>Math.min(255,Math.max(0,128+300*r))),128,128,T.RedFormat);return n.wrapS=n.wrapT=T.RepeatWrapping,n.magFilter=T.LinearFilter,n.minFilter=T.LinearMipmapLinearFilter,n.generateMipmaps=!0,n.needsUpdate=!0,n}function exhaustView(y,s){const u=new T.InstancedBufferGeometry;u.setAttribute("position",new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3)),u.setIndex([0,1,2,2,1,3]);const n=new T.InstancedInterleavedBuffer(new Float32Array(1620),9).setUsage(T.DynamicDrawUsage);for(const[e,t,i]of[["centre",3,0],["radius",1,3],["parcel",4,4],["kind",1,8]])u.setAttribute(e,new T.InterleavedBufferAttribute(n,t,i));const r=vapourNoise(),f=new T.ShaderMaterial({transparent:!0,depthWrite:!1,side:T.DoubleSide,forceSinglePass:!0,uniforms:{grain:{value:r},...s?{yardLight:{value:s}}:{...beamUniforms,lights:{value:lamps},lampPower:uniforms.lampPower}},vertexShader:(s?"uniform vec4 yardLight[2];":headlightsGLSL+`
+function vapourNoise(){const s=new Float32Array(16384),d=rng(73117);for(let r=4;r<=64;r*=2){const u=Float32Array.from({length:r*r},()=>d()-.5),a=.68*(4/r)**.55;for(let n=0;n<128;n++){const f=n*r/128,g=f|0,e=g*r,t=(g+1)%r*r,i=smoothSnow(f-g);for(let p=0;p<128;p++){const h=p*r/128,v=h|0,x=(v+1)%r,m=smoothSnow(h-v);s[n*128+p]+=a*((u[e+v]*(1-m)+u[e+x]*m)*(1-i)+(u[t+v]*(1-m)+u[t+x]*m)*i)}}}const o=new T.DataTexture(Uint8Array.from(s,r=>Math.min(255,Math.max(0,128+300*r))),128,128,T.RedFormat);return o.wrapS=o.wrapT=T.RepeatWrapping,o.magFilter=T.LinearFilter,o.minFilter=T.LinearMipmapLinearFilter,o.generateMipmaps=!0,o.needsUpdate=!0,o}function exhaustView(y,s){const d=new T.InstancedBufferGeometry;d.setAttribute("position",new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3)),d.setIndex([0,1,2,2,1,3]);const o=new T.InstancedInterleavedBuffer(new Float32Array(1620),9).setUsage(T.DynamicDrawUsage);for(const[e,t,i]of[["centre",3,0],["radius",1,3],["parcel",4,4],["kind",1,8]])d.setAttribute(e,new T.InterleavedBufferAttribute(o,t,i));const r=vapourNoise(),u=new T.ShaderMaterial({transparent:!0,depthWrite:!1,side:T.DoubleSide,forceSinglePass:!0,uniforms:{grain:{value:r},...s?{yardLight:{value:s}}:{...beamUniforms,lights:{value:lamps},lampPower:uniforms.lampPower}},vertexShader:(s?"uniform vec4 yardLight[2];":headlightsGLSL+`
    uniform vec3 lights[9];
    uniform float lampPower[9];`)+`
    attribute vec3 centre;
@@ -24,7 +24,7 @@ function vapourNoise(){const s=new Float32Array(16384),u=rng(73117);for(let r=4;
     cloud.x*=smoothstep(.085,.42,-c.z);
     `+(s?`
     vec3 world=(modelMatrix*vec4(centre,1.)).xyz;
-    vec3 light=vec3(.188,.244,.344);
+    vec3 light=vec3(.156,.186,.235);
     for(int i=0;i<2;i++){
      vec3 toLamp=yardLight[i].xyz-world;
      float energy=yardLight[i].w*max(0.,normalize(toLamp).y);
@@ -33,10 +33,10 @@ function vapourNoise(){const s=new Float32Array(16384),u=rng(73117);for(let r=4;
     tint=sqrt(min(light,vec3(.89)));
     `:`
     vec3 p=(modelMatrix*vec4(centre,1.)).xyz;
-    vec3 light=vec3(.16,.218,.314)+.26*signals(p,vec3(0.),vec3(0.),0.,1.);
+    vec3 light=vec3(.034,.042,.054)+.26*signals(p,vec3(0.),vec3(0.),0.,1.);
     for(int i=0;i<9;i++){
      if(lampPower[i]<=0.)break;
-     light+=.37*streetTint(streetAxes[i])*streetFlux(lights[i]-p,lampPower[i],streetAxes[i]);
+     light+=.22*streetTint(streetAxes[i])*streetFlux(lights[i]-p,lampPower[i],streetAxes[i]);
     }
     tint=sqrt(min(light,vec3(1.)));
     `)+`
@@ -67,10 +67,12 @@ function vapourNoise(){const s=new Float32Array(16384),u=rng(73117);for(let r=4;
      gl_FragColor=vec4(vec3(.115,.155,.20)+vec3(.45,.5,.56)*rim+glint*.79,
                        (.66+.32*glint)*(1.-smoothstep(.68,1.,r)));return;
     }
-    vec2 drift=vec2(cloud.y*.52+cloud.z,cloud.z*.63+cloud.y*.41);
-    float n=texture2D(grain,p*.51+drift).r;
-    float f=texture2D(grain,vec2(p.y,-p.x)*.89-drift+n*.17).r;
-    float edge=max(0.,1.-r+1.17*(n-.5)+.54*(f-.5));
-    float density=clamp(edge,0.,1.)*(1.-smoothstep(.29,1.,r))*smoothstep(.21,.72,n*.58+f*.42)*1.48;
-    gl_FragColor=vec4(tint,clamp(cloud.x*density,0.,.77));
-   }`}),a=new T.Mesh(u,f);a.name="21073-tailpipe",a.renderOrder=4,a.frustumCulled=!1,a.visible=!1,y.add(a);let o=0;function d(e,t,i,p,h,m,x,v,w){const l=n.array,c=o++*9;l[c]=e,l[c+1]=t,l[c+2]=i,l[c+3]=p,l[c+4]=h,l[c+5]=m,l[c+6]=x,l[c+7]=v,l[c+8]=w}function g(e){if(o=0,e.patch>0&&d(.32,e.floor+.002,2.035,.013+.033*e.patch,.48*e.patch,0,0,1,2),s&&e.box.water>0&&d(.32,.264,1.9822,.0225,min(1,e.box.water*800),0,0,1,3),e.box.lip>0){const t=.0023*Math.cbrt(e.box.lip/46e-6);d(.32,.242-t,1.9827,t,1,0,0,1.32,1)}for(const t of e.drops)t.y>e.floor&&d(t.x,t.y,t.z,t.r,1,0,0,1.08+min(.9,t.age*4),1);for(let t=0;t<e.count;t++){const i=e.clouds[(e.index+e.clouds.length-e.count+t)%e.clouds.length];i.alpha>.001&&d(i.x,i.y,i.z,i.r,i.alpha,i.age,i.seed,.91,0)}a.visible=!!o,u.instanceCount=o,o&&(n.clearUpdateRanges(),n.addUpdateRange(0,o*9),n.needsUpdate=!0)}return{mesh:a,sync:g,texture:r}}
+    // Advect two scales at different rates. Keep a translucent core even
+    // where the finer wisps vanish, with zero slope at the outer edge.
+    vec2 drift=vec2(cloud.y*.17+cloud.z*2.7,cloud.z*1.9-cloud.y*.11);
+    float n=texture2D(grain,p*.46+drift).r;
+    float f=texture2D(grain,vec2(p.y,-p.x)*1.08-drift*.79+n*.12).r;
+    float falloff=1.-r;
+    float density=falloff*falloff*(.18+1.16*smoothstep(.12,.87,.71*n+.29*f));
+    gl_FragColor=vec4(tint,1.-exp(-cloud.x*density));
+   }`}),a=new T.Mesh(d,u);a.name="21073-tailpipe",a.renderOrder=4,a.frustumCulled=!1,a.visible=!1,y.add(a);let n=0;function f(e,t,i,p,h,v,x,m,w){const l=o.array,c=n++*9;l[c]=e,l[c+1]=t,l[c+2]=i,l[c+3]=p,l[c+4]=h,l[c+5]=v,l[c+6]=x,l[c+7]=m,l[c+8]=w}function g(e){if(n=0,e.patch>0&&f(.32,e.floor+.002,2.035,.013+.033*e.patch,.48*e.patch,0,0,1,2),s&&e.box.water>0&&f(.32,.264,1.9822,.0225,min(1,e.box.water*800),0,0,1,3),e.box.lip>0){const t=.0023*Math.cbrt(e.box.lip/46e-6);f(.32,.242-t,1.9827,t,1,0,0,1.32,1)}for(const t of e.drops)t.y>e.floor&&f(t.x,t.y,t.z,t.r,1,0,0,1.08+min(.9,t.age*4),1);for(let t=0;t<e.count;t++){const i=e.clouds[(e.index+e.clouds.length-e.count+t)%e.clouds.length];i.alpha>.001&&f(i.x,i.y,i.z,i.r,i.alpha,i.age,i.seed,.91,0)}a.visible=!!n,d.instanceCount=n,n&&(o.clearUpdateRanges(),o.addUpdateRange(0,n*9),o.needsUpdate=!0)}return{mesh:a,sync:g,texture:r}}
